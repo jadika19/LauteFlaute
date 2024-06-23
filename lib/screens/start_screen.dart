@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:laute_flaute/features/classes/data/class_repository.dart';
 import 'package:laute_flaute/features/classes/domain/class.dart';
-import 'package:laute_flaute/screens/add_class_screen.dart';
+import 'package:laute_flaute/screens/add_class_dialogue.dart';
 
 class StartScreen extends StatefulWidget {
   const StartScreen({super.key});
@@ -29,11 +30,31 @@ class _StartScreenState extends State<StartScreen> {
     setState(() {});
   }
 
+  Future<void> _showAddClassDialog() async {
+    final result = await showDialog<bool>(
+      context: context,
+      builder: (context) => const AddClassDialog(),
+    );
+
+    if (result == true) {
+      setState(() {});
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Class Repo Demo'),
+        title: Center(
+            child: Text(
+          'Laute Flaute',
+          style: GoogleFonts.aBeeZee(
+            color: Colors.amberAccent,
+            fontSize: 30.0,
+            fontWeight: FontWeight.bold,
+          ),
+        )),
+        backgroundColor: const Color.fromARGB(255, 17, 48, 101),
       ),
       body: Center(
         child: FutureBuilder<List<Class>>(
@@ -44,7 +65,14 @@ class _StartScreenState extends State<StartScreen> {
             } else if (snapshot.hasError) {
               return Text('Error: ${snapshot.error}');
             } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
-              return const Text('No classes found');
+              return Text(
+                'No classes found',
+                style: GoogleFonts.aBeeZee(
+                  color: Colors.black,
+                  fontSize: 20.0,
+                  fontWeight: FontWeight.normal,
+                ),
+              );
             } else {
               final classes = snapshot.data!;
               return RefreshIndicator(
@@ -68,18 +96,9 @@ class _StartScreenState extends State<StartScreen> {
         ),
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () async {
-          final addClassResult = await Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => const AddClassScreen(),
-            ),
-          );
-          if (addClassResult == true) {
-            _refreshClasses();
-          }
-        },
-        child: const Icon(Icons.add),
+        backgroundColor: const Color.fromARGB(255, 17, 48, 101),
+        onPressed: _showAddClassDialog,
+        child: const Icon(Icons.add, color: Colors.amberAccent),
       ),
     );
   }
