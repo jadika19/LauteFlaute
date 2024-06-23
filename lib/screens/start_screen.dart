@@ -13,6 +13,7 @@ class StartScreen extends StatefulWidget {
 
 class _StartScreenState extends State<StartScreen> {
   final ClassRepository _classRepository = ClassRepository();
+  final _primaryColor = const Color.fromARGB(255, 17, 48, 101);
 
   @override
   void initState() {
@@ -55,7 +56,7 @@ class _StartScreenState extends State<StartScreen> {
             ),
           ),
         ),
-        backgroundColor: const Color.fromARGB(255, 17, 48, 101),
+        backgroundColor: _primaryColor,
       ),
       body: Center(
         child: FutureBuilder<List<Class>>(
@@ -77,7 +78,7 @@ class _StartScreenState extends State<StartScreen> {
                     crossAxisSpacing: 16,
                     mainAxisSpacing: 16,
                   ),
-                  itemCount: classes.length + 1, // +1 wegen Add-Button
+                  itemCount: classes.length + 1, // +1 for the add button
                   itemBuilder: (context, index) {
                     if (index == classes.length) {
                       return GestureDetector(
@@ -95,7 +96,7 @@ class _StartScreenState extends State<StartScreen> {
                                 width: double.infinity,
                                 height: double.infinity,
                                 decoration: BoxDecoration(
-                                  color: const Color.fromARGB(255, 17, 48, 101),
+                                  color: _primaryColor,
                                   borderRadius: BorderRadius.circular(16),
                                 ),
                                 child: const Icon(
@@ -120,40 +121,54 @@ class _StartScreenState extends State<StartScreen> {
                     } else {
                       final classToDisplay = classes[index];
                       return GestureDetector(
-                        onLongPress: () => _deleteClass(classToDisplay),
+                        onTap: () {
+                          // Handle tapping on the class item
+                        },
+                        onLongPress: () {
+                          // Handle long press on the class item
+                          _deleteClassDialogue(context, classToDisplay);
+                        },
                         child: Column(
                           children: [
                             Expanded(
-                              child: Container(
-                                constraints: const BoxConstraints(
-                                  minHeight: 100,
-                                  minWidth: 100,
-                                  maxHeight: 100,
-                                  maxWidth: 100,
-                                ),
-                                width: double.infinity,
-                                decoration: BoxDecoration(
-                                  color: Colors.grey.shade200,
-                                  borderRadius: BorderRadius.circular(16),
-                                ),
-                                child: const Icon(
-                                  Icons.apps,
-                                  size: 60,
-                                  color: Colors.grey,
-                                ),
+                              child: Stack(
+                                children: [
+                                  Container(
+                                    constraints: const BoxConstraints(
+                                      minHeight: 100,
+                                      minWidth: 100,
+                                      maxHeight: 100,
+                                      maxWidth: 100,
+                                    ),
+                                    width: double.infinity,
+                                    decoration: BoxDecoration(
+                                      color: Colors.grey.shade200,
+                                      borderRadius: BorderRadius.circular(16),
+                                    ),
+                                    child: const Icon(
+                                      Icons.apps,
+                                      size: 60,
+                                      color: Colors.grey,
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                             const SizedBox(height: 8),
-                            Text(
-                              classToDisplay.name.length > 11
-                                  ? '${classToDisplay.name.substring(0, 8)}...'
-                                  : classToDisplay.name,
-                              style: GoogleFonts.aBeeZee(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
+                            SizedBox(
+                              width:
+                                  100, // Set a fixed width to constrain text length
+                              child: Text(
+                                classToDisplay.name.length > 11
+                                    ? '${classToDisplay.name.substring(0, 8)}...'
+                                    : classToDisplay.name,
+                                style: GoogleFonts.aBeeZee(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                                textAlign: TextAlign.center,
+                                overflow: TextOverflow.ellipsis,
                               ),
-                              textAlign: TextAlign.center,
-                              overflow: TextOverflow.ellipsis,
                             ),
                           ],
                         ),
@@ -165,6 +180,38 @@ class _StartScreenState extends State<StartScreen> {
             }
           },
         ),
+      ),
+    );
+  }
+
+  void _deleteClassDialogue(BuildContext context, Class classToDisplay) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(
+          'Klasse löschen?',
+          style: GoogleFonts.aBeeZee(
+            color: _primaryColor,
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        content: Text('Möchten Sie ${classToDisplay.name} wirklich löschen?'),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.pop(context);
+            },
+            child: const Text('Abbrechen'),
+          ),
+          TextButton(
+            onPressed: () async {
+              await _deleteClass(classToDisplay);
+              Navigator.pop(context);
+            },
+            child: const Text('Löschen'),
+          ),
+        ],
       ),
     );
   }

@@ -15,6 +15,7 @@ class _AddClassDialogState extends State<AddClassDialog> {
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
   final _iconController = TextEditingController();
+  final _primaryColor = const Color.fromARGB(255, 17, 48, 101);
 
   final ClassRepository _classRepository = ClassRepository();
   bool _isValid = false;
@@ -64,6 +65,7 @@ class _AddClassDialogState extends State<AddClassDialog> {
               Text(
                 'Neue Klasse hinzufügen',
                 style: GoogleFonts.aBeeZee(
+                  color: _primaryColor,
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
                 ),
