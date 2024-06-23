@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:laute_flaute/features/classes/data/class_repository.dart';
 import 'package:laute_flaute/features/classes/domain/class.dart';
 import 'package:laute_flaute/screens/add_class_dialogue.dart';
+import 'package:laute_flaute/utils/utils.dart';
 
 class StartScreen extends StatefulWidget {
   const StartScreen({super.key});
@@ -13,7 +14,7 @@ class StartScreen extends StatefulWidget {
 
 class _StartScreenState extends State<StartScreen> {
   final ClassRepository _classRepository = ClassRepository();
-  final _primaryColor = const Color.fromARGB(255, 17, 48, 101);
+  final _colorTheme = CustomThemeColors();
 
   @override
   void initState() {
@@ -50,13 +51,13 @@ class _StartScreenState extends State<StartScreen> {
           child: Text(
             'Laute Flaute',
             style: GoogleFonts.aBeeZee(
-              color: Colors.amberAccent,
+              color: _colorTheme.highlightColor,
               fontSize: 30.0,
               fontWeight: FontWeight.bold,
             ),
           ),
         ),
-        backgroundColor: _primaryColor,
+        backgroundColor: _colorTheme.primaryColor,
       ),
       body: Center(
         child: FutureBuilder<List<Class>>(
@@ -96,13 +97,13 @@ class _StartScreenState extends State<StartScreen> {
                                 width: double.infinity,
                                 height: double.infinity,
                                 decoration: BoxDecoration(
-                                  color: _primaryColor,
+                                  color: _colorTheme.primaryColor,
                                   borderRadius: BorderRadius.circular(16),
                                 ),
-                                child: const Icon(
+                                child: Icon(
                                   Icons.add,
                                   size: 60,
-                                  color: Colors.amberAccent,
+                                  color: _colorTheme.highlightColor,
                                 ),
                               ),
                             ),
@@ -122,10 +123,9 @@ class _StartScreenState extends State<StartScreen> {
                       final classToDisplay = classes[index];
                       return GestureDetector(
                         onTap: () {
-                          // Handle tapping on the class item
+                          // TODO: Navigate to class screen
                         },
                         onLongPress: () {
-                          // Handle long press on the class item
                           _deleteClassDialogue(context, classToDisplay);
                         },
                         child: Column(
@@ -191,25 +191,46 @@ class _StartScreenState extends State<StartScreen> {
         title: Text(
           'Klasse löschen?',
           style: GoogleFonts.aBeeZee(
-            color: _primaryColor,
+            color: _colorTheme.primaryColor,
             fontSize: 24,
             fontWeight: FontWeight.bold,
           ),
         ),
-        content: Text('Möchten Sie ${classToDisplay.name} wirklich löschen?'),
+        content: Text(
+          'Möchten Sie ${classToDisplay.name} und alle zugehörigen Messungen wirklich löschen?',
+          style: GoogleFonts.aBeeZee(),
+        ),
         actions: [
-          TextButton(
-            onPressed: () {
-              Navigator.pop(context);
-            },
-            child: const Text('Abbrechen'),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: _colorTheme.primaryColor,
+              shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(8)),
+              ),
+              padding: const EdgeInsets.all(16),
+            ),
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(
+              "Abbrechen",
+              style: GoogleFonts.aBeeZee(color: _colorTheme.highlightColor),
+            ),
           ),
-          TextButton(
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.white,
+              shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(8)),
+              ),
+              padding: const EdgeInsets.all(16),
+            ),
             onPressed: () async {
               await _deleteClass(classToDisplay);
-              Navigator.pop(context);
+              Navigator.pop(context, true);
             },
-            child: const Text('Löschen'),
+            child: Text(
+              "Löschen",
+              style: GoogleFonts.aBeeZee(color: _colorTheme.primaryColor),
+            ),
           ),
         ],
       ),

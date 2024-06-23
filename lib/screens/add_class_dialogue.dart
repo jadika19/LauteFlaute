@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:laute_flaute/features/classes/data/class_repository.dart';
 import 'package:laute_flaute/features/classes/domain/class.dart';
+import 'package:laute_flaute/utils/utils.dart';
 import 'package:uuid/uuid.dart';
 
 class AddClassDialog extends StatefulWidget {
@@ -15,7 +16,7 @@ class _AddClassDialogState extends State<AddClassDialog> {
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
   final _iconController = TextEditingController();
-  final _primaryColor = const Color.fromARGB(255, 17, 48, 101);
+  final _themeColors = CustomThemeColors();
 
   final ClassRepository _classRepository = ClassRepository();
   bool _isValid = false;
@@ -65,7 +66,7 @@ class _AddClassDialogState extends State<AddClassDialog> {
               Text(
                 'Neue Klasse hinzufügen',
                 style: GoogleFonts.aBeeZee(
-                  color: _primaryColor,
+                  color: _themeColors.primaryColor,
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
                 ),
@@ -120,9 +121,8 @@ class _AddClassDialogState extends State<AddClassDialog> {
                   const SizedBox(width: 8),
                   ElevatedButton(
                     style: FilledButton.styleFrom(
-                      backgroundColor: _isValid
-                          ? const Color.fromARGB(255, 17, 48, 101)
-                          : Colors.grey,
+                      backgroundColor:
+                          _isValid ? _themeColors.primaryColor : Colors.grey,
                       shape: const RoundedRectangleBorder(
                         borderRadius: BorderRadius.all(Radius.circular(8)),
                       ),
@@ -131,7 +131,8 @@ class _AddClassDialogState extends State<AddClassDialog> {
                     onPressed: _isValid ? _addClass : null,
                     child: Icon(
                       Icons.check,
-                      color: _isValid ? Colors.amberAccent : Colors.black,
+                      color:
+                          _isValid ? _themeColors.highlightColor : Colors.black,
                     ),
                   ),
                 ],
