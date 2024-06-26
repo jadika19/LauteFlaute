@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:laute_flaute/features/classes/data/class_repository.dart';
 import 'package:laute_flaute/features/classes/domain/class.dart';
 import 'package:laute_flaute/screens/add_class_dialogue.dart';
+import 'package:laute_flaute/screens/class_profile_screen.dart';
 import 'package:laute_flaute/utils/utils.dart';
 
 class StartScreen extends StatefulWidget {
@@ -123,7 +124,7 @@ class _StartScreenState extends State<StartScreen> {
                       final classToDisplay = classes[index];
                       return GestureDetector(
                         onTap: () {
-                          // TODO: Navigate to class screen
+                          _navgiteToClassProfileScreen(classToDisplay);
                         },
                         onLongPress: () {
                           _deleteClassDialogue(context, classToDisplay);
@@ -233,6 +234,15 @@ class _StartScreenState extends State<StartScreen> {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  void _navgiteToClassProfileScreen(Class classToDisplay) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => ClassProfileScreen(classToDisplay),
       ),
     );
   }

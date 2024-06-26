@@ -19,6 +19,6 @@ class Class {
 
   @override
   String toString() {
-    return 'Dog{id: $id, name: $name, icon: $icon}';
+    return 'Class{id: $id, name: $name, icon: $icon}';
   }
 }
