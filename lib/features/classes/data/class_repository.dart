@@ -19,8 +19,9 @@ class ClassRepository {
             'id': id as String,
             'name': name as String,
             'icon': icon as int,
+            'decibelLevel': decibelLevel as int,
           } in classMap)
-        Class(id: id, name: name, icon: icon),
+        Class(id: id, name: name, icon: icon, decibelLevel: decibelLevel),
     ];
   }
 

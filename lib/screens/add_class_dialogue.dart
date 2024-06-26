@@ -35,8 +35,8 @@ class _AddClassDialogState extends State<AddClassDialog> {
 
       var uuid = const Uuid();
       final newID = uuid.v4();
-      await _classRepository
-          .insertClass(Class(id: newID, name: name, icon: icon));
+      await _classRepository.insertClass(
+          Class(id: newID, name: name, icon: icon, decibelLevel: 60));
 
       Navigator.pop(context, true);
     }

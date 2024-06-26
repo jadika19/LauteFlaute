@@ -2,11 +2,13 @@ class Class {
   final String id;
   final String name;
   final int icon;
+  final int decibelLevel;
 
   const Class({
     required this.id,
     required this.name,
     required this.icon,
+    required this.decibelLevel,
   });
 
   Map<String, Object?> toMap() {
@@ -14,11 +16,21 @@ class Class {
       'id': id,
       'name': name,
       'icon': icon,
+      'decibelLevel': decibelLevel,
     };
+  }
+
+  factory Class.fromMap(Map<String, dynamic> map) {
+    return Class(
+      id: map['id'],
+      name: map['name'],
+      icon: map['icon'],
+      decibelLevel: map['decibelLevel'],
+    );
   }
 
   @override
   String toString() {
-    return 'Class{id: $id, name: $name, icon: $icon}';
+    return 'Class{id: $id, name: $name, icon: $icon, decibelLevel: $decibelLevel}';
   }
 }
