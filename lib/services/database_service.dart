@@ -21,16 +21,37 @@ class DatabaseService {
 
   Future<Database> _initDatabase() async {
     final databasePath = await getDatabasesPath();
-    final path = join(databasePath, 'class_database.db');
+    final path = join(databasePath, 'laute_flaute.db');
 
     return openDatabase(
       path,
-      onCreate: (db, version) {
-        return db.execute(
-          'CREATE TABLE class(id TEXT PRIMARY KEY, name TEXT UNIQUE, icon INTEGER)',
+      onCreate: (db, version) async {
+        // Enable foreign key support
+        await db.execute('PRAGMA foreign_keys = ON');
+
+        // Create the class table
+        await db.execute(
+          'CREATE TABLE class('
+          'id TEXT PRIMARY KEY, '
+          'name TEXT NOT NULL, '
+          'icon INTEGER NOT NULL DEFAULT 0, '
+          'decibelLevel INTEGER NOT NULL DEFAULT 0'
+          ')',
         );
+
+        // Create the recording table with foreign key constraint
+        await db.execute('CREATE TABLE recording('
+            'id TEXT PRIMARY KEY, '
+            'classId TEXT NOT NULL, '
+            'recordStartTime TEXT NOT NULL, '
+            'redTime INTEGER, '
+            'yellowTime INTEGER, '
+            'greenTime INTEGER, '
+            'decibelLevel INTEGER NOT NULL DEFAULT 0, '
+            'FOREIGN KEY(classId) REFERENCES class(id) ON DELETE CASCADE'
+            ')');
       },
-      version: 2,
+      version: 1,
     );
   }
 }
