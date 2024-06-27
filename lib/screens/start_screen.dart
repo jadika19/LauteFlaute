@@ -4,6 +4,7 @@ import 'package:laute_flaute/features/classes/data/class_repository.dart';
 import 'package:laute_flaute/features/classes/domain/class.dart';
 import 'package:laute_flaute/screens/add_class_dialogue.dart';
 import 'package:laute_flaute/screens/class_profile_screen.dart';
+import 'package:laute_flaute/utils/icon_map.dart';
 import 'package:laute_flaute/utils/utils.dart';
 
 class StartScreen extends StatefulWidget {
@@ -146,8 +147,8 @@ class _StartScreenState extends State<StartScreen> {
                                       color: Colors.grey.shade200,
                                       borderRadius: BorderRadius.circular(16),
                                     ),
-                                    child: const Icon(
-                                      Icons.apps,
+                                    child: Icon(
+                                      iconMap[classToDisplay.icon],
                                       size: 60,
                                       color: Colors.grey,
                                     ),
