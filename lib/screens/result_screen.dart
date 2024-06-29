@@ -76,10 +76,8 @@ class ResultScreen extends StatelessWidget {
 }
 
 class PieChartResult extends StatelessWidget {
-
+  const PieChartResult(this.recording, {super.key});
   final Recording recording;
-
-  PieChartResult(this.recording);
 
   @override
   Widget build(BuildContext context) {
@@ -102,7 +100,7 @@ class PieChartResult extends StatelessWidget {
       //chartLegendSpacing: 32,
       chartRadius: MediaQuery.of(context).size.width / 1.3,
       colorList: colorList,
-      //initialAngleInDegree: 0,
+      initialAngleInDegree: 270,
       chartType: ChartType.disc,
       ringStrokeWidth: 32,
       legendOptions: const LegendOptions(
