@@ -44,9 +44,9 @@ class ResultScreen extends StatelessWidget {
           children: [
             Text(
               'Insgesamt: ${_totalRecordingTime()} Minuten',
-              style: const TextStyle(
+              style: GoogleFonts.aBeeZee(
+                fontSize: 25.0,
                 fontWeight: FontWeight.bold,
-                fontSize: 20,
               ),
             ),
             PieChartResult(_recording),
