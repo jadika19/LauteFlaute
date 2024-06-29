@@ -4,10 +4,13 @@ import 'package:laute_flaute/features/classes/domain/class.dart';
 import 'package:laute_flaute/utils/utils.dart';
 import 'package:pie_chart/pie_chart.dart';
 
+import '../features/recordings/domain/recording.dart';
+
 class ResultScreen extends StatelessWidget {
-  ResultScreen(this._class, {super.key});
+  ResultScreen(this._class, this._recording, {super.key});
 
   final Class _class;
+  final Recording _recording;
   final _colorTheme = CustomThemeColors();
 
   @override
@@ -28,7 +31,7 @@ class ResultScreen extends StatelessWidget {
         actions: [
           IconButton(
             color: Colors.white,
-            icon: Icon(Icons.close),
+            icon: const Icon(Icons.close),
             onPressed: () {
               _navigateToContextScreen(context, _class);
             },
@@ -39,14 +42,14 @@ class ResultScreen extends StatelessWidget {
       body: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Text(
-              'Insgesamt: 60 Minuten',
-              style: TextStyle(
+            Text(
+              'Insgesamt: ${_totalRecordingTime()} Minuten',
+              style: const TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: 20,
               ),
             ),
-            PieChartResult(),
+            PieChartResult(_recording),
           ]
       ),
     );
@@ -56,29 +59,50 @@ class ResultScreen extends StatelessWidget {
     Navigator.pop(context);
     Navigator.pop(context);
   }
+
+  int _totalRecordingTime() {
+    int totalMinutes = 0;
+    if (_recording.redTime != null) {
+      totalMinutes += _recording.redTime!.inMinutes;
+    }
+    if (_recording.yellowTime != null) {
+      totalMinutes += _recording.yellowTime!.inMinutes;
+    }
+    if (_recording.greenTime != null) {
+      totalMinutes += _recording.greenTime!.inMinutes;
+    }
+    return totalMinutes;
+  }
 }
 
 class PieChartResult extends StatelessWidget {
-  final Map<String, double> dataMap = {
-    "5 Minuten": 5,
-    "15 Minuten": 15,
-    "40 Minuten": 40,
-  };
 
-  final List<Color> colorList = [
-    Colors.red,
-    Colors.yellow,
-    Colors.green,
-  ];
+  final Recording recording;
+
+  PieChartResult(this.recording);
 
   @override
   Widget build(BuildContext context) {
+
+    final Map<String, double> dataMap = {
+      "Rot": recording.redTime?.inMinutes.toDouble() ?? 0,
+      "Gelb": recording.yellowTime?.inMinutes.toDouble() ?? 0,
+      "Grün": recording.greenTime?.inMinutes.toDouble() ?? 0,
+    };
+
+    final List<Color> colorList = [
+      Colors.red,
+      Colors.yellow,
+      Colors.green,
+    ];
+
     return PieChart(
       dataMap: dataMap,
       animationDuration: const Duration(milliseconds: 800),
       //chartLegendSpacing: 32,
       chartRadius: MediaQuery.of(context).size.width / 1.3,
       colorList: colorList,
+      //initialAngleInDegree: 0,
       chartType: ChartType.disc,
       ringStrokeWidth: 32,
       legendOptions: const LegendOptions(

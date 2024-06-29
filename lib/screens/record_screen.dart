@@ -4,6 +4,8 @@ import 'package:laute_flaute/features/classes/domain/class.dart';
 import 'package:laute_flaute/screens/result_screen.dart';
 import 'package:laute_flaute/utils/utils.dart';
 
+import '../features/recordings/domain/recording.dart';
+
 class RecordScreen extends StatefulWidget {
   const RecordScreen(this._class, {super.key});
   final Class _class;
@@ -20,6 +22,17 @@ class _RecordScreenState extends State<RecordScreen> {
 
   @override
   Widget build(BuildContext context) {
+
+    Recording recordingDummy = Recording(
+      id: 'dummyID',
+      classId: 'dummyClassID',
+      recordStartTime: DateTime.parse('2024-06-29T10:00:00Z'),
+      redTime: Duration(minutes: 5),
+      yellowTime: Duration(minutes: 25),
+      greenTime: Duration(minutes: 40),
+      decibelLevel: 70
+    );
+
     print("Recording");
     return Scaffold(
       appBar: AppBar(
@@ -39,7 +52,7 @@ class _RecordScreenState extends State<RecordScreen> {
             ),
             RawMaterialButton(
               onPressed: () {
-                _navigateToResultScreen(context, _class);
+                _navigateToResultScreen(context, _class, recordingDummy);
               },
               elevation: 2.0,
               fillColor: Colors.red,
@@ -53,11 +66,11 @@ class _RecordScreenState extends State<RecordScreen> {
     );
   }
 
-  void _navigateToResultScreen(BuildContext context, classToRecord) {
+  void _navigateToResultScreen(BuildContext context, classToRecord, recordingToResult) {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => ResultScreen(classToRecord),
+        builder: (context) => ResultScreen(classToRecord, recordingToResult),
       ),
     );
   }
