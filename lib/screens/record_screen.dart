@@ -1,6 +1,4 @@
 import 'dart:async';
-import 'dart:ffi';
-import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -9,6 +7,8 @@ import 'package:laute_flaute/screens/result_screen.dart';
 import 'package:laute_flaute/utils/utils.dart';
 import 'package:noise_meter/noise_meter.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:laute_flaute/features/recordings/domain/recording.dart';
+import 'package:laute_flaute/features/recordings/data/recording_repository.dart';
 
 class RecordScreen extends StatefulWidget {
   const RecordScreen(this._class, {super.key});
@@ -27,7 +27,8 @@ class _RecordScreenState extends State<RecordScreen> {
   StreamSubscription<NoiseReading>? _noiseSubscription;
   NoiseReading? _latestReading;
   NoiseMeter? noiseMeter;
-  int threshold = 80;
+  // Hier Klassenschwellenwert statt den hardgecodeten Wert nehmen.
+  int threshold = 60;
   double yellowPercentage = 0.6;
   final recordedTimeOnRed = Stopwatch();
   final recordedTimeOnYellow = Stopwatch();
@@ -98,7 +99,7 @@ class _RecordScreenState extends State<RecordScreen> {
           children: [
             Center(
               child: Text(
-                'Beenden',
+                'Aufnahme stoppen',
                 style: GoogleFonts.aBeeZee(
                   color: _colorTheme.highlightColor,
                   fontSize: 30.0,
@@ -112,6 +113,11 @@ class _RecordScreenState extends State<RecordScreen> {
               },
               elevation: 2.0,
               fillColor: Colors.red,
+              child: Icon(
+                Icons.stop,
+                color: Colors.white, // Setzt die Farbe des Icons
+                size: 35.0, // Setzt die Größe des Icons
+              ),
               padding: const EdgeInsets.all(15.0),
               shape: const CircleBorder(),
             ),
@@ -216,8 +222,22 @@ class _RecordScreenState extends State<RecordScreen> {
     return "$minutes:$seconds";
   }
 
+  void saveRecording() {
+    Recording recording = Recording(
+      id: DateTime.now().toString(),
+      classId: _class.id,
+      recordStartTime: DateTime.now(),
+      redTime: recordedTimeOnRed.elapsed,
+      yellowTime: recordedTimeOnYellow.elapsed,
+      greenTime: recordedTimeOnGreen.elapsed,
+      decibelLevel: maxDecibel.toInt(),
+    );
+    RecordingRepository().insertRecording(recording);
+  }
+
   void _navigateToResultScreen(BuildContext context, classToRecord) {
     stop();
+    saveRecording();
     Navigator.push(
       context,
       MaterialPageRoute(
