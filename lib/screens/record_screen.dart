@@ -27,10 +27,12 @@ class _RecordScreenState extends State<RecordScreen> {
   StreamSubscription<NoiseReading>? _noiseSubscription;
   NoiseReading? _latestReading;
   NoiseMeter? noiseMeter;
-  double? maxDB;
-  double? recordedTimeOver50DB;
-  double? recordedTimeUnder50DB;
-  String? outputText;
+  int threshold = 80;
+  double yellowPercentage = 0.6;
+  final recordedTimeOnRed = Stopwatch();
+  final recordedTimeOnYellow = Stopwatch();
+  final recordedTimeOnGreen = Stopwatch();
+  var maxDecibel = 0.0;
 
   @override
   void initState() {
@@ -39,15 +41,30 @@ class _RecordScreenState extends State<RecordScreen> {
   }
 
   void onData(NoiseReading noiseReading) {
-    setState(() => _latestReading = noiseReading);
-    maxDB = noiseReading.maxDecibel;
-    if (noiseReading.maxDecibel > 50) {
-      recordedTimeOver50DB = (recordedTimeOver50DB ?? 0) + 0.1;
-    } else {
-      recordedTimeUnder50DB = (recordedTimeUnder50DB ?? 0) + 0.1;
-    }
     setState(() {
-      // Hier später die Ausgabe anpassen
+      _latestReading = noiseReading;
+
+      if (_latestReading!.maxDecibel > maxDecibel) {
+        maxDecibel = _latestReading!.maxDecibel;
+      }
+
+      if (noiseReading.meanDecibel > threshold &&
+          recordedTimeOnRed.isRunning == false) {
+        recordedTimeOnGreen.stop();
+        recordedTimeOnYellow.stop();
+        recordedTimeOnRed.start();
+      } else if (noiseReading.meanDecibel < threshold &&
+          noiseReading.maxDecibel > (threshold * yellowPercentage) &&
+          recordedTimeOnYellow.isRunning == false) {
+        recordedTimeOnRed.stop();
+        recordedTimeOnGreen.stop();
+        recordedTimeOnYellow.start();
+      } else if (noiseReading.meanDecibel < (threshold * yellowPercentage) &&
+          recordedTimeOnGreen.isRunning == false) {
+        recordedTimeOnRed.stop();
+        recordedTimeOnYellow.stop();
+        recordedTimeOnGreen.start();
+      }
     });
   }
 
@@ -73,7 +90,6 @@ class _RecordScreenState extends State<RecordScreen> {
 
   @override
   Widget build(BuildContext context) {
-    print(_latestReading);
     return Scaffold(
       appBar: AppBar(
         leading: null,
@@ -105,14 +121,99 @@ class _RecordScreenState extends State<RecordScreen> {
       ),
       body: Column(
         children: [
-          Text(
-            'Aktuelle Lautstärke: ${_latestReading?.meanDecibel.toStringAsFixed(2)} dB',
+          const SizedBox(height: 20),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              const SizedBox(width: 10),
+              Container(
+                width: MediaQuery.of(context).size.width * 0.5,
+                height: MediaQuery.of(context).size.width * 0.5,
+                decoration: BoxDecoration(
+                  color:
+                      getCircleColor(recordedTimeOnRed.isRunning, Colors.red),
+                  shape: BoxShape.circle,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Text(
+                formatDuration(recordedTimeOnRed.elapsed),
+                style: GoogleFonts.aBeeZee(
+                  color: Colors.red,
+                  fontSize: 30.0,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
           ),
-          Text(
-              'Maximale Lautstärke: ${_latestReading?.maxDecibel.toStringAsFixed(2)} dB'),
+          const SizedBox(height: 10),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              const SizedBox(width: 10),
+              Container(
+                width: MediaQuery.of(context).size.width * 0.5,
+                height: MediaQuery.of(context).size.width * 0.5,
+                decoration: BoxDecoration(
+                  color: getCircleColor(
+                      recordedTimeOnYellow.isRunning, Colors.yellow),
+                  shape: BoxShape.circle,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Text(
+                formatDuration(recordedTimeOnYellow.elapsed),
+                style: GoogleFonts.aBeeZee(
+                  color: Colors.yellow,
+                  fontSize: 30.0,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              const SizedBox(width: 10),
+              Container(
+                width: MediaQuery.of(context).size.width * 0.5,
+                height: MediaQuery.of(context).size.width * 0.5,
+                decoration: BoxDecoration(
+                  color: getCircleColor(
+                      recordedTimeOnGreen.isRunning, Colors.green),
+                  shape: BoxShape.circle,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Text(
+                formatDuration(recordedTimeOnGreen.elapsed),
+                style: GoogleFonts.aBeeZee(
+                  color: Colors.green,
+                  fontSize: 30.0,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );
+  }
+
+  Color getCircleColor(bool isRunning, Color color) {
+    if (isRunning) {
+      return color;
+    } else {
+      return Colors.grey;
+    }
+  }
+
+  String formatDuration(Duration duration) {
+    String twoDigits(int n) => n.toString().padLeft(2, '0');
+    String minutes = twoDigits(duration.inMinutes.remainder(60));
+    String seconds = twoDigits(duration.inSeconds.remainder(60));
+    return "$minutes:$seconds";
   }
 
   void _navigateToResultScreen(BuildContext context, classToRecord) {
