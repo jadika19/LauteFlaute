@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -9,6 +10,7 @@ import 'package:noise_meter/noise_meter.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:laute_flaute/features/recordings/domain/recording.dart';
 import 'package:laute_flaute/features/recordings/data/recording_repository.dart';
+import 'package:uuid/uuid.dart';
 
 class RecordScreen extends StatefulWidget {
   const RecordScreen(this._class, {super.key});
@@ -21,47 +23,55 @@ class RecordScreen extends StatefulWidget {
 class _RecordScreenState extends State<RecordScreen> {
   _RecordScreenState(this._class);
   final _colorTheme = CustomThemeColors();
-  var _class;
+  final Class _class;
+  final RecordingRepository _recordingRepository = RecordingRepository();
+  late Recording _recording;
 
-  // Noise meter
   StreamSubscription<NoiseReading>? _noiseSubscription;
-  NoiseReading? _latestReading;
   NoiseMeter? noiseMeter;
-  // Hier Klassenschwellenwert statt den hardgecodeten Wert nehmen.
+  // TODO: Hier Klassenschwellenwert statt den hardgecodeten Wert nehmen.
   int threshold = 60;
   double yellowPercentage = 0.6;
+  final delayUntilStateChangeInMilliseconds = 500;
+  late double greenToYellowThreshold;
+  final elapsedStateTime = Stopwatch();
   final recordedTimeOnRed = Stopwatch();
   final recordedTimeOnYellow = Stopwatch();
   final recordedTimeOnGreen = Stopwatch();
-  var maxDecibel = 0.0;
+  final _recordStartTime = DateTime.now();
 
   @override
   void initState() {
+    greenToYellowThreshold = threshold * yellowPercentage;
+    elapsedStateTime.start();
     start();
     super.initState();
   }
 
   void onData(NoiseReading noiseReading) {
     setState(() {
-      _latestReading = noiseReading;
-
-      if (_latestReading!.maxDecibel > maxDecibel) {
-        maxDecibel = _latestReading!.maxDecibel;
-      }
-
       if (noiseReading.meanDecibel > threshold &&
-          recordedTimeOnRed.isRunning == false) {
+          !recordedTimeOnRed.isRunning &&
+          elapsedStateTime.elapsed.inMilliseconds >
+              delayUntilStateChangeInMilliseconds) {
+        elapsedStateTime.reset();
         recordedTimeOnGreen.stop();
         recordedTimeOnYellow.stop();
         recordedTimeOnRed.start();
-      } else if (noiseReading.meanDecibel < threshold &&
-          noiseReading.maxDecibel > (threshold * yellowPercentage) &&
-          recordedTimeOnYellow.isRunning == false) {
+      } else if (noiseReading.meanDecibel <= threshold &&
+          noiseReading.meanDecibel >= greenToYellowThreshold &&
+          !recordedTimeOnYellow.isRunning &&
+          elapsedStateTime.elapsed.inMilliseconds >
+              delayUntilStateChangeInMilliseconds) {
+        elapsedStateTime.reset();
         recordedTimeOnRed.stop();
         recordedTimeOnGreen.stop();
         recordedTimeOnYellow.start();
-      } else if (noiseReading.meanDecibel < (threshold * yellowPercentage) &&
-          recordedTimeOnGreen.isRunning == false) {
+      } else if (noiseReading.meanDecibel < greenToYellowThreshold &&
+          !recordedTimeOnGreen.isRunning &&
+          elapsedStateTime.elapsed.inMilliseconds >
+              delayUntilStateChangeInMilliseconds) {
+        elapsedStateTime.reset();
         recordedTimeOnRed.stop();
         recordedTimeOnYellow.stop();
         recordedTimeOnGreen.start();
@@ -70,7 +80,6 @@ class _RecordScreenState extends State<RecordScreen> {
   }
 
   void onError(Object error) {
-    print(error);
     stop();
   }
 
@@ -91,6 +100,15 @@ class _RecordScreenState extends State<RecordScreen> {
 
   @override
   Widget build(BuildContext context) {
+    double screenHeight = MediaQuery.of(context).size.height;
+    double screenWidth = MediaQuery.of(context).size.width;
+    double appBarHeight = screenHeight * 0.08;
+    double fontSize = screenHeight * 0.04;
+    double buttonSize = screenWidth * 0.15;
+    double circleSize = screenHeight * 0.275;
+    double maxWidth = screenWidth * 0.55;
+    circleSize = min(circleSize, maxWidth);
+
     return Scaffold(
       appBar: AppBar(
         leading: null,
@@ -102,39 +120,43 @@ class _RecordScreenState extends State<RecordScreen> {
                 'Aufnahme stoppen',
                 style: GoogleFonts.aBeeZee(
                   color: _colorTheme.highlightColor,
-                  fontSize: 30.0,
+                  fontSize: fontSize,
                   fontWeight: FontWeight.bold,
                 ),
               ),
             ),
+            const SizedBox(width: 9),
             RawMaterialButton(
               onPressed: () {
                 _navigateToResultScreen(context, _class);
               },
+              constraints: BoxConstraints.tightFor(
+                  width: buttonSize, height: buttonSize),
               elevation: 2.0,
               fillColor: Colors.red,
-              child: Icon(
-                Icons.stop,
-                color: Colors.white, // Setzt die Farbe des Icons
-                size: 35.0, // Setzt die Größe des Icons
-              ),
-              padding: const EdgeInsets.all(15.0),
+              padding: const EdgeInsets.all(5.0),
               shape: const CircleBorder(),
+              child: const Icon(
+                Icons.stop,
+                color: Colors.white,
+                size: 45.0,
+              ),
             ),
           ],
         ),
+        toolbarHeight: appBarHeight,
         backgroundColor: _colorTheme.primaryColor,
       ),
       body: Column(
         children: [
-          const SizedBox(height: 20),
+          const SizedBox(height: 10),
           Row(
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               const SizedBox(width: 10),
               Container(
-                width: MediaQuery.of(context).size.width * 0.5,
-                height: MediaQuery.of(context).size.width * 0.5,
+                width: circleSize,
+                height: circleSize,
                 decoration: BoxDecoration(
                   color:
                       getCircleColor(recordedTimeOnRed.isRunning, Colors.red),
@@ -158,8 +180,8 @@ class _RecordScreenState extends State<RecordScreen> {
             children: [
               const SizedBox(width: 10),
               Container(
-                width: MediaQuery.of(context).size.width * 0.5,
-                height: MediaQuery.of(context).size.width * 0.5,
+                width: circleSize,
+                height: circleSize,
                 decoration: BoxDecoration(
                   color: getCircleColor(
                       recordedTimeOnYellow.isRunning, Colors.yellow),
@@ -183,8 +205,8 @@ class _RecordScreenState extends State<RecordScreen> {
             children: [
               const SizedBox(width: 10),
               Container(
-                width: MediaQuery.of(context).size.width * 0.5,
-                height: MediaQuery.of(context).size.width * 0.5,
+                width: circleSize,
+                height: circleSize,
                 decoration: BoxDecoration(
                   color: getCircleColor(
                       recordedTimeOnGreen.isRunning, Colors.green),
@@ -217,24 +239,32 @@ class _RecordScreenState extends State<RecordScreen> {
 
   String formatDuration(Duration duration) {
     String twoDigits(int n) => n.toString().padLeft(2, '0');
+    String hours = twoDigits(duration.inHours);
     String minutes = twoDigits(duration.inMinutes.remainder(60));
     String seconds = twoDigits(duration.inSeconds.remainder(60));
-    return "$minutes:$seconds";
+    if (duration.inHours > 0) {
+      return "$hours:$minutes:$seconds";
+    } else {
+      return "$minutes:$seconds";
+    }
   }
 
   void saveRecording() {
+    Uuid uuid = const Uuid();
     Recording recording = Recording(
-      id: DateTime.now().toString(),
+      id: uuid.v4(),
       classId: _class.id,
-      recordStartTime: DateTime.now(),
+      recordStartTime: _recordStartTime,
       redTime: recordedTimeOnRed.elapsed,
       yellowTime: recordedTimeOnYellow.elapsed,
       greenTime: recordedTimeOnGreen.elapsed,
-      decibelLevel: maxDecibel.toInt(),
+      decibelLevel: _class.decibelLevel,
     );
-    RecordingRepository().insertRecording(recording);
+    _recording = recording;
+    _recordingRepository.insertRecording(_recording);
   }
 
+  // TODO: Recording statt Klasse übergeben
   void _navigateToResultScreen(BuildContext context, classToRecord) {
     stop();
     saveRecording();
