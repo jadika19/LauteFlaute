@@ -21,8 +21,8 @@ class _StartScreenState extends State<StartScreen> {
   @override
   void initState() {
     super.initState();
-    //remove comments for debugging to delete all classes
-    //_classRepository.deleteAllClasses();
+    // Uncomment for debugging to delete all classes
+    // _classRepository.deleteAllClasses();
   }
 
   Future<void> _refreshClasses() async {
@@ -43,6 +43,16 @@ class _StartScreenState extends State<StartScreen> {
     if (result == true) {
       setState(() {});
     }
+  }
+
+  IconData? getIconDataFromKey(String key) {
+    for (var iconMap in iconList) {
+      if (iconMap.containsKey(key)) {
+        return iconMap[key];
+      }
+    }
+    debugPrint("No icon found for key: $key");
+    return Icons.school;
   }
 
   @override
@@ -125,7 +135,7 @@ class _StartScreenState extends State<StartScreen> {
                       final classToDisplay = classes[index];
                       return GestureDetector(
                         onTap: () {
-                          _navgiteToClassProfileScreen(classToDisplay);
+                          _navigateToClassProfileScreen(classToDisplay);
                         },
                         onLongPress: () {
                           _deleteClassDialogue(context, classToDisplay);
@@ -148,9 +158,9 @@ class _StartScreenState extends State<StartScreen> {
                                       borderRadius: BorderRadius.circular(16),
                                     ),
                                     child: Icon(
-                                      iconMap[classToDisplay.icon],
+                                      getIconDataFromKey(classToDisplay.icon),
                                       size: 60,
-                                      color: Colors.grey,
+                                      color: _colorTheme.primaryColor,
                                     ),
                                   ),
                                 ],
@@ -158,8 +168,7 @@ class _StartScreenState extends State<StartScreen> {
                             ),
                             const SizedBox(height: 8),
                             SizedBox(
-                              width:
-                                  100, // Set a fixed width to constrain text length
+                              width: 100,
                               child: Text(
                                 classToDisplay.name.length > 11
                                     ? '${classToDisplay.name.substring(0, 8)}...'
@@ -239,7 +248,7 @@ class _StartScreenState extends State<StartScreen> {
     );
   }
 
-  void _navgiteToClassProfileScreen(Class classToDisplay) {
+  void _navigateToClassProfileScreen(Class classToDisplay) {
     Navigator.push(
       context,
       MaterialPageRoute(

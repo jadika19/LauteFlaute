@@ -5,6 +5,7 @@ import 'package:laute_flaute/features/classes/domain/class.dart';
 import 'package:laute_flaute/utils/icon_map.dart';
 import 'package:laute_flaute/utils/utils.dart';
 import 'package:uuid/uuid.dart';
+import 'package:flutter_iconpicker/flutter_iconpicker.dart';
 
 class AddClassDialog extends StatefulWidget {
   const AddClassDialog({super.key});
@@ -18,10 +19,30 @@ class _AddClassDialogState extends State<AddClassDialog> {
   final _nameController = TextEditingController();
   final _iconController = TextEditingController();
   final _themeColors = CustomThemeColors();
-  int? _selectedIconIndex;
 
   final ClassRepository _classRepository = ClassRepository();
   bool _isValid = false;
+
+  Icon? _icon;
+  String? _iconKey;
+
+  _pickIcon() async {
+    IconData? icon = await showIconPicker(
+      context,
+      iconPackModes: [IconPack.custom],
+      customIconPack: {
+        for (var iconMap in iconList) iconMap.keys.first: iconMap.values.first
+      },
+    );
+
+    _icon = Icon(icon);
+    _iconKey = iconList
+        .firstWhere((element) => element.values.first == icon)
+        .keys
+        .first;
+    setState(() {});
+    debugPrint('Picked Icon: $icon');
+  }
 
   @override
   void dispose() {
@@ -33,12 +54,11 @@ class _AddClassDialogState extends State<AddClassDialog> {
   void _addClass() async {
     if (_formKey.currentState!.validate()) {
       final name = _nameController.text;
-      final icon = _selectedIconIndex ?? 0;
 
       var uuid = const Uuid();
       final newID = uuid.v4();
-      await _classRepository.insertClass(
-          Class(id: newID, name: name, icon: icon, decibelLevel: 60));
+      await _classRepository.insertClass(Class(
+          id: newID, name: name, icon: _iconKey ?? 'school', decibelLevel: 60));
 
       Navigator.pop(context, true);
     }
@@ -86,50 +106,14 @@ class _AddClassDialogState extends State<AddClassDialog> {
               },
             ),
             const SizedBox(height: 16),
-            Text(
-              'Symbol auswählen',
-              style: GoogleFonts.aBeeZee(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-              ),
+            ElevatedButton(
+              onPressed: _pickIcon,
+              child: const Text('Icon auswählen'),
             ),
-            const SizedBox(height: 8),
-            GridView.builder(
-              shrinkWrap: true,
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 3,
-                childAspectRatio: 1,
-                crossAxisSpacing: 8,
-                mainAxisSpacing: 8,
-              ),
-              itemCount: iconMap.length,
-              itemBuilder: (context, index) {
-                return GestureDetector(
-                  onTap: () {
-                    setState(() {
-                      _selectedIconIndex = index;
-                    });
-                  },
-                  child: Container(
-                    decoration: BoxDecoration(
-                      border: Border.all(
-                        color: _selectedIconIndex == index
-                            ? _themeColors.primaryColor
-                            : Colors.transparent,
-                        width: 2,
-                      ),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Icon(
-                      iconMap[index],
-                      size: 48,
-                      color: _selectedIconIndex == index
-                          ? _themeColors.primaryColor
-                          : Colors.grey,
-                    ),
-                  ),
-                );
-              },
+            const SizedBox(height: 10),
+            AnimatedSwitcher(
+              duration: const Duration(milliseconds: 300),
+              child: _icon ?? Container(),
             ),
             const SizedBox(height: 16),
             Row(

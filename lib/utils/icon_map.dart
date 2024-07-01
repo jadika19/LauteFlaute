@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
-const Map<int, IconData> iconMap = {
-  0: Icons.school,
-  1: Icons.book,
-  2: Icons.laptop,
-  3: Icons.science,
-  4: Icons.art_track,
-  5: Icons.music_note,
-  6: Icons.sports_soccer,
-  7: Icons.history,
-  8: Icons.language,
-};
+const List<Map<String, IconData>> iconList = [
+  {'school': IconData(0xe80c, fontFamily: 'MaterialIcons')},
+  {'book': IconData(0xe865, fontFamily: 'MaterialIcons')},
+  {'laptop': IconData(0xe31e, fontFamily: 'MaterialIcons')},
+  {'science': IconData(0xea4b, fontFamily: 'MaterialIcons')},
+  {'art_track': IconData(0xe60c, fontFamily: 'MaterialIcons')},
+  {'music_note': IconData(0xe405, fontFamily: 'MaterialIcons')},
+  {'sports_soccer': IconData(0xeb45, fontFamily: 'MaterialIcons')},
+  {'history': IconData(0xe834, fontFamily: 'MaterialIcons')},
+  {'language': IconData(0xe894, fontFamily: 'MaterialIcons')},
+];
