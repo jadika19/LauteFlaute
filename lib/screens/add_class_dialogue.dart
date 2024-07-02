@@ -19,7 +19,7 @@ class _AddClassDialogState extends State<AddClassDialog> {
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
   final _iconController = TextEditingController();
-  final _themeColors = CustomThemeColors();
+  final _colorTheme = CustomThemeColors();
 
   final ClassRepository _classRepository = ClassRepository();
   bool _isValid = false;
@@ -35,16 +35,16 @@ class _AddClassDialogState extends State<AddClassDialog> {
         for (var iconMap in iconList) iconMap.keys.first: iconMap.values.first
       },
       showTooltips: true,
-      iconColor: _themeColors.primaryColor,
+      iconColor: _colorTheme.primaryColor,
       searchHintText: 'Icon suchen',
       title: Text('Icon auswählen',
           style: GoogleFonts.aBeeZee(
-              color: _themeColors.primaryColor, fontSize: 24)),
+              color: _colorTheme.primaryColor, fontSize: 24)),
       noResultsText: 'Keine Icons gefunden für: ',
       closeChild: Text(
         'Zurück',
         style:
-            GoogleFonts.aBeeZee(color: _themeColors.primaryColor, fontSize: 16),
+            GoogleFonts.aBeeZee(color: _colorTheme.primaryColor, fontSize: 16),
       ),
     );
 
@@ -98,7 +98,7 @@ class _AddClassDialogState extends State<AddClassDialog> {
             Text(
               'Neue Klasse hinzufügen',
               style: GoogleFonts.aBeeZee(
-                color: _themeColors.primaryColor,
+                color: _colorTheme.primaryColor,
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
               ),
@@ -109,8 +109,8 @@ class _AddClassDialogState extends State<AddClassDialog> {
                 ElevatedButton(
                     onPressed: _pickIcon,
                     style: ElevatedButton.styleFrom(
-                      iconColor: _themeColors.primaryColor,
-                      backgroundColor: Colors.grey[200],
+                      iconColor: _colorTheme.primaryColor,
+                      backgroundColor: _colorTheme.backgroundMutedColor,
                       shape: const RoundedRectangleBorder(
                         borderRadius: BorderRadius.all(Radius.circular(8)),
                       ),
@@ -127,7 +127,7 @@ class _AddClassDialogState extends State<AddClassDialog> {
                     decoration: InputDecoration(
                       labelText: 'Klassenname',
                       hintStyle: GoogleFonts.aBeeZee(
-                        color: _themeColors.primaryColor,
+                        color: _colorTheme.primaryColor,
                       ),
                       alignLabelWithHint: true,
                     ),
@@ -146,24 +146,10 @@ class _AddClassDialogState extends State<AddClassDialog> {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.red,
-                    shape: const RoundedRectangleBorder(
-                      borderRadius: BorderRadius.all(Radius.circular(8)),
-                    ),
-                    padding: const EdgeInsets.all(16),
-                  ),
-                  onPressed: () => Navigator.pop(context, false),
-                  child: const Icon(
-                    Icons.close,
-                    color: Colors.white,
-                  ),
-                ),
-                const SizedBox(width: 8),
-                ElevatedButton(
                   style: FilledButton.styleFrom(
-                    backgroundColor:
-                        _isValid ? _themeColors.primaryColor : Colors.grey,
+                    backgroundColor: _isValid
+                        ? _colorTheme.primaryColor
+                        : _colorTheme.backgroundMutedColor,
                     shape: const RoundedRectangleBorder(
                       borderRadius: BorderRadius.all(Radius.circular(8)),
                     ),
@@ -172,8 +158,7 @@ class _AddClassDialogState extends State<AddClassDialog> {
                   onPressed: _isValid ? _addClass : null,
                   child: Icon(
                     Icons.check,
-                    color:
-                        _isValid ? _themeColors.highlightColor : Colors.black,
+                    color: _isValid ? _colorTheme.highlightColor : Colors.black,
                   ),
                 ),
               ],

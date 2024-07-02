@@ -7,6 +7,8 @@ import 'package:laute_flaute/screens/class_profile_screen.dart';
 import 'package:laute_flaute/utils/icon_map.dart';
 import 'package:laute_flaute/utils/utils.dart';
 
+import '../widgets/custom_grid_item.dart';
+
 class StartScreen extends StatefulWidget {
   const StartScreen({super.key});
 
@@ -94,81 +96,18 @@ class _StartScreenState extends State<StartScreen> {
                   itemCount: classes.length + 2,
                   itemBuilder: (context, index) {
                     if (index == 0) {
-                      return GestureDetector(
-                        //onTap: TODO: navigate to probe,
-                        child: Column(
-                          children: [
-                            Expanded(
-                              child: Container(
-                                constraints: const BoxConstraints(
-                                  minHeight: 100,
-                                  minWidth: 100,
-                                  maxHeight: 100,
-                                  maxWidth: 100,
-                                ),
-                                width: double.infinity,
-                                height: double.infinity,
-                                decoration: BoxDecoration(
-                                  color: _colorTheme.primaryColor,
-                                  borderRadius: BorderRadius.circular(16),
-                                ),
-                                child: Icon(
-                                  Icons.mic,
-                                  size: 60,
-                                  color: _colorTheme.highlightColor,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(height: 8),
-                            Text(
-                              'Probe',
-                              style: GoogleFonts.aBeeZee(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
-                              ),
-                              textAlign: TextAlign.center,
-                            ),
-                          ],
-                        ),
-                      );
+                      return CustomGridItem(
+                          gridItemBackgroundColor: _colorTheme.primaryColor,
+                          gridItemIconColor: _colorTheme.highlightColor,
+                          iconData: Icons.mic,
+                          gridItemText: 'Probe');
                     } else if (index == classes.length + 1) {
-                      return GestureDetector(
-                        onTap: _showAddClassDialog,
-                        child: Column(
-                          children: [
-                            Expanded(
-                              child: Container(
-                                constraints: const BoxConstraints(
-                                  minHeight: 100,
-                                  minWidth: 100,
-                                  maxHeight: 100,
-                                  maxWidth: 100,
-                                ),
-                                width: double.infinity,
-                                height: double.infinity,
-                                decoration: BoxDecoration(
-                                  color: _colorTheme.primaryColor,
-                                  borderRadius: BorderRadius.circular(16),
-                                ),
-                                child: Icon(
-                                  Icons.add,
-                                  size: 60,
-                                  color: _colorTheme.highlightColor,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(height: 8),
-                            Text(
-                              'Neue Klasse',
-                              style: GoogleFonts.aBeeZee(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
-                              ),
-                              textAlign: TextAlign.center,
-                            ),
-                          ],
-                        ),
-                      );
+                      return CustomGridItem(
+                          gridItemBackgroundColor: _colorTheme.primaryColor,
+                          gridItemIconColor: _colorTheme.highlightColor,
+                          iconData: Icons.add,
+                          gridItemText: 'Neue Klasse',
+                          onTap: _showAddClassDialog);
                     } else {
                       final classToDisplay = classes[index - 1];
                       return GestureDetector(
@@ -192,7 +131,7 @@ class _StartScreenState extends State<StartScreen> {
                                     ),
                                     width: double.infinity,
                                     decoration: BoxDecoration(
-                                      color: Colors.grey.shade200,
+                                      color: _colorTheme.backgroundMutedColor,
                                       borderRadius: BorderRadius.circular(16),
                                     ),
                                     child: Icon(
@@ -266,7 +205,7 @@ class _StartScreenState extends State<StartScreen> {
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.white,
+              backgroundColor: _colorTheme.backgroundMutedColor,
               shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(Radius.circular(8)),
               ),
