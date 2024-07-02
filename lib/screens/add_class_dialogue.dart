@@ -92,28 +92,39 @@ class _AddClassDialogState extends State<AddClassDialog> {
               ),
             ),
             const SizedBox(height: 16),
-            TextFormField(
-              controller: _nameController,
-              decoration: InputDecoration(
-                labelText: 'Name',
-                hintStyle: GoogleFonts.aBeeZee(),
-              ),
-              validator: (value) {
-                if (value == null || value.isEmpty) {
-                  return 'Bitte geben Sie einen Namen ein';
-                }
-                return null;
-              },
-            ),
-            const SizedBox(height: 16),
-            ElevatedButton(
-              onPressed: _pickIcon,
-              child: const Text('Icon auswählen'),
-            ),
-            const SizedBox(height: 10),
-            AnimatedSwitcher(
-              duration: const Duration(milliseconds: 300),
-              child: _icon ?? Container(),
+            Row(
+              children: [
+                ElevatedButton(
+                    onPressed: _pickIcon,
+                    style: ElevatedButton.styleFrom(
+                      iconColor: _themeColors.primaryColor,
+                      backgroundColor: Colors.grey[200],
+                      shape: const RoundedRectangleBorder(
+                        borderRadius: BorderRadius.all(Radius.circular(8)),
+                      ),
+                      padding: const EdgeInsets.all(16),
+                    ),
+                    child: AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 300),
+                      child: _icon ?? const Icon(Icons.school),
+                    )),
+                const SizedBox(width: 8),
+                Flexible(
+                  child: TextFormField(
+                    controller: _nameController,
+                    decoration: InputDecoration(
+                      labelText: 'Name',
+                      hintStyle: GoogleFonts.aBeeZee(),
+                    ),
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Bitte geben Sie einen Namen ein';
+                      }
+                      return null;
+                    },
+                  ),
+                ),
+              ],
             ),
             const SizedBox(height: 16),
             Row(
