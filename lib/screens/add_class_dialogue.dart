@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:laute_flaute/features/classes/data/class_repository.dart';
 import 'package:laute_flaute/features/classes/domain/class.dart';
@@ -27,21 +28,32 @@ class _AddClassDialogState extends State<AddClassDialog> {
   String? _iconKey;
 
   _pickIcon() async {
-    IconData? icon = await showIconPicker(
+    IconData? iconData = await showIconPicker(
       context,
       iconPackModes: [IconPack.custom],
       customIconPack: {
         for (var iconMap in iconList) iconMap.keys.first: iconMap.values.first
       },
+      showTooltips: true,
+      iconColor: _themeColors.primaryColor,
+      searchHintText: 'Icon suchen',
+      title: Text('Icon auswählen',
+          style: GoogleFonts.aBeeZee(
+              color: _themeColors.primaryColor, fontSize: 24)),
+      noResultsText: 'Keine Icons gefunden für: ',
+      closeChild: Text(
+        'Zurück',
+        style:
+            GoogleFonts.aBeeZee(color: _themeColors.primaryColor, fontSize: 16),
+      ),
     );
 
-    _icon = Icon(icon);
+    _icon = Icon(iconData);
     _iconKey = iconList
-        .firstWhere((element) => element.values.first == icon)
+        .firstWhere((element) => element.values.first == iconData)
         .keys
         .first;
     setState(() {});
-    debugPrint('Picked Icon: $icon');
   }
 
   @override
@@ -113,8 +125,11 @@ class _AddClassDialogState extends State<AddClassDialog> {
                   child: TextFormField(
                     controller: _nameController,
                     decoration: InputDecoration(
-                      labelText: 'Name',
-                      hintStyle: GoogleFonts.aBeeZee(),
+                      labelText: 'Klassenname',
+                      hintStyle: GoogleFonts.aBeeZee(
+                        color: _themeColors.primaryColor,
+                      ),
+                      alignLabelWithHint: true,
                     ),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
