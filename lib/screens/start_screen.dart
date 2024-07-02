@@ -91,9 +91,47 @@ class _StartScreenState extends State<StartScreen> {
                     crossAxisSpacing: 16,
                     mainAxisSpacing: 16,
                   ),
-                  itemCount: classes.length + 1, // +1 for the add button
+                  itemCount: classes.length + 2,
                   itemBuilder: (context, index) {
-                    if (index == classes.length) {
+                    if (index == 0) {
+                      return GestureDetector(
+                        //onTap: TODO: navigate to probe,
+                        child: Column(
+                          children: [
+                            Expanded(
+                              child: Container(
+                                constraints: const BoxConstraints(
+                                  minHeight: 100,
+                                  minWidth: 100,
+                                  maxHeight: 100,
+                                  maxWidth: 100,
+                                ),
+                                width: double.infinity,
+                                height: double.infinity,
+                                decoration: BoxDecoration(
+                                  color: _colorTheme.primaryColor,
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
+                                child: Icon(
+                                  Icons.mic,
+                                  size: 60,
+                                  color: _colorTheme.highlightColor,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              'Probe',
+                              style: GoogleFonts.aBeeZee(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              textAlign: TextAlign.center,
+                            ),
+                          ],
+                        ),
+                      );
+                    } else if (index == classes.length + 1) {
                       return GestureDetector(
                         onTap: _showAddClassDialog,
                         child: Column(
@@ -132,7 +170,7 @@ class _StartScreenState extends State<StartScreen> {
                         ),
                       );
                     } else {
-                      final classToDisplay = classes[index];
+                      final classToDisplay = classes[index - 1];
                       return GestureDetector(
                         onTap: () {
                           _navigateToClassProfileScreen(classToDisplay);
