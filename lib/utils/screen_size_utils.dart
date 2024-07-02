@@ -17,5 +17,5 @@ class ScreenUtil {
   double get screenHeight => MediaQuery.of(_context).size.height;
   double get screenWidth => MediaQuery.of(_context).size.width;
   double get appBarHeight => screenHeight * 0.08;
-  double get fontSize => screenHeight * 0.04;
+  double get appBarfontSize => screenHeight * 0.04;
 }
