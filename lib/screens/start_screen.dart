@@ -4,6 +4,7 @@ import 'package:laute_flaute/features/classes/data/class_repository.dart';
 import 'package:laute_flaute/features/classes/domain/class.dart';
 import 'package:laute_flaute/screens/add_class_dialogue.dart';
 import 'package:laute_flaute/screens/class_profile_screen.dart';
+import 'package:laute_flaute/services/route_observer_provider.dart';
 import 'package:laute_flaute/utils/icon_map.dart';
 import 'package:laute_flaute/utils/utils.dart';
 
@@ -16,15 +17,26 @@ class StartScreen extends StatefulWidget {
   State<StartScreen> createState() => _StartScreenState();
 }
 
-class _StartScreenState extends State<StartScreen> {
+class _StartScreenState extends State<StartScreen> with RouteAware {
   final ClassRepository _classRepository = ClassRepository();
   final _colorTheme = CustomThemeColors();
 
   @override
-  void initState() {
-    super.initState();
-    // Uncomment for debugging to delete all classes
-    // _classRepository.deleteAllClasses();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    RouteObserverProvider.routeObserver
+        .subscribe(this, ModalRoute.of(context) as PageRoute<dynamic>);
+  }
+
+  @override
+  void dispose() {
+    RouteObserverProvider.routeObserver.unsubscribe(this);
+    super.dispose();
+  }
+
+  @override
+  void didPopNext() {
+    setState(() {});
   }
 
   Future<void> _refreshClasses() async {

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:laute_flaute/services/route_observer_provider.dart';
 
 import 'screens/start_screen.dart';
 
@@ -19,6 +20,7 @@ class MainApp extends StatelessWidget {
         primarySwatch: Colors.blue,
       ),
       home: const StartScreen(),
+      navigatorObservers: [RouteObserverProvider.routeObserver],
     );
   }
 }
