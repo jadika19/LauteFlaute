@@ -20,11 +20,12 @@ class _ClassProfileScreenState extends State<ClassProfileScreen> {
   final _colorTheme = CustomThemeColors();
   final _classRepository = ClassRepository();
   final Class _class;
-  double _currentSliderValue = 70; 
+  late double _currentSliderValue;
 
   @override
   void initState() {
     start();
+    _currentSliderValue = _class.decibelLevel.toDouble();
     super.initState();
   }
 
@@ -56,82 +57,83 @@ class _ClassProfileScreenState extends State<ClassProfileScreen> {
         body: Column(
           children: [
             Row(
-              mainAxisAlignment:  MainAxisAlignment.spaceBetween,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Container(
-              alignment: Alignment.centerLeft,
-              child: RawMaterialButton(
-              onPressed: () {
-                _navigateToHistoryScreen(context, _class);
-              },elevation: 2.0,
-              fillColor: Colors.grey,
-              padding: const EdgeInsets.all(15.0),
-              shape: const CircleBorder(),
-              child: const Icon(
-                Icons.history,
-                size: 50.0,
-                color: Colors.white,
-              )
-              
-              ),
-            ),
-            
-            Container(
-              alignment: Alignment.centerRight,
-              child: IconButton(
-            icon: const Icon(
-              /*_isSoundEnabled ?*/ Icons.volume_up, //: Icons.volume_off, // Étape 2: Changer l'icône
-              color: Colors.grey,
-              size: 50.0,
-            ),
-            onPressed: () { // Étape 3: Gérer l'événement onPressed
-              /*setState(() {
+                  alignment: Alignment.centerLeft,
+                  child: RawMaterialButton(
+                      onPressed: () {
+                        _navigateToHistoryScreen(context, _class);
+                      },
+                      elevation: 2.0,
+                      fillColor: Colors.grey,
+                      padding: const EdgeInsets.all(15.0),
+                      shape: const CircleBorder(),
+                      child: const Icon(
+                        Icons.history,
+                        size: 50.0,
+                        color: Colors.white,
+                      )),
+                ),
+                Container(
+                  alignment: Alignment.centerRight,
+                  child: IconButton(
+                    icon: const Icon(
+                      /*_isSoundEnabled ?*/ Icons
+                          .volume_up, //: Icons.volume_off, // Étape 2: Changer l'icône
+                      color: Colors.grey,
+                      size: 50.0,
+                    ),
+                    onPressed: () {
+                      // Étape 3: Gérer l'événement onPressed
+                      /*setState(() {
                 _isSoundEnabled = !_isSoundEnabled;
                 // Ici, ajoutez votre logique pour activer/désactiver le son
               });*/
-            },
-          ),
-            ),
+                    },
+                  ),
+                ),
               ],
             ),
-            
-            
             Expanded(
-            child: Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: <Widget>[
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20.0), // Adjust the horizontal padding as needed
-                    child: SliderTheme(
-                      data: SliderTheme.of(context).copyWith(
-                        trackShape: CustomColoredSliderTrackShape(),
-                        trackHeight: 17.0,
-                        thumbColor: Colors.grey[400]!,
-                        thumbShape: const RoundSliderThumbShape(enabledThumbRadius:20.0),
-                        
-                      ),
-                      child: Slider(
-                        value: _currentSliderValue,
-                        onChanged: (value) {
-                          setState(() {
-                            _currentSliderValue = value;
-                          });
-                        },
-                        min: 0,
-                        max: 100,
+              child: Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: <Widget>[
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal:
+                              20.0), // Adjust the horizontal padding as needed
+                      child: SliderTheme(
+                        data: SliderTheme.of(context).copyWith(
+                          trackShape: CustomColoredSliderTrackShape(),
+                          trackHeight: 17.0,
+                          thumbColor: Colors.grey[400]!,
+                          thumbShape: const RoundSliderThumbShape(
+                              enabledThumbRadius: 20.0),
+                        ),
+                        child: Slider(
+                          value: _currentSliderValue,
+                          onChanged: (value) {
+                            setState(() {
+                              _currentSliderValue = value;
+                            });
+                          },
+                          min: 0,
+                          max: 100,
+                        ),
                       ),
                     ),
-                  ),
-                  Text(
-                    '${_currentSliderValue.round()} db',
-                    style: Theme.of(context).textTheme.headlineLarge, // muss aber noch gecheckt werden
-                  ),
-                ],
+                    Text(
+                      '${_currentSliderValue.round()} db',
+                      style: Theme.of(context)
+                          .textTheme
+                          .headlineLarge, // muss aber noch gecheckt werden
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-
             RawMaterialButton(
               onPressed: () {
                 _navigateToRecordScreen(context, _class);
@@ -146,16 +148,21 @@ class _ClassProfileScreenState extends State<ClassProfileScreen> {
                 color: Colors.white,
               ),
             ),
-            
           ],
         ));
   }
 
   void _navigateToRecordScreen(BuildContext context, Class classToRecord) {
+    final updatedClass = Class(
+        decibelLevel: _currentSliderValue.toInt(),
+        id: classToRecord.id,
+        name: classToRecord.name,
+        icon: classToRecord.icon);
+    _classRepository.updateClass(updatedClass);
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => RecordScreen(classToRecord),
+        builder: (context) => RecordScreen(updatedClass),
       ),
     );
   }
@@ -168,10 +175,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen> {
       ),
     );
   }
-  
 }
-
-
 
 class CustomColoredSliderTrackShape extends SliderTrackShape {
   @override
@@ -214,23 +218,37 @@ class CustomColoredSliderTrackShape extends SliderTrackShape {
     final double yellowSegmentEnd = adjustedThumbCenter;
 
     context.canvas.drawRect(
-        Rect.fromLTWH(offset.dx, offset.dy + (parentBox.size.height - trackHeight) / 2, trackWidth, trackHeight),
+        Rect.fromLTWH(
+            offset.dx,
+            offset.dy + (parentBox.size.height - trackHeight) / 2,
+            trackWidth,
+            trackHeight),
         borderPaint);
 
     context.canvas.drawRect(
-        Rect.fromLTWH(offset.dx, offset.dy + (parentBox.size.height - trackHeight) / 2, greenSegmentEnd, trackHeight),
+        Rect.fromLTWH(
+            offset.dx,
+            offset.dy + (parentBox.size.height - trackHeight) / 2,
+            greenSegmentEnd,
+            trackHeight),
         activePaint);
 
     if (yellowSegmentEnd > greenSegmentEnd) {
       context.canvas.drawRect(
-          Rect.fromLTWH(offset.dx + greenSegmentEnd, offset.dy + (parentBox.size.height - trackHeight) / 2,
-              yellowSegmentEnd - greenSegmentEnd, trackHeight),
+          Rect.fromLTWH(
+              offset.dx + greenSegmentEnd,
+              offset.dy + (parentBox.size.height - trackHeight) / 2,
+              yellowSegmentEnd - greenSegmentEnd,
+              trackHeight),
           inBetweenPaint);
     }
 
     context.canvas.drawRect(
-        Rect.fromLTWH(offset.dx + yellowSegmentEnd, offset.dy + (parentBox.size.height - trackHeight) / 2,
-            trackWidth - yellowSegmentEnd, trackHeight),
+        Rect.fromLTWH(
+            offset.dx + yellowSegmentEnd,
+            offset.dy + (parentBox.size.height - trackHeight) / 2,
+            trackWidth - yellowSegmentEnd,
+            trackHeight),
         inactivePaint);
   }
 
@@ -243,7 +261,9 @@ class CustomColoredSliderTrackShape extends SliderTrackShape {
     bool isDiscrete = false,
   }) {
     final double trackHeight = sliderTheme.trackHeight ?? 4.0;
-    final double trackTop = offset.dy + (parentBox.size.height - trackHeight) / 2;
-    return Rect.fromLTWH(offset.dx, trackTop, parentBox.size.width, trackHeight);
+    final double trackTop =
+        offset.dy + (parentBox.size.height - trackHeight) / 2;
+    return Rect.fromLTWH(
+        offset.dx, trackTop, parentBox.size.width, trackHeight);
   }
 }
