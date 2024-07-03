@@ -78,14 +78,19 @@ class ResultScreen extends StatelessWidget {
 class PieChartResult extends StatelessWidget {
   const PieChartResult(this.recording, {super.key});
   final Recording recording;
+  //final redResultText = recording.redTime?.inMinutes
 
+  String getResultText(Duration? duration, String color) {
+    final durationString = duration?.inMinutes != null ? duration?.inMinutes.toString(): "0";
+    return "$color: $durationString Minuten";
+  }
   @override
   Widget build(BuildContext context) {
 
     final Map<String, double> dataMap = {
-      "Rot": recording.redTime?.inMinutes.toDouble() ?? 0,
-      "Gelb": recording.yellowTime?.inMinutes.toDouble() ?? 0,
-      "Grün": recording.greenTime?.inMinutes.toDouble() ?? 0,
+      getResultText(recording.redTime, "Rot"): recording.redTime?.inMinutes.toDouble() ?? 0,
+      getResultText(recording.yellowTime, "Gelb"): recording.yellowTime?.inMinutes.toDouble() ?? 0,
+      getResultText(recording.greenTime, "Grün"): recording.greenTime?.inMinutes.toDouble() ?? 0,
     };
 
     final List<Color> colorList = [
@@ -127,3 +132,4 @@ class PieChartResult extends StatelessWidget {
     );
   }
 }
+

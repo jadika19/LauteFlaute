@@ -21,7 +21,7 @@ class DatabaseService {
 
   Future<Database> _initDatabase() async {
     final databasePath = await getDatabasesPath();
-    final path = join(databasePath, 'laute_flaute.db');
+    final path = join(databasePath, 'laute_flaute_v2.db');
 
     return openDatabase(
       path,
@@ -34,7 +34,7 @@ class DatabaseService {
           'CREATE TABLE class('
           'id TEXT PRIMARY KEY, '
           'name TEXT NOT NULL, '
-          'icon INTEGER NOT NULL DEFAULT 0, '
+          'icon TEXT NOT NULL DEFAULT school, '
           'decibelLevel INTEGER NOT NULL DEFAULT 0'
           ')',
         );
