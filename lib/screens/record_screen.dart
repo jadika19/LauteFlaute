@@ -30,9 +30,9 @@ class _RecordScreenState extends State<RecordScreen> {
   StreamSubscription<NoiseReading>? _noiseSubscription;
   NoiseMeter? noiseMeter;
   // TODO: Hier Klassenschwellenwert statt den hardgecodeten Wert nehmen.
-  int threshold = 60;
-  double yellowPercentage = 0.6;
-  final delayUntilStateChangeInMilliseconds = 500;
+  int threshold = 75;
+  double yellowPercentage = 0.9;
+  final delayUntilStateChangeInMilliseconds = 1000;
   late double greenToYellowThreshold;
   final elapsedStateTime = Stopwatch();
   final recordedTimeOnRed = Stopwatch();
@@ -113,118 +113,116 @@ class _RecordScreenState extends State<RecordScreen> {
       appBar: AppBar(
         leading: null,
         automaticallyImplyLeading: false,
-        title: Row(
-          children: [
-            Center(
-              child: Text(
-                'Aufnahme stoppen',
-                style: GoogleFonts.aBeeZee(
-                  color: _colorTheme.highlightColor,
-                  fontSize: fontSize,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
+        actions: [
+          RawMaterialButton(
+            onPressed: () {
+              _navigateToResultScreen(context, _class);
+            },
+            constraints:
+                BoxConstraints.tightFor(width: buttonSize, height: buttonSize),
+            elevation: 2.0,
+            fillColor: Colors.red,
+            padding: const EdgeInsets.all(5.0),
+            shape: const CircleBorder(),
+            child: const Icon(
+              Icons.stop,
+              color: Colors.white,
+              size: 45.0,
             ),
-            const SizedBox(width: 9),
-            RawMaterialButton(
-              onPressed: () {
-                _navigateToResultScreen(context, _class);
-              },
-              constraints: BoxConstraints.tightFor(
-                  width: buttonSize, height: buttonSize),
-              elevation: 2.0,
-              fillColor: Colors.red,
-              padding: const EdgeInsets.all(5.0),
-              shape: const CircleBorder(),
-              child: const Icon(
-                Icons.stop,
-                color: Colors.white,
-                size: 45.0,
-              ),
-            ),
-          ],
+          ),
+        ],
+        title: Text(
+          'Messung beenden',
+          style: GoogleFonts.aBeeZee(
+            color: _colorTheme.highlightColor,
+            fontSize: fontSize,
+            fontWeight: FontWeight.bold,
+          ),
         ),
+        centerTitle: true,
         toolbarHeight: appBarHeight,
         backgroundColor: _colorTheme.primaryColor,
       ),
-      body: Column(
-        children: [
-          const SizedBox(height: 10),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              const SizedBox(width: 10),
-              Container(
-                width: circleSize,
-                height: circleSize,
-                decoration: BoxDecoration(
-                  color:
-                      getCircleColor(recordedTimeOnRed.isRunning, Colors.red),
-                  shape: BoxShape.circle,
+      body: Flexible(
+        child: Column(
+          children: [
+            const SizedBox(height: 10),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                const SizedBox(width: 10),
+                Container(
+                  width: circleSize,
+                  height: circleSize,
+                  decoration: BoxDecoration(
+                    color:
+                        getCircleColor(recordedTimeOnRed.isRunning, Colors.red),
+                    shape: BoxShape.circle,
+                  ),
                 ),
-              ),
-              const SizedBox(width: 10),
-              Text(
-                formatDuration(recordedTimeOnRed.elapsed),
-                style: GoogleFonts.aBeeZee(
-                  color: Colors.red,
-                  fontSize: 30.0,
-                  fontWeight: FontWeight.bold,
+                const SizedBox(width: 10),
+                Text(
+                  formatDuration(recordedTimeOnRed.elapsed),
+                  style: GoogleFonts.aBeeZee(
+                    color: Colors.red,
+                    fontSize: 30.0,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              const SizedBox(width: 10),
-              Container(
-                width: circleSize,
-                height: circleSize,
-                decoration: BoxDecoration(
-                  color: getCircleColor(
-                      recordedTimeOnYellow.isRunning, Colors.yellow),
-                  shape: BoxShape.circle,
+              ],
+            ),
+            const SizedBox(height: 10),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                const SizedBox(width: 10),
+                Container(
+                  width: circleSize,
+                  height: circleSize,
+                  decoration: BoxDecoration(
+                    color: getCircleColor(
+                        recordedTimeOnYellow.isRunning, Colors.yellow),
+                    shape: BoxShape.circle,
+                  ),
                 ),
-              ),
-              const SizedBox(width: 10),
-              Text(
-                formatDuration(recordedTimeOnYellow.elapsed),
-                style: GoogleFonts.aBeeZee(
-                  color: Colors.yellow,
-                  fontSize: 30.0,
-                  fontWeight: FontWeight.bold,
+                const SizedBox(width: 10),
+                Text(
+                  formatDuration(recordedTimeOnYellow.elapsed),
+                  style: GoogleFonts.aBeeZee(
+                    color: Colors.yellow,
+                    fontSize: 30.0,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              const SizedBox(width: 10),
-              Container(
-                width: circleSize,
-                height: circleSize,
-                decoration: BoxDecoration(
-                  color: getCircleColor(
-                      recordedTimeOnGreen.isRunning, Colors.green),
-                  shape: BoxShape.circle,
+              ],
+            ),
+            const SizedBox(height: 10),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                const SizedBox(width: 10),
+                Container(
+                  width: circleSize,
+                  height: circleSize,
+                  decoration: BoxDecoration(
+                    color: getCircleColor(
+                        recordedTimeOnGreen.isRunning, Colors.green),
+                    shape: BoxShape.circle,
+                  ),
                 ),
-              ),
-              const SizedBox(width: 10),
-              Text(
-                formatDuration(recordedTimeOnGreen.elapsed),
-                style: GoogleFonts.aBeeZee(
-                  color: Colors.green,
-                  fontSize: 30.0,
-                  fontWeight: FontWeight.bold,
+                const SizedBox(width: 10),
+                Text(
+                  formatDuration(recordedTimeOnGreen.elapsed),
+                  style: GoogleFonts.aBeeZee(
+                    color: Colors.green,
+                    fontSize: 30.0,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
-              ),
-            ],
-          ),
-        ],
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
