@@ -5,6 +5,7 @@ import 'package:laute_flaute/features/classes/domain/class.dart';
 import 'package:laute_flaute/screens/history_screen.dart';
 import 'package:laute_flaute/screens/record_screen.dart';
 import 'package:laute_flaute/utils/utils.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 class ClassProfileScreen extends StatefulWidget {
   const ClassProfileScreen(this._class, {super.key});
@@ -20,6 +21,21 @@ class _ClassProfileScreenState extends State<ClassProfileScreen> {
   final _classRepository = ClassRepository();
   final Class _class;
   double _currentSliderValue = 70; 
+
+  @override
+  void initState() {
+    start();
+    super.initState();
+  }
+
+  Future<bool> checkPermission() async => await Permission.microphone.isGranted;
+
+  Future<void> requestPermission() async =>
+      await Permission.microphone.request();
+
+  Future<void> start() async {
+    if (!(await checkPermission())) await requestPermission();
+  }
 
   @override
   Widget build(BuildContext context) {
