@@ -25,7 +25,7 @@ class _RecordScreenState extends State<RecordScreen> {
   final _colorTheme = CustomThemeColors();
   final Class _class;
   final RecordingRepository _recordingRepository = RecordingRepository();
-  late Recording _recording;
+
 
   StreamSubscription<NoiseReading>? _noiseSubscription;
   NoiseMeter? noiseMeter;
@@ -116,7 +116,7 @@ class _RecordScreenState extends State<RecordScreen> {
         actions: [
           RawMaterialButton(
             onPressed: () {
-              _navigateToResultScreen(context, _class);
+              saveRecording(_class);
             },
             constraints:
                 BoxConstraints.tightFor(width: buttonSize, height: buttonSize),
@@ -247,7 +247,7 @@ class _RecordScreenState extends State<RecordScreen> {
     }
   }
 
-  void saveRecording() {
+  void saveRecording(Class classToRecord) {
     Uuid uuid = const Uuid();
     Recording recording = Recording(
       id: uuid.v4(),
@@ -258,18 +258,18 @@ class _RecordScreenState extends State<RecordScreen> {
       greenTime: recordedTimeOnGreen.elapsed,
       decibelLevel: _class.decibelLevel,
     );
-    _recording = recording;
-    _recordingRepository.insertRecording(_recording);
+
+    _recordingRepository.insertRecording(recording);
+    _navigateToResultScreen(classToRecord, recording);
   }
 
   // TODO: Recording statt Klasse übergeben
-  void _navigateToResultScreen(BuildContext context, classToRecord) {
+  void _navigateToResultScreen(classToRecord, Recording recordingToResult) {
     stop();
-    saveRecording();
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => ResultScreen(classToRecord),
+        builder: (context) => ResultScreen(classToRecord, recordingToResult),
       ),
     );
   }
