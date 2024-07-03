@@ -26,11 +26,10 @@ class _RecordScreenState extends State<RecordScreen> {
   final Class _class;
   final RecordingRepository _recordingRepository = RecordingRepository();
 
-
   StreamSubscription<NoiseReading>? _noiseSubscription;
   NoiseMeter? noiseMeter;
   // TODO: Hier Klassenschwellenwert statt den hardgecodeten Wert nehmen.
-  int threshold = 75;
+  int threshold = 60;
   double yellowPercentage = 0.9;
   final delayUntilStateChangeInMilliseconds = 1000;
   late double greenToYellowThreshold;
@@ -42,6 +41,7 @@ class _RecordScreenState extends State<RecordScreen> {
 
   @override
   void initState() {
+    threshold = _class.decibelLevel;
     greenToYellowThreshold = threshold * yellowPercentage;
     elapsedStateTime.start();
     start();
