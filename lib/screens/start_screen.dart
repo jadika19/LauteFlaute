@@ -7,8 +7,7 @@ import 'package:laute_flaute/screens/class_profile_screen.dart';
 import 'package:laute_flaute/services/route_observer_provider.dart';
 import 'package:laute_flaute/utils/icon_map.dart';
 import 'package:laute_flaute/utils/utils.dart';
-
-import '../widgets/custom_grid_item.dart';
+import 'package:laute_flaute/widgets/custom_grid_item.dart';
 
 class StartScreen extends StatefulWidget {
   const StartScreen({super.key});

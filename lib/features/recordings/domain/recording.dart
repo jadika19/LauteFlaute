@@ -5,7 +5,7 @@ class Recording {
   final Duration? redTime;
   final Duration? yellowTime;
   final Duration? greenTime;
-  final int decibelLevel;
+  final double decibelLevel;
 
   const Recording({
     required this.id,

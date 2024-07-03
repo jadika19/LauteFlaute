@@ -2,7 +2,7 @@ class Class {
   final String id;
   final String name;
   final String icon;
-  final int decibelLevel;
+  final double decibelLevel;
 
   const Class({
     required this.id,

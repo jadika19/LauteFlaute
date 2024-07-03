@@ -29,7 +29,7 @@ class _RecordScreenState extends State<RecordScreen> {
   StreamSubscription<NoiseReading>? _noiseSubscription;
   NoiseMeter? noiseMeter;
   // TODO: Hier Klassenschwellenwert statt den hardgecodeten Wert nehmen.
-  int threshold = 60;
+  double threshold = 60;
   double yellowPercentage = 0.9;
   final delayUntilStateChangeInMilliseconds = 1000;
   late double greenToYellowThreshold;

@@ -21,7 +21,7 @@ class DatabaseService {
 
   Future<Database> _initDatabase() async {
     final databasePath = await getDatabasesPath();
-    final path = join(databasePath, 'laute_flaute_v2.db');
+    final path = join(databasePath, 'laute_flaute_v3.db');
 
     return openDatabase(
       path,
@@ -35,7 +35,7 @@ class DatabaseService {
           'id TEXT PRIMARY KEY, '
           'name TEXT NOT NULL, '
           'icon TEXT NOT NULL DEFAULT school, '
-          'decibelLevel INTEGER NOT NULL DEFAULT 0'
+          'decibelLevel REAL NOT NULL DEFAULT 60'
           ')',
         );
 
@@ -47,7 +47,7 @@ class DatabaseService {
             'redTime INTEGER, '
             'yellowTime INTEGER, '
             'greenTime INTEGER, '
-            'decibelLevel INTEGER NOT NULL DEFAULT 0, '
+            'decibelLevel REAL NOT NULL DEFAULT 60, '
             'FOREIGN KEY(classId) REFERENCES class(id) ON DELETE CASCADE'
             ')');
       },
