@@ -20,12 +20,12 @@ class _ClassProfileScreenState extends State<ClassProfileScreen> {
   final _colorTheme = CustomThemeColors();
   final _classRepository = ClassRepository();
   final Class _class;
-  late double _currentSliderValue;
+  double _currentSliderValue = 0.0;
 
   @override
   void initState() {
-    start();
     _currentSliderValue = _class.decibelLevel.toDouble();
+    start();
     super.initState();
   }
 
@@ -85,7 +85,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen> {
                       size: 50.0,
                     ),
                     onPressed: () {
-                      // Étape 3: Gérer l'événement onPressed
+                      // TODO: Étape 3: Gérer l'événement onPressed
                       /*setState(() {
                 _isSoundEnabled = !_isSoundEnabled;
                 // Ici, ajoutez votre logique pour activer/désactiver le son
