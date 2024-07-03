@@ -19,7 +19,7 @@ class ClassRepository {
             'id': id as String,
             'name': name as String,
             'icon': icon as String,
-            'decibelLevel': decibelLevel as int,
+            'decibelLevel': decibelLevel as double,
           } in classMap)
         Class(id: id, name: name, icon: icon, decibelLevel: decibelLevel),
     ];

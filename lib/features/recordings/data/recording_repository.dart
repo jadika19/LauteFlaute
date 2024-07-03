@@ -22,7 +22,7 @@ class RecordingRepository {
             'redTime': redTime as Duration?,
             'yellowTime': yellowTime as Duration?,
             'greenTime': greenTime as Duration?,
-            'decibelLevel': decibelLevel as int,
+            'decibelLevel': decibelLevel as double,
           } in recordingMap)
         Recording(
             id: id,

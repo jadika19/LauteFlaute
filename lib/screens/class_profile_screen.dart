@@ -24,7 +24,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen> {
 
   @override
   void initState() {
-    _currentSliderValue = _class.decibelLevel.toDouble();
+    _currentSliderValue = _class.decibelLevel;
     start();
     super.initState();
   }
@@ -40,131 +40,157 @@ class _ClassProfileScreenState extends State<ClassProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-        appBar: AppBar(
-          title: Center(
-            child: Text(
-              _class.name,
-              style: GoogleFonts.aBeeZee(
-                color: _colorTheme.highlightColor,
-                fontSize: 30.0,
-                fontWeight: FontWeight.bold,
+    return PopScope(
+      canPop: false,
+      onPopInvoked: (bool didPop) async {
+        if (didPop) {
+          return;
+        }
+        final bool shouldPop = await _onBackPressed();
+        if (context.mounted && shouldPop) {
+          Navigator.pop(context);
+        }
+      },
+      child: Scaffold(
+          appBar: AppBar(
+            title: Center(
+              child: Text(
+                _class.name,
+                style: GoogleFonts.aBeeZee(
+                  color: _colorTheme.highlightColor,
+                  fontSize: 30.0,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
+            backgroundColor: _colorTheme.primaryColor,
           ),
-          backgroundColor: _colorTheme.primaryColor,
-        ),
-        body: Column(
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Container(
-                  alignment: Alignment.centerLeft,
-                  child: RawMaterialButton(
-                      onPressed: () {
-                        _navigateToHistoryScreen(context, _class);
-                      },
-                      elevation: 2.0,
-                      fillColor: Colors.grey,
-                      padding: const EdgeInsets.all(15.0),
-                      shape: const CircleBorder(),
-                      child: const Icon(
-                        Icons.history,
-                        size: 50.0,
-                        color: Colors.white,
-                      )),
-                ),
-                Container(
-                  alignment: Alignment.centerRight,
-                  child: IconButton(
-                    icon: const Icon(
-                      /*_isSoundEnabled ?*/ Icons
-                          .volume_up, //: Icons.volume_off, // Étape 2: Changer l'icône
-                      color: Colors.grey,
-                      size: 50.0,
-                    ),
-                    onPressed: () {
-                      // TODO: Étape 3: Gérer l'événement onPressed
-                      /*setState(() {
-                _isSoundEnabled = !_isSoundEnabled;
-                // Ici, ajoutez votre logique pour activer/désactiver le son
-              });*/
-                    },
+          body: Column(
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Container(
+                    alignment: Alignment.centerLeft,
+                    child: RawMaterialButton(
+                        onPressed: () {
+                          _navigateToHistoryScreen(context, _class);
+                        },
+                        elevation: 2.0,
+                        fillColor: Colors.grey,
+                        padding: const EdgeInsets.all(15.0),
+                        shape: const CircleBorder(),
+                        child: const Icon(
+                          Icons.history,
+                          size: 50.0,
+                          color: Colors.white,
+                        )),
                   ),
-                ),
-              ],
-            ),
-            Expanded(
-              child: Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: <Widget>[
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal:
-                              20.0), // Adjust the horizontal padding as needed
-                      child: SliderTheme(
-                        data: SliderTheme.of(context).copyWith(
-                          trackShape: CustomColoredSliderTrackShape(),
-                          trackHeight: 17.0,
-                          thumbColor: Colors.grey[400]!,
-                          thumbShape: const RoundSliderThumbShape(
-                              enabledThumbRadius: 20.0),
-                        ),
-                        child: Slider(
-                          value: _currentSliderValue,
-                          onChanged: (value) {
-                            setState(() {
-                              _currentSliderValue = value;
-                            });
-                          },
-                          min: 0,
-                          max: 100,
+                  Container(
+                    alignment: Alignment.centerRight,
+                    child: IconButton(
+                      icon: const Icon(
+                        /*_isSoundEnabled ?*/ Icons
+                            .volume_up, //: Icons.volume_off, // Étape 2: Changer l'icône
+                        color: Colors.grey,
+                        size: 50.0,
+                      ),
+                      onPressed: () {
+                        // TODO: Étape 3: Gérer l'événement onPressed
+                        /*setState(() {
+                  _isSoundEnabled = !_isSoundEnabled;
+                  // Ici, ajoutez votre logique pour activer/désactiver le son
+                });*/
+                      },
+                    ),
+                  ),
+                ],
+              ),
+              Expanded(
+                child: Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: <Widget>[
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal:
+                                20.0), // Adjust the horizontal padding as needed
+                        child: SliderTheme(
+                          data: SliderTheme.of(context).copyWith(
+                            trackShape: CustomColoredSliderTrackShape(),
+                            trackHeight: 17.0,
+                            thumbColor: Colors.grey[400]!,
+                            thumbShape: const RoundSliderThumbShape(
+                                enabledThumbRadius: 20.0),
+                          ),
+                          child: Slider(
+                            value: _currentSliderValue,
+                            onChanged: (value) {
+                              setState(() {
+                                _currentSliderValue = value;
+                              });
+                            },
+                            min: 0,
+                            max: 90,
+                          ),
                         ),
                       ),
-                    ),
-                    Text(
-                      '${_currentSliderValue.round()} db',
-                      style: Theme.of(context)
-                          .textTheme
-                          .headlineLarge, // muss aber noch gecheckt werden
-                    ),
-                  ],
+                      Text(
+                        '${_currentSliderValue.round()} db',
+                        style: Theme.of(context)
+                            .textTheme
+                            .headlineLarge, // muss aber noch gecheckt werden
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-            RawMaterialButton(
-              onPressed: () {
-                _navigateToRecordScreen(context, _class);
-              },
-              elevation: 2.0,
-              fillColor: Colors.red,
-              padding: const EdgeInsets.all(15.0),
-              shape: const CircleBorder(),
-              child: const Icon(
-                Icons.mic,
-                size: 50.0,
-                color: Colors.white,
+              RawMaterialButton(
+                onPressed: () {
+                  _navigateToRecordScreen(context, _class);
+                },
+                elevation: 2.0,
+                fillColor: Colors.red,
+                padding: const EdgeInsets.all(15.0),
+                shape: const CircleBorder(),
+                child: const Icon(
+                  Icons.mic,
+                  size: 50.0,
+                  color: Colors.white,
+                ),
               ),
-            ),
-          ],
-        ));
+            ],
+          )),
+    );
   }
 
   void _navigateToRecordScreen(BuildContext context, Class classToRecord) {
-    final updatedClass = Class(
-        decibelLevel: _currentSliderValue.toInt(),
-        id: classToRecord.id,
-        name: classToRecord.name,
-        icon: classToRecord.icon);
-    _classRepository.updateClass(updatedClass);
+    final updatedClass = updateDezibelLevelForClass(classToRecord);
     Navigator.push(
       context,
       MaterialPageRoute(
         builder: (context) => RecordScreen(updatedClass),
       ),
     );
+  }
+
+  Future<bool> _onBackPressed() async {
+    updateDezibelLevelForClass(_class);
+    return true;
+  }
+
+  Class updateDezibelLevelForClass(Class classToRecord) {
+    if (classToRecord.decibelLevel == _currentSliderValue.toInt()) {
+      return classToRecord;
+    }
+
+    final updatedClass = Class(
+        decibelLevel: _currentSliderValue,
+        id: classToRecord.id,
+        name: classToRecord.name,
+        icon: classToRecord.icon);
+    _classRepository.updateClass(updatedClass);
+    return updatedClass;
   }
 
   void _navigateToHistoryScreen(BuildContext context, Class classToNavigate) {
