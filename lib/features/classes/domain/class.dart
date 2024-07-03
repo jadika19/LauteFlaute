@@ -1,7 +1,7 @@
 class Class {
   final String id;
   final String name;
-  final int icon;
+  final String icon;
   final int decibelLevel;
 
   const Class({

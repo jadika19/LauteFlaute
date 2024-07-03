@@ -4,7 +4,10 @@ import 'package:laute_flaute/features/classes/data/class_repository.dart';
 import 'package:laute_flaute/features/classes/domain/class.dart';
 import 'package:laute_flaute/screens/add_class_dialogue.dart';
 import 'package:laute_flaute/screens/class_profile_screen.dart';
+import 'package:laute_flaute/utils/icon_map.dart';
 import 'package:laute_flaute/utils/utils.dart';
+
+import '../widgets/custom_grid_item.dart';
 
 class StartScreen extends StatefulWidget {
   const StartScreen({super.key});
@@ -20,8 +23,8 @@ class _StartScreenState extends State<StartScreen> {
   @override
   void initState() {
     super.initState();
-    //remove comments for debugging to delete all classes
-    //_classRepository.deleteAllClasses();
+    // Uncomment for debugging to delete all classes
+    // _classRepository.deleteAllClasses();
   }
 
   Future<void> _refreshClasses() async {
@@ -42,6 +45,16 @@ class _StartScreenState extends State<StartScreen> {
     if (result == true) {
       setState(() {});
     }
+  }
+
+  IconData? getIconDataFromKey(String key) {
+    for (var iconMap in iconList) {
+      if (iconMap.containsKey(key)) {
+        return iconMap[key];
+      }
+    }
+    debugPrint("No icon found for key: $key");
+    return Icons.school;
   }
 
   @override
@@ -80,51 +93,26 @@ class _StartScreenState extends State<StartScreen> {
                     crossAxisSpacing: 16,
                     mainAxisSpacing: 16,
                   ),
-                  itemCount: classes.length + 1, // +1 for the add button
+                  itemCount: classes.length + 2,
                   itemBuilder: (context, index) {
-                    if (index == classes.length) {
-                      return GestureDetector(
-                        onTap: _showAddClassDialog,
-                        child: Column(
-                          children: [
-                            Expanded(
-                              child: Container(
-                                constraints: const BoxConstraints(
-                                  minHeight: 100,
-                                  minWidth: 100,
-                                  maxHeight: 100,
-                                  maxWidth: 100,
-                                ),
-                                width: double.infinity,
-                                height: double.infinity,
-                                decoration: BoxDecoration(
-                                  color: _colorTheme.primaryColor,
-                                  borderRadius: BorderRadius.circular(16),
-                                ),
-                                child: Icon(
-                                  Icons.add,
-                                  size: 60,
-                                  color: _colorTheme.highlightColor,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(height: 8),
-                            Text(
-                              'Neue Klasse',
-                              style: GoogleFonts.aBeeZee(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
-                              ),
-                              textAlign: TextAlign.center,
-                            ),
-                          ],
-                        ),
-                      );
+                    if (index == 0) {
+                      return CustomGridItem(
+                          gridItemBackgroundColor: _colorTheme.primaryColor,
+                          gridItemIconColor: _colorTheme.highlightColor,
+                          iconData: Icons.mic,
+                          gridItemText: 'Probe');
+                    } else if (index == classes.length + 1) {
+                      return CustomGridItem(
+                          gridItemBackgroundColor: _colorTheme.primaryColor,
+                          gridItemIconColor: _colorTheme.highlightColor,
+                          iconData: Icons.add,
+                          gridItemText: 'Neue Klasse',
+                          onTap: _showAddClassDialog);
                     } else {
-                      final classToDisplay = classes[index];
+                      final classToDisplay = classes[index - 1];
                       return GestureDetector(
                         onTap: () {
-                          _navgiteToClassProfileScreen(classToDisplay);
+                          _navigateToClassProfileScreen(classToDisplay);
                         },
                         onLongPress: () {
                           _deleteClassDialogue(context, classToDisplay);
@@ -143,13 +131,13 @@ class _StartScreenState extends State<StartScreen> {
                                     ),
                                     width: double.infinity,
                                     decoration: BoxDecoration(
-                                      color: Colors.grey.shade200,
+                                      color: _colorTheme.backgroundMutedColor,
                                       borderRadius: BorderRadius.circular(16),
                                     ),
-                                    child: const Icon(
-                                      Icons.apps,
+                                    child: Icon(
+                                      getIconDataFromKey(classToDisplay.icon),
                                       size: 60,
-                                      color: Colors.grey,
+                                      color: _colorTheme.primaryColor,
                                     ),
                                   ),
                                 ],
@@ -157,8 +145,7 @@ class _StartScreenState extends State<StartScreen> {
                             ),
                             const SizedBox(height: 8),
                             SizedBox(
-                              width:
-                                  100, // Set a fixed width to constrain text length
+                              width: 100,
                               child: Text(
                                 classToDisplay.name.length > 11
                                     ? '${classToDisplay.name.substring(0, 8)}...'
@@ -218,7 +205,7 @@ class _StartScreenState extends State<StartScreen> {
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.white,
+              backgroundColor: _colorTheme.backgroundMutedColor,
               shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(Radius.circular(8)),
               ),
@@ -238,7 +225,7 @@ class _StartScreenState extends State<StartScreen> {
     );
   }
 
-  void _navgiteToClassProfileScreen(Class classToDisplay) {
+  void _navigateToClassProfileScreen(Class classToDisplay) {
     Navigator.push(
       context,
       MaterialPageRoute(
