@@ -18,7 +18,7 @@ class ClassRepository {
       for (final {
             'id': id as String,
             'name': name as String,
-            'icon': icon as int,
+            'icon': icon as String,
             'decibelLevel': decibelLevel as int,
           } in classMap)
         Class(id: id, name: name, icon: icon, decibelLevel: decibelLevel),
