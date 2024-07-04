@@ -53,7 +53,7 @@ class ResultScreen extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              'Insgesamt: ${_totalRecordingTime()} Minuten',
+              'Total: ${_totalRecordingTime()}',
               style: GoogleFonts.aBeeZee(
                 fontSize: 25.0,
                 fontWeight: FontWeight.bold,
@@ -70,19 +70,25 @@ class ResultScreen extends StatelessWidget {
     Navigator.pop(context);
   }
 
-  int _totalRecordingTime() {
-    int totalMinutes = 0;
-    if (_recording.redTime != null) {
-      totalMinutes += _recording.redTime!.inMinutes;
-    }
-    if (_recording.yellowTime != null) {
-      totalMinutes += _recording.yellowTime!.inMinutes;
-    }
-    if (_recording.greenTime != null) {
-      totalMinutes += _recording.greenTime!.inMinutes;
-    }
-    return totalMinutes;
+ String _totalRecordingTime() {
+  int totalSeconds = 0;
+  
+  if (_recording.redTime != null) {
+    totalSeconds += _recording.redTime!.inSeconds;
   }
+  if (_recording.yellowTime != null) {
+    totalSeconds += _recording.yellowTime!.inSeconds;
+  }
+  if (_recording.greenTime != null) {
+    totalSeconds += _recording.greenTime!.inSeconds;
+  }
+
+  final minutes = totalSeconds ~/ 60;
+  final seconds = totalSeconds % 60;
+
+  return "$minutes Minuten $seconds Sekunden";
+}
+
 }
 
 class PieChartResult extends StatelessWidget {
@@ -91,16 +97,23 @@ class PieChartResult extends StatelessWidget {
   //final redResultText = recording.redTime?.inMinutes
 
   String getResultText(Duration? duration, String color) {
-    final durationString = duration?.inMinutes != null ? duration?.inMinutes.toString(): "0";
-    return "$color: $durationString Minuten";
+  final minutes = duration?.inMinutes ?? 0;
+  final seconds = duration != null ? duration.inSeconds % 60 : 0;
+  return "$minutes Minuten $seconds Sekunden";
+}
+
+double getTotalSeconds(Duration? duration) {
+    return duration?.inSeconds.toDouble() ?? 0.0;
   }
+
+
   @override
   Widget build(BuildContext context) {
 
     final Map<String, double> dataMap = {
-      getResultText(recording.redTime, "Rot"): recording.redTime?.inMinutes.toDouble() ?? 0,
-      getResultText(recording.yellowTime, "Gelb"): recording.yellowTime?.inMinutes.toDouble() ?? 0,
-      getResultText(recording.greenTime, "Grün"): recording.greenTime?.inMinutes.toDouble() ?? 0,
+      getResultText(recording.redTime, "Rot"): getTotalSeconds(recording.redTime),
+      getResultText(recording.yellowTime, "Gelb"): getTotalSeconds(recording.yellowTime),
+      getResultText(recording.greenTime, "Grün"): getTotalSeconds(recording.greenTime),
     };
 
     final List<Color> colorList = [
