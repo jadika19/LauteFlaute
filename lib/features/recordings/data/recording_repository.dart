@@ -11,21 +11,29 @@ class RecordingRepository {
         conflictAlgorithm: ConflictAlgorithm.rollback);
   }
 
-  Future<List<Recording>> getAllRecordings() async {
-  final db = await _databaseService.database;
-  final List<Map<String, Object?>> recordingMap = await db.query('recording');
-  return recordingMap.map((map) {
-    return Recording(
-      id: map['id'] as String,
-      classId: map['classId'] as String,
-      recordStartTime: DateTime.parse(map['recordStartTime'] as String),
-      redTime: map['redTime'] != null ? Duration(seconds: map['redTime'] as int) : null,
-      yellowTime: map['yellowTime'] != null ? Duration(seconds: map['yellowTime'] as int) : null,
-      greenTime: map['greenTime'] != null ? Duration(seconds: map['greenTime'] as int) : null,
-      decibelLevel: map['decibelLevel'] as double,
-    );
-  }).toList();
-}
+   Future<List<Recording>> getAllRecordings() async {
+    final db = await _databaseService.database;
+    final List<Map<String, Object?>> recordingMap = await db.query('recording');
+    return [
+      for (final {
+            'id': id as String,
+            'classId': classId as String,
+            'recordStartTime': recordStartTime as DateTime,
+            'redTime': redTime as Duration?,
+            'yellowTime': yellowTime as Duration?,
+            'greenTime': greenTime as Duration?,
+            'decibelLevel': decibelLevel as double,
+          } in recordingMap)
+        Recording(
+            id: id,
+            classId: classId,
+            recordStartTime: recordStartTime,
+            redTime: redTime,
+            yellowTime: yellowTime,
+            greenTime: greenTime,
+            decibelLevel: decibelLevel),
+    ];
+  }
 
   Future<Map<String, dynamic>> getRecordingById(String id) async {
     final db = await _databaseService.database;

@@ -5,7 +5,6 @@ import 'package:laute_flaute/screens/result_screen.dart';
 import 'package:laute_flaute/utils/utils.dart';
 import 'package:laute_flaute/features/recordings/data/recording_repository.dart';
 import 'package:laute_flaute/features/recordings/domain/recording.dart';
-import 'package:path/path.dart';
 
 class HistoryScreen extends StatefulWidget {
   const HistoryScreen(this._class, {super.key});
@@ -25,7 +24,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
   @override
   void initState() {
     super.initState();
-    _recordingsFuture = _recordingRepository.getRecordingsByClassId(_class.id);
+    _recordingsFuture = _recordingRepository.getRecordingsByClassId(_class.id).
+    then((recordings) => recordings.map((map) => Recording.fromMap(map as Map<String, dynamic>)).toList());
   }
 
   @override
