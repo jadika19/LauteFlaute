@@ -29,12 +29,22 @@ class ResultScreen extends StatelessWidget {
         ),
         centerTitle: true,
         actions: [
-          IconButton(
-            color: Colors.white,
-            icon: const Icon(Icons.close),
-            onPressed: () {
-              _navigateToContextScreen(context, _class);
-            },
+          Padding(
+            padding: const EdgeInsets.fromLTRB(0.0, 0.0, 0.0, 4.0),
+            child: RawMaterialButton(
+              onPressed: () {
+                _navigateToContextScreen(context, _class);
+              },          
+              elevation: 2.0,
+              fillColor: Colors.red,
+              padding: const EdgeInsets.all(4.0),
+              shape: const CircleBorder(),
+              child: const Icon(
+                Icons.close,
+                color: Colors.white,
+                size: 45.0,
+              ),
+            ),
           ),
         ],
         backgroundColor: _colorTheme.primaryColor,
