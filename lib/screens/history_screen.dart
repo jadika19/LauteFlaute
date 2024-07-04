@@ -18,14 +18,11 @@ class _HistoryScreenState extends State<HistoryScreen> {
   _HistoryScreenState(this._class);
   final _colorTheme = CustomThemeColors();
   final Class _class;
-  late Future<List<Recording>> _recordingsFuture;
   final RecordingRepository _recordingRepository = RecordingRepository();
 
   @override
   void initState() {
     super.initState();
-    _recordingsFuture = _recordingRepository.getRecordingsByClassId(_class.id).
-    then((recordings) => recordings.map((map) => Recording.fromMap(map as Map<String, dynamic>)).toList());
   }
 
   @override
@@ -45,7 +42,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
         backgroundColor: _colorTheme.primaryColor,
       ),
       body: FutureBuilder<List<Recording>>(
-        future: _recordingsFuture,
+        future: _recordingRepository.getRecordingsByClassId(_class.id),
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(child: CircularProgressIndicator());
@@ -61,17 +58,17 @@ class _HistoryScreenState extends State<HistoryScreen> {
                 final recording = recordings[index];
                 return GestureDetector(
                   onTap: () {
-                  _navigateToResultScreenFromHistory(context, _class, recording);
-                },
+                    _navigateToResultScreenFromHistory(
+                        context, _class, recording);
+                  },
                   child: Dismissible(
                     key: Key(recording.id),
                     direction: DismissDirection.endToStart,
                     onDismissed: (direction) async {
-                      await _recordingRepository.deleteRecordingById(recording.id);
-                      setState(() {
-                        _recordingsFuture = _recordingRepository.getRecordingsByClassId(_class.id);
-                      });
-                  
+                      await _recordingRepository
+                          .deleteRecordingById(recording.id);
+                      setState(() {});
+
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
                           content: Text('Aufzeichnung gelöscht'),
@@ -88,8 +85,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
                       ),
                     ),
                     child: ListTile(
-                      title: Text('Aufzeichnung vom ${recording.recordStartTime}'),
-                      subtitle: Text('dB: ${recording.decibelLevel}'),
+                      title:
+                          Text('Aufzeichnung vom ${recording.recordStartTime}'),
+                      subtitle: Text('dB: ${recording.decibelLevel.toInt()}'),
                       // Weitere Informationen können hier hinzugefügt werden
                     ),
                   ),
@@ -103,14 +101,12 @@ class _HistoryScreenState extends State<HistoryScreen> {
   }
 }
 
-void _navigateToResultScreenFromHistory(BuildContext context, Class classToRecord, Recording recordingToResult) {
-    
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => ResultScreen(classToRecord, recordingToResult),
-      ),
-    );
-  }
-
-
+void _navigateToResultScreenFromHistory(
+    BuildContext context, Class classToRecord, Recording recordingToResult) {
+  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (context) => ResultScreen(classToRecord, recordingToResult),
+    ),
+  );
+}
