@@ -11,6 +11,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:laute_flaute/features/recordings/domain/recording.dart';
 import 'package:laute_flaute/features/recordings/data/recording_repository.dart';
 import 'package:uuid/uuid.dart';
+import 'package:audioplayers/audioplayers.dart';
 
 class RecordScreen extends StatefulWidget {
   const RecordScreen(this._class, {super.key});
@@ -26,9 +27,9 @@ class _RecordScreenState extends State<RecordScreen> {
   final Class _class;
   final RecordingRepository _recordingRepository = RecordingRepository();
 
+  final AudioPlayer audioPlayer = AudioPlayer();
   StreamSubscription<NoiseReading>? _noiseSubscription;
   NoiseMeter? noiseMeter;
-  // TODO: Hier Klassenschwellenwert statt den hardgecodeten Wert nehmen.
   double threshold = 60;
   double yellowPercentage = 0.9;
   final delayUntilStateChangeInMilliseconds = 1000;
@@ -38,6 +39,7 @@ class _RecordScreenState extends State<RecordScreen> {
   final recordedTimeOnYellow = Stopwatch();
   final recordedTimeOnGreen = Stopwatch();
   final _recordStartTime = DateTime.now();
+  bool warningSoundDue = true;
 
   @override
   void initState() {
@@ -63,6 +65,7 @@ class _RecordScreenState extends State<RecordScreen> {
           !recordedTimeOnYellow.isRunning &&
           elapsedStateTime.elapsed.inMilliseconds >
               delayUntilStateChangeInMilliseconds) {
+        warningSoundDue = true;
         elapsedStateTime.reset();
         recordedTimeOnRed.stop();
         recordedTimeOnGreen.stop();
@@ -71,10 +74,19 @@ class _RecordScreenState extends State<RecordScreen> {
           !recordedTimeOnGreen.isRunning &&
           elapsedStateTime.elapsed.inMilliseconds >
               delayUntilStateChangeInMilliseconds) {
+        warningSoundDue = true;
         elapsedStateTime.reset();
         recordedTimeOnRed.stop();
         recordedTimeOnYellow.stop();
         recordedTimeOnGreen.start();
+      }
+      if (recordedTimeOnRed.isRunning &&
+          elapsedStateTime.elapsed.inSeconds > 5 &&
+          warningSoundDue) {
+        warningSoundDue = false;
+        recordedTimeOnRed.stop();
+        recordedTimeOnRed.start();
+        playWarningSound();
       }
     });
   }
@@ -96,6 +108,8 @@ class _RecordScreenState extends State<RecordScreen> {
 
   void stop() {
     _noiseSubscription?.cancel();
+    audioPlayer.stop();
+    audioPlayer.dispose();
   }
 
   @override
@@ -143,86 +157,84 @@ class _RecordScreenState extends State<RecordScreen> {
         toolbarHeight: appBarHeight,
         backgroundColor: _colorTheme.primaryColor,
       ),
-      body: Flexible(
-        child: Column(
-          children: [
-            const SizedBox(height: 10),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                const SizedBox(width: 10),
-                Container(
-                  width: circleSize,
-                  height: circleSize,
-                  decoration: BoxDecoration(
-                    color:
-                        getCircleColor(recordedTimeOnRed.isRunning, Colors.red),
-                    shape: BoxShape.circle,
-                  ),
+      body: Column(
+        children: [
+          const SizedBox(height: 10),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              const SizedBox(width: 10),
+              Container(
+                width: circleSize,
+                height: circleSize,
+                decoration: BoxDecoration(
+                  color:
+                      getCircleColor(recordedTimeOnRed.isRunning, Colors.red),
+                  shape: BoxShape.circle,
                 ),
-                const SizedBox(width: 10),
-                Text(
-                  formatDuration(recordedTimeOnRed.elapsed),
-                  style: GoogleFonts.aBeeZee(
-                    color: Colors.red,
-                    fontSize: 30.0,
-                    fontWeight: FontWeight.bold,
-                  ),
+              ),
+              const SizedBox(width: 10),
+              Text(
+                formatDuration(recordedTimeOnRed.elapsed),
+                style: GoogleFonts.aBeeZee(
+                  color: Colors.red,
+                  fontSize: 30.0,
+                  fontWeight: FontWeight.bold,
                 ),
-              ],
-            ),
-            const SizedBox(height: 10),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                const SizedBox(width: 10),
-                Container(
-                  width: circleSize,
-                  height: circleSize,
-                  decoration: BoxDecoration(
-                    color: getCircleColor(
-                        recordedTimeOnYellow.isRunning, Colors.yellow),
-                    shape: BoxShape.circle,
-                  ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              const SizedBox(width: 10),
+              Container(
+                width: circleSize,
+                height: circleSize,
+                decoration: BoxDecoration(
+                  color: getCircleColor(
+                      recordedTimeOnYellow.isRunning, Colors.yellow),
+                  shape: BoxShape.circle,
                 ),
-                const SizedBox(width: 10),
-                Text(
-                  formatDuration(recordedTimeOnYellow.elapsed),
-                  style: GoogleFonts.aBeeZee(
-                    color: Colors.yellow,
-                    fontSize: 30.0,
-                    fontWeight: FontWeight.bold,
-                  ),
+              ),
+              const SizedBox(width: 10),
+              Text(
+                formatDuration(recordedTimeOnYellow.elapsed),
+                style: GoogleFonts.aBeeZee(
+                  color: Colors.yellow,
+                  fontSize: 30.0,
+                  fontWeight: FontWeight.bold,
                 ),
-              ],
-            ),
-            const SizedBox(height: 10),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                const SizedBox(width: 10),
-                Container(
-                  width: circleSize,
-                  height: circleSize,
-                  decoration: BoxDecoration(
-                    color: getCircleColor(
-                        recordedTimeOnGreen.isRunning, Colors.green),
-                    shape: BoxShape.circle,
-                  ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              const SizedBox(width: 10),
+              Container(
+                width: circleSize,
+                height: circleSize,
+                decoration: BoxDecoration(
+                  color: getCircleColor(
+                      recordedTimeOnGreen.isRunning, Colors.green),
+                  shape: BoxShape.circle,
                 ),
-                const SizedBox(width: 10),
-                Text(
-                  formatDuration(recordedTimeOnGreen.elapsed),
-                  style: GoogleFonts.aBeeZee(
-                    color: Colors.green,
-                    fontSize: 30.0,
-                    fontWeight: FontWeight.bold,
-                  ),
+              ),
+              const SizedBox(width: 10),
+              Text(
+                formatDuration(recordedTimeOnGreen.elapsed),
+                style: GoogleFonts.aBeeZee(
+                  color: Colors.green,
+                  fontSize: 30.0,
+                  fontWeight: FontWeight.bold,
                 ),
-              ],
-            ),
-          ],
-        ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
@@ -263,7 +275,6 @@ class _RecordScreenState extends State<RecordScreen> {
     _navigateToResultScreen(classToRecord, recording);
   }
 
-  // TODO: Recording statt Klasse übergeben
   void _navigateToResultScreen(classToRecord, Recording recordingToResult) {
     stop();
     Navigator.push(
@@ -271,6 +282,13 @@ class _RecordScreenState extends State<RecordScreen> {
       MaterialPageRoute(
         builder: (context) => ResultScreen(classToRecord, recordingToResult),
       ),
+    );
+  }
+
+  void playWarningSound() async {
+    await audioPlayer.play(
+      AssetSource('warning.mp3'),
+      volume: 1.0,
     );
   }
 }
