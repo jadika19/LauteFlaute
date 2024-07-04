@@ -13,12 +13,24 @@ class SettingsScreen extends StatefulWidget {
 class _SettingsScreenState extends State<SettingsScreen> {
   final _colorTheme = CustomThemeColors();
   bool _darkMode = false;
+  bool _sound = false;
 
   @override
   void initState() {
     super.initState();
     _loadDarkMode();
+    _loadSound();
   }
+
+  final WidgetStateProperty<Icon?> thumbIcon =
+      WidgetStateProperty.resolveWith<Icon?>(
+    (Set<WidgetState> states) {
+      if (states.contains(WidgetState.selected)) {
+        return const Icon(Icons.check);
+      }
+      return const Icon(Icons.close);
+    },
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -38,20 +50,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ),
         body: Column(
           children: [
-            Flexible(
-                child: Row(
+            const SizedBox(height: 10),
+            Row(
               children: [
+                const SizedBox(width: 30),
                 Text(
                   "Dark Mode",
                   style: GoogleFonts.aBeeZee(
                       color: _colorTheme.primaryColor,
-                      fontSize: 20.0,
+                      fontSize: 25.0,
                       fontWeight: FontWeight.bold),
                 ),
+                const Spacer(),
                 Switch(
                     value: _darkMode,
+                    activeColor: _colorTheme.highlightColor,
+                    thumbIcon: thumbIcon,
                     onChanged: (value) async {
-                      value = !value;
                       final SharedPreferences prefs =
                           await SharedPreferences.getInstance();
                       prefs.setBool('darkMode', value);
@@ -59,8 +74,36 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         _darkMode = value;
                       });
                     }),
+                const SizedBox(width: 30),
               ],
-            ))
+            ),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                const SizedBox(width: 30),
+                Text(
+                  "Warnton",
+                  style: GoogleFonts.aBeeZee(
+                      color: _colorTheme.primaryColor,
+                      fontSize: 25.0,
+                      fontWeight: FontWeight.bold),
+                ),
+                const Spacer(),
+                Switch(
+                    value: _sound,
+                    activeColor: _colorTheme.highlightColor,
+                    thumbIcon: thumbIcon,
+                    onChanged: (value) async {
+                      final SharedPreferences prefs =
+                          await SharedPreferences.getInstance();
+                      prefs.setBool('warnton', value);
+                      setState(() {
+                        _sound = value;
+                      });
+                    }),
+                const SizedBox(width: 30),
+              ],
+            ),
           ],
         ));
   }
@@ -69,6 +112,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     setState(() {
       _darkMode = prefs.getBool('darkMode') ?? false;
+    });
+  }
+
+  Future<void> _loadSound() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    setState(() {
+      _sound = prefs.getBool('warnton') ?? false;
     });
   }
 }

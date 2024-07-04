@@ -6,6 +6,7 @@ import 'package:laute_flaute/screens/history_screen.dart';
 import 'package:laute_flaute/screens/record_screen.dart';
 import 'package:laute_flaute/utils/utils.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class ClassProfileScreen extends StatefulWidget {
   const ClassProfileScreen(this._class, {super.key});
@@ -21,10 +22,12 @@ class _ClassProfileScreenState extends State<ClassProfileScreen> {
   final _classRepository = ClassRepository();
   final Class _class;
   double _currentSliderValue = 0.0;
+  bool _soundIsEnabled = false;
 
   @override
   void initState() {
     _currentSliderValue = _class.decibelLevel;
+    loadSound();
     start();
     super.initState();
   }
@@ -89,18 +92,17 @@ class _ClassProfileScreenState extends State<ClassProfileScreen> {
                   Container(
                     alignment: Alignment.centerRight,
                     child: IconButton(
-                      icon: const Icon(
-                        /*_isSoundEnabled ?*/ Icons
-                            .volume_up, //: Icons.volume_off, // Étape 2: Changer l'icône
+                      icon: Icon(
+                        _soundIsEnabled ? Icons.volume_up : Icons.volume_off,
                         color: Colors.grey,
                         size: 50.0,
                       ),
-                      onPressed: () {
-                        // TODO: Étape 3: Gérer l'événement onPressed
-                        /*setState(() {
-                  _isSoundEnabled = !_isSoundEnabled;
-                  // Ici, ajoutez votre logique pour activer/désactiver le son
-                });*/
+                      onPressed: () async {
+                        _soundIsEnabled = !_soundIsEnabled;
+                        final SharedPreferences prefs =
+                            await SharedPreferences.getInstance();
+                        prefs.setBool('warnton', _soundIsEnabled);
+                        setState(() {});
                       },
                     ),
                   ),
@@ -200,6 +202,13 @@ class _ClassProfileScreenState extends State<ClassProfileScreen> {
         builder: (context) => HistoryScreen(classToNavigate),
       ),
     );
+  }
+
+  Future<void> loadSound() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    setState(() {
+      _soundIsEnabled = prefs.getBool('warnton') ?? false;
+    });
   }
 }
 

@@ -28,7 +28,6 @@ class _RecordScreenState extends State<RecordScreen> {
 
   StreamSubscription<NoiseReading>? _noiseSubscription;
   NoiseMeter? noiseMeter;
-  // TODO: Hier Klassenschwellenwert statt den hardgecodeten Wert nehmen.
   double threshold = 60;
   double yellowPercentage = 0.9;
   final delayUntilStateChangeInMilliseconds = 1000;
@@ -261,7 +260,6 @@ class _RecordScreenState extends State<RecordScreen> {
     _navigateToResultScreen(classToRecord, recording);
   }
 
-  // TODO: Recording statt Klasse übergeben
   void _navigateToResultScreen(classToRecord, Recording recordingToResult) {
     stop();
     Navigator.push(
