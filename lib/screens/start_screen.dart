@@ -4,6 +4,7 @@ import 'package:laute_flaute/features/classes/data/class_repository.dart';
 import 'package:laute_flaute/features/classes/domain/class.dart';
 import 'package:laute_flaute/screens/add_class_dialogue.dart';
 import 'package:laute_flaute/screens/class_profile_screen.dart';
+import 'package:laute_flaute/screens/settings_screen.dart';
 import 'package:laute_flaute/services/route_observer_provider.dart';
 import 'package:laute_flaute/utils/icon_map.dart';
 import 'package:laute_flaute/utils/utils.dart';
@@ -82,6 +83,14 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
             ),
           ),
         ),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.settings),
+            onPressed: () {
+              _navigateToSettingsScreen();
+            },
+          ),
+        ],
         backgroundColor: _colorTheme.primaryColor,
       ),
       body: Center(
@@ -241,6 +250,15 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
       context,
       MaterialPageRoute(
         builder: (context) => ClassProfileScreen(classToDisplay),
+      ),
+    );
+  }
+
+  void _navigateToSettingsScreen() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const SettingsScreen(),
       ),
     );
   }
