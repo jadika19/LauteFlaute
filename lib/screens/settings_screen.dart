@@ -24,6 +24,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _loadDarkMode();
     _loadSound();
     _loadChangeLightsSliderValue();
+    _loadYellowPercentageSliderValue();
   }
 
   final WidgetStateProperty<Icon?> thumbIcon =
@@ -368,6 +369,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
     var value = prefs.getDouble('changeLightsAfterValue');
     setState(() {
       _lightsDelaySliderValue = value != null ? value / 1000 : 1;
+    });
+  }
+
+  Future<void> _loadYellowPercentageSliderValue() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    var value = prefs.getDouble('yellowPercentage');
+    setState(() {
+      _yellowPercentageSliderValue = value != null ? value * 100 : 50;
     });
   }
 }

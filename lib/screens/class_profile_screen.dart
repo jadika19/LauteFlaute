@@ -23,11 +23,13 @@ class _ClassProfileScreenState extends State<ClassProfileScreen> {
   final Class _class;
   double _currentSliderValue = 0.0;
   bool _soundIsEnabled = false;
+  double _yellowPercentage = 0.8;
 
   @override
   void initState() {
     _currentSliderValue = _class.decibelLevel;
     loadSoundPreference();
+    loadYellowPercentage();
     start();
     super.initState();
   }
@@ -119,7 +121,8 @@ class _ClassProfileScreenState extends State<ClassProfileScreen> {
                                 20.0), // Adjust the horizontal padding as needed
                         child: SliderTheme(
                           data: SliderTheme.of(context).copyWith(
-                            trackShape: CustomColoredSliderTrackShape(),
+                            trackShape: CustomColoredSliderTrackShape(
+                                _yellowPercentage),
                             trackHeight: 17.0,
                             thumbColor: Colors.grey[400]!,
                             thumbShape: const RoundSliderThumbShape(
@@ -210,9 +213,19 @@ class _ClassProfileScreenState extends State<ClassProfileScreen> {
       _soundIsEnabled = prefs.getBool('warnton') ?? false;
     });
   }
+
+  Future<void> loadYellowPercentage() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    setState(() {
+      _yellowPercentage = prefs.getDouble('yellowPercentage') ?? 0.8;
+    });
+  }
 }
 
 class CustomColoredSliderTrackShape extends SliderTrackShape {
+  const CustomColoredSliderTrackShape(this._yellowPercentage);
+  final double _yellowPercentage;
+
   @override
   void paint(
     PaintingContext context,
@@ -225,7 +238,7 @@ class CustomColoredSliderTrackShape extends SliderTrackShape {
     bool? isEnabled,
     bool? isDiscrete,
     required TextDirection textDirection,
-  }) {
+  }) async {
     final Paint borderPaint = Paint()
       ..color = Colors.black // Couleur de la bordure
       ..style = PaintingStyle.stroke
@@ -248,8 +261,7 @@ class CustomColoredSliderTrackShape extends SliderTrackShape {
     final double adjustedThumbCenter = textDirection == TextDirection.ltr
         ? thumbCenter.dx - offset.dx
         : trackWidth - (thumbCenter.dx - offset.dx);
-
-    final double greenSegmentEnd = adjustedThumbCenter * 0.7;
+    final double greenSegmentEnd = adjustedThumbCenter * _yellowPercentage;
     final double yellowSegmentEnd = adjustedThumbCenter;
 
     context.canvas.drawRect(
