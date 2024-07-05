@@ -15,7 +15,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
   final _colorTheme = CustomThemeColors();
   bool _darkMode = false;
   bool _sound = false;
-  double _sliderValue = 1;
+  double _lightsDelaySliderValue = 1;
+  double _yellowPercentageSliderValue = 50;
 
   @override
   void initState() {
@@ -161,18 +162,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ],
                 ),
                 Slider(
-                  value: _sliderValue,
+                  value: _lightsDelaySliderValue,
                   min: 1,
                   max: 4,
                   divisions: 3,
                   activeColor: _colorTheme.primaryColor,
-                  label: _sliderValue.round().toString(),
+                  label: _lightsDelaySliderValue.round().toString(),
                   onChanged: (value) async {
                     final SharedPreferences prefs =
                         await SharedPreferences.getInstance();
                     prefs.setDouble('changeLightsAfterValue', value * 1000);
                     setState(() {
-                      _sliderValue = value;
+                      _lightsDelaySliderValue = value;
                     });
                   },
                 ),
@@ -218,6 +219,131 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ],
             ),
           ),
+          const SizedBox(height: 30),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 30.0),
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Anteil der Gelbphase',
+                      style: GoogleFonts.aBeeZee(
+                        color: _colorTheme.primaryColor,
+                        fontSize: 25.0,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(width: 5),
+                    Tooltip(
+                      triggerMode: TooltipTriggerMode.tap,
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                          color: _colorTheme.primaryColor,
+                          style: BorderStyle.solid,
+                        ),
+                        color: _colorTheme.backgroundMutedColor,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      preferBelow: true,
+                      showDuration: const Duration(milliseconds: 4000),
+                      textStyle: GoogleFonts.aBeeZee(
+                          color: _colorTheme.primaryColor,
+                          fontSize: 20.0,
+                          fontWeight: FontWeight.bold),
+                      message:
+                          'Ändert den Prozentsatz des Schwellenwerts für die Gelbphase in Abhängigkeit von der Rotphase',
+                      child: Icon(
+                        Icons.question_mark,
+                        color: _colorTheme.primaryColor,
+                      ),
+                    )
+                  ],
+                ),
+                Slider(
+                  value: _yellowPercentageSliderValue,
+                  min: 50,
+                  max: 100,
+                  divisions: 5,
+                  activeColor: _colorTheme.primaryColor,
+                  label: _yellowPercentageSliderValue.round().toString(),
+                  onChanged: (value) async {
+                    final SharedPreferences prefs =
+                        await SharedPreferences.getInstance();
+                    prefs.setDouble('yellowPercentage', value);
+                    setState(() {
+                      _yellowPercentageSliderValue = value;
+                    });
+                  },
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    Text(
+                      '50',
+                      style: GoogleFonts.aBeeZee(
+                          color: _colorTheme.primaryColor,
+                          fontSize: 20.0,
+                          fontWeight: FontWeight.bold),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(left: 5.0),
+                      child: Text(
+                        '60',
+                        style: GoogleFonts.aBeeZee(
+                          color: _colorTheme.primaryColor,
+                          fontSize: 20.0,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(left: 5.0),
+                      child: Text(
+                        '70',
+                        style: GoogleFonts.aBeeZee(
+                          color: _colorTheme.primaryColor,
+                          fontSize: 20.0,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(left: 5.0),
+                      child: Text(
+                        '80',
+                        style: GoogleFonts.aBeeZee(
+                          color: _colorTheme.primaryColor,
+                          fontSize: 20.0,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(left: 5.0),
+                      child: Text(
+                        '90',
+                        style: GoogleFonts.aBeeZee(
+                          color: _colorTheme.primaryColor,
+                          fontSize: 20.0,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                    Text(
+                      '100',
+                      style: GoogleFonts.aBeeZee(
+                        color: _colorTheme.primaryColor,
+                        fontSize: 20.0,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );
@@ -241,7 +367,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     var value = prefs.getDouble('changeLightsAfterValue');
     setState(() {
-      _sliderValue = value != null ? value / 1000 : 1;
+      _lightsDelaySliderValue = value != null ? value / 1000 : 1;
     });
   }
 }
