@@ -15,12 +15,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
   final _colorTheme = CustomThemeColors();
   bool _darkMode = false;
   bool _sound = false;
+  double _sliderValue = 1;
 
   @override
   void initState() {
     super.initState();
     _loadDarkMode();
     _loadSound();
+    _loadChangeLightsSliderValue();
   }
 
   final WidgetStateProperty<Icon?> thumbIcon =
@@ -36,82 +38,189 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(
-          title: Center(
-            child: Text(
-              "Einstellungen",
-              style: GoogleFonts.aBeeZee(
-                color: _colorTheme.highlightColor,
-                fontSize: 30.0,
-                fontWeight: FontWeight.bold,
-              ),
+      appBar: AppBar(
+        title: Center(
+          child: Text(
+            "Einstellungen",
+            style: GoogleFonts.aBeeZee(
+              color: _colorTheme.highlightColor,
+              fontSize: 30.0,
+              fontWeight: FontWeight.bold,
             ),
           ),
-          backgroundColor: _colorTheme.primaryColor,
         ),
-        body: Column(
-          children: [
-            const SizedBox(height: 10),
-            Row(
-              children: [
-                const SizedBox(width: 30),
-                Text(
-                  "Dark Mode",
-                  style: GoogleFonts.aBeeZee(
-                      color: _colorTheme.primaryColor,
-                      fontSize: 25.0,
-                      fontWeight: FontWeight.bold),
+        backgroundColor: _colorTheme.primaryColor,
+      ),
+      body: Column(
+        children: [
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              const SizedBox(width: 30),
+              Text(
+                "Dark Mode",
+                style: GoogleFonts.aBeeZee(
+                  color: _colorTheme.primaryColor,
+                  fontSize: 25.0,
+                  fontWeight: FontWeight.bold,
                 ),
-                const Spacer(),
-                Switch(
-                    value: _darkMode,
-                    activeColor: _colorTheme.highlightColor,
-                    thumbIcon: thumbIcon,
-                    onChanged: (value) async {
-                      final SharedPreferences prefs =
-                          await SharedPreferences.getInstance();
-                      prefs.setBool('darkMode', value);
-                      if (!value) {
-                        MainApp.of(context).changeTheme(ThemeMode.light);
-                      } else {
-                        MainApp.of(context).changeTheme(ThemeMode.dark);
-                      }
-                      setState(() {
-                        _darkMode = value;
-                      });
-                    }),
-                const SizedBox(width: 30),
+              ),
+              const Spacer(),
+              Switch(
+                value: _darkMode,
+                activeColor: _colorTheme.highlightColor,
+                inactiveTrackColor: _colorTheme.backgroundMutedColor,
+                thumbIcon: thumbIcon,
+                onChanged: (value) async {
+                  final SharedPreferences prefs =
+                      await SharedPreferences.getInstance();
+                  prefs.setBool('darkMode', value);
+                  if (!value) {
+                    MainApp.of(context).changeTheme(ThemeMode.light);
+                  } else {
+                    MainApp.of(context).changeTheme(ThemeMode.dark);
+                  }
+                  setState(() {
+                    _darkMode = value;
+                  });
+                },
+              ),
+              const SizedBox(width: 30),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              const SizedBox(width: 30),
+              Text(
+                "Warnton",
+                style: GoogleFonts.aBeeZee(
+                  color: _colorTheme.primaryColor,
+                  fontSize: 25.0,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const Spacer(),
+              Switch(
+                value: _sound,
+                activeColor: _colorTheme.highlightColor,
+                inactiveTrackColor: _colorTheme.backgroundMutedColor,
+                thumbIcon: thumbIcon,
+                onChanged: (value) async {
+                  final SharedPreferences prefs =
+                      await SharedPreferences.getInstance();
+                  prefs.setBool('warnton', value);
+                  setState(() {
+                    _sound = value;
+                  });
+                },
+              ),
+              const SizedBox(width: 30),
+            ],
+          ),
+          const SizedBox(height: 30),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 30.0),
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Verzögerung der Ampel',
+                      style: GoogleFonts.aBeeZee(
+                        color: _colorTheme.primaryColor,
+                        fontSize: 25.0,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(width: 5),
+                    Tooltip(
+                      triggerMode: TooltipTriggerMode.tap,
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                          color: _colorTheme.primaryColor,
+                          style: BorderStyle.solid,
+                        ),
+                        color: _colorTheme.backgroundMutedColor,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      preferBelow: true,
+                      showDuration: const Duration(milliseconds: 4000),
+                      textStyle: GoogleFonts.aBeeZee(
+                          color: _colorTheme.primaryColor,
+                          fontSize: 20.0,
+                          fontWeight: FontWeight.bold),
+                      message:
+                          'Ändert die Zeit, die vergehen muss, bis die Ampel die Farbe wechselt. Wert in Sekunden.',
+                      child: Icon(
+                        Icons.question_mark,
+                        color: _colorTheme.primaryColor,
+                      ),
+                    )
+                  ],
+                ),
+                Slider(
+                  value: _sliderValue,
+                  min: 1,
+                  max: 4,
+                  divisions: 3,
+                  activeColor: _colorTheme.primaryColor,
+                  label: _sliderValue.round().toString(),
+                  onChanged: (value) async {
+                    final SharedPreferences prefs =
+                        await SharedPreferences.getInstance();
+                    prefs.setDouble('changeLightsAfterValue', value * 1000);
+                    setState(() {
+                      _sliderValue = value;
+                    });
+                  },
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    Text(
+                      '1',
+                      style: GoogleFonts.aBeeZee(
+                          color: _colorTheme.primaryColor,
+                          fontSize: 20.0,
+                          fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(width: 1),
+                    Text(
+                      '2',
+                      style: GoogleFonts.aBeeZee(
+                        color: _colorTheme.primaryColor,
+                        fontSize: 20.0,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(width: 1),
+                    Text(
+                      '3',
+                      style: GoogleFonts.aBeeZee(
+                        color: _colorTheme.primaryColor,
+                        fontSize: 20.0,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(width: 1),
+                    Text(
+                      '4',
+                      style: GoogleFonts.aBeeZee(
+                        color: _colorTheme.primaryColor,
+                        fontSize: 20.0,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
+                ),
               ],
             ),
-            const SizedBox(height: 10),
-            Row(
-              children: [
-                const SizedBox(width: 30),
-                Text(
-                  "Warnton",
-                  style: GoogleFonts.aBeeZee(
-                      color: _colorTheme.primaryColor,
-                      fontSize: 25.0,
-                      fontWeight: FontWeight.bold),
-                ),
-                const Spacer(),
-                Switch(
-                    value: _sound,
-                    activeColor: _colorTheme.highlightColor,
-                    thumbIcon: thumbIcon,
-                    onChanged: (value) async {
-                      final SharedPreferences prefs =
-                          await SharedPreferences.getInstance();
-                      prefs.setBool('warnton', value);
-                      setState(() {
-                        _sound = value;
-                      });
-                    }),
-                const SizedBox(width: 30),
-              ],
-            ),
-          ],
-        ));
+          ),
+        ],
+      ),
+    );
   }
 
   Future<void> _loadDarkMode() async {
@@ -125,6 +234,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     setState(() {
       _sound = prefs.getBool('warnton') ?? false;
+    });
+  }
+
+  Future<void> _loadChangeLightsSliderValue() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    var value = prefs.getDouble('changeLightsAfterValue');
+    setState(() {
+      _sliderValue = value != null ? value / 1000 : 1;
     });
   }
 }

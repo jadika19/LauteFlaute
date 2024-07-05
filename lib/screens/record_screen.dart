@@ -10,6 +10,7 @@ import 'package:noise_meter/noise_meter.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:laute_flaute/features/recordings/domain/recording.dart';
 import 'package:laute_flaute/features/recordings/data/recording_repository.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 
 class RecordScreen extends StatefulWidget {
@@ -30,7 +31,7 @@ class _RecordScreenState extends State<RecordScreen> {
   NoiseMeter? noiseMeter;
   double threshold = 60;
   double yellowPercentage = 0.9;
-  final delayUntilStateChangeInMilliseconds = 1000;
+  double delayUntilStateChangeInMilliseconds = 1000;
   late double greenToYellowThreshold;
   final elapsedStateTime = Stopwatch();
   final recordedTimeOnRed = Stopwatch();
@@ -42,6 +43,7 @@ class _RecordScreenState extends State<RecordScreen> {
   void initState() {
     threshold = _class.decibelLevel;
     greenToYellowThreshold = threshold * yellowPercentage;
+    loadDelayUntilStateChangeValue();
     elapsedStateTime.start();
     start();
     super.initState();
@@ -268,5 +270,16 @@ class _RecordScreenState extends State<RecordScreen> {
         builder: (context) => ResultScreen(classToRecord, recordingToResult),
       ),
     );
+  }
+
+  Future<void> loadDelayUntilStateChangeValue() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    final double? delayUntilStateChangeValue =
+        prefs.getDouble('changeLightsAfterValue');
+    if (delayUntilStateChangeValue != null) {
+      setState(() {
+        delayUntilStateChangeInMilliseconds = delayUntilStateChangeValue;
+      });
+    }
   }
 }

@@ -27,7 +27,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen> {
   @override
   void initState() {
     _currentSliderValue = _class.decibelLevel;
-    loadSound();
+    loadSoundPreference();
     start();
     super.initState();
   }
@@ -204,7 +204,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen> {
     );
   }
 
-  Future<void> loadSound() async {
+  Future<void> loadSoundPreference() async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     setState(() {
       _soundIsEnabled = prefs.getBool('warnton') ?? false;
