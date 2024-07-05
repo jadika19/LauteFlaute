@@ -42,16 +42,15 @@ class _HistoryScreenState extends State<HistoryScreen> {
             Navigator.of(context).pop(); 
           },
         ),
-        title: Center(
-          child: Text(
-            'Historie',
-            style: GoogleFonts.aBeeZee(
-              color: _colorTheme.highlightColor,
-              fontSize: 30.0,
-              fontWeight: FontWeight.bold,
-            ),
+        title: Text(
+          'Historie ${_class.name}',
+          style: GoogleFonts.aBeeZee(
+            color: _colorTheme.highlightColor,
+            fontSize: 30.0,
+            fontWeight: FontWeight.bold,
           ),
         ),
+        centerTitle: true,
         backgroundColor: _colorTheme.primaryColor,
       ),
       body: FutureBuilder<List<Recording>>(
