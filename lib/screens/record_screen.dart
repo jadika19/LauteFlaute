@@ -16,8 +16,6 @@ class RecordScreen extends StatefulWidget {
   const RecordScreen(this._class, {super.key});
   final Class _class;
 
-  
-
   @override
   State<RecordScreen> createState() => _RecordScreenState(_class);
 }

@@ -14,8 +14,6 @@ class ResultScreen extends StatelessWidget {
   final String previousScreen;
   final _colorTheme = CustomThemeColors();
 
-  static const routeName = "/result_screen";
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
