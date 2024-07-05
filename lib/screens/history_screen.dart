@@ -5,6 +5,8 @@ import 'package:laute_flaute/screens/result_screen.dart';
 import 'package:laute_flaute/utils/utils.dart';
 import 'package:laute_flaute/features/recordings/data/recording_repository.dart';
 import 'package:laute_flaute/features/recordings/domain/recording.dart';
+import 'package:intl/intl.dart';
+
 
 class HistoryScreen extends StatefulWidget {
   const HistoryScreen(this._class, {super.key});
@@ -23,6 +25,11 @@ class _HistoryScreenState extends State<HistoryScreen> {
   @override
   void initState() {
     super.initState();
+  }
+
+ String formatDateTime(DateTime dateTime) {
+    final DateFormat formatter = DateFormat('yyyy-MM-dd HH:mm');
+    return formatter.format(dateTime);
   }
 
   @override
@@ -55,7 +62,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
             return ListView.builder(
               itemCount: recordings.length,
               itemBuilder: (context, index) {
-                final recording = recordings[index];
+                final recording = recordings[recordings.length - index - 1];
                 return GestureDetector(
                   onTap: () {
                     _navigateToResultScreenFromHistory(
@@ -84,11 +91,32 @@ class _HistoryScreenState extends State<HistoryScreen> {
                         color: Colors.white,
                       ),
                     ),
-                    child: ListTile(
-                      title:
-                          Text('Aufzeichnung vom ${recording.recordStartTime}'),
-                      subtitle: Text('dB: ${recording.decibelLevel.toInt()}'),
-                      // Weitere Informationen können hier hinzugefügt werden
+                    child: Container(
+                      margin: const EdgeInsets.symmetric(vertical: 4.0, horizontal: 8.0),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        border: Border.all(color: _colorTheme.primaryColor, width: 2.0),
+                        borderRadius: BorderRadius.circular(8.0),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.grey.withOpacity(0.5),
+                            spreadRadius: 2,
+                            blurRadius: 5,
+                            offset: const Offset(0, 3),
+                          ),
+                        ],
+                      ),
+                        child: ListTile(
+                          title:
+                              Text(
+                                'Aufzeichnung vom ${formatDateTime(recording.recordStartTime)}',
+                                style: GoogleFonts.aBeeZee(
+                                  color: _colorTheme.primaryColor,
+                                  fontWeight: FontWeight.bold,
+                                ),                             
+                              ),
+                          subtitle: Text('dB: ${recording.decibelLevel.toInt()}'),
+                        ),
                     ),
                   ),
                 );

@@ -16,7 +16,8 @@ dependencies:
   noise_meter: ^5.0.2
   permission_handler: ^9.1.0
   flutter_iconpicker: ^3.4.5
-
+  intl: ^0.19.0
+  
 dev_dependencies:
   flutter_test:
     sdk: flutter
