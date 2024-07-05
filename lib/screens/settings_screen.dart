@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:laute_flaute/main.dart';
 import 'package:laute_flaute/utils/utils.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -70,6 +71,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       final SharedPreferences prefs =
                           await SharedPreferences.getInstance();
                       prefs.setBool('darkMode', value);
+                      if (!value) {
+                        MainApp.of(context).changeTheme(ThemeMode.light);
+                      } else {
+                        MainApp.of(context).changeTheme(ThemeMode.dark);
+                      }
                       setState(() {
                         _darkMode = value;
                       });
