@@ -143,86 +143,84 @@ class _RecordScreenState extends State<RecordScreen> {
         toolbarHeight: appBarHeight,
         backgroundColor: _colorTheme.primaryColor,
       ),
-      body: Flexible(
-        child: Column(
-          children: [
-            const SizedBox(height: 10),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                const SizedBox(width: 10),
-                Container(
-                  width: circleSize,
-                  height: circleSize,
-                  decoration: BoxDecoration(
-                    color:
-                        getCircleColor(recordedTimeOnRed.isRunning, Colors.red),
-                    shape: BoxShape.circle,
-                  ),
+      body: Column(
+        children: [
+          const SizedBox(height: 10),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              const SizedBox(width: 10),
+              Container(
+                width: circleSize,
+                height: circleSize,
+                decoration: BoxDecoration(
+                  color:
+                      getCircleColor(recordedTimeOnRed.isRunning, Colors.red),
+                  shape: BoxShape.circle,
                 ),
-                const SizedBox(width: 10),
-                Text(
-                  formatDuration(recordedTimeOnRed.elapsed),
-                  style: GoogleFonts.aBeeZee(
-                    color: Colors.red,
-                    fontSize: 30.0,
-                    fontWeight: FontWeight.bold,
-                  ),
+              ),
+              const SizedBox(width: 10),
+              Text(
+                formatDuration(recordedTimeOnRed.elapsed),
+                style: GoogleFonts.aBeeZee(
+                  color: Colors.red,
+                  fontSize: 30.0,
+                  fontWeight: FontWeight.bold,
                 ),
-              ],
-            ),
-            const SizedBox(height: 10),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                const SizedBox(width: 10),
-                Container(
-                  width: circleSize,
-                  height: circleSize,
-                  decoration: BoxDecoration(
-                    color: getCircleColor(
-                        recordedTimeOnYellow.isRunning, Colors.yellow),
-                    shape: BoxShape.circle,
-                  ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              const SizedBox(width: 10),
+              Container(
+                width: circleSize,
+                height: circleSize,
+                decoration: BoxDecoration(
+                  color: getCircleColor(
+                      recordedTimeOnYellow.isRunning, Colors.yellow),
+                  shape: BoxShape.circle,
                 ),
-                const SizedBox(width: 10),
-                Text(
-                  formatDuration(recordedTimeOnYellow.elapsed),
-                  style: GoogleFonts.aBeeZee(
-                    color: Colors.yellow,
-                    fontSize: 30.0,
-                    fontWeight: FontWeight.bold,
-                  ),
+              ),
+              const SizedBox(width: 10),
+              Text(
+                formatDuration(recordedTimeOnYellow.elapsed),
+                style: GoogleFonts.aBeeZee(
+                  color: Colors.yellow,
+                  fontSize: 30.0,
+                  fontWeight: FontWeight.bold,
                 ),
-              ],
-            ),
-            const SizedBox(height: 10),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                const SizedBox(width: 10),
-                Container(
-                  width: circleSize,
-                  height: circleSize,
-                  decoration: BoxDecoration(
-                    color: getCircleColor(
-                        recordedTimeOnGreen.isRunning, Colors.green),
-                    shape: BoxShape.circle,
-                  ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              const SizedBox(width: 10),
+              Container(
+                width: circleSize,
+                height: circleSize,
+                decoration: BoxDecoration(
+                  color: getCircleColor(
+                      recordedTimeOnGreen.isRunning, Colors.green),
+                  shape: BoxShape.circle,
                 ),
-                const SizedBox(width: 10),
-                Text(
-                  formatDuration(recordedTimeOnGreen.elapsed),
-                  style: GoogleFonts.aBeeZee(
-                    color: Colors.green,
-                    fontSize: 30.0,
-                    fontWeight: FontWeight.bold,
-                  ),
+              ),
+              const SizedBox(width: 10),
+              Text(
+                formatDuration(recordedTimeOnGreen.elapsed),
+                style: GoogleFonts.aBeeZee(
+                  color: Colors.green,
+                  fontSize: 30.0,
+                  fontWeight: FontWeight.bold,
                 ),
-              ],
-            ),
-          ],
-        ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
