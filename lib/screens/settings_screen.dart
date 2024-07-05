@@ -152,7 +152,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           fontSize: 20.0,
                           fontWeight: FontWeight.bold),
                       message:
-                          'Ändert die Zeit, die vergehen muss, bis die Ampel die Farbe wechselt. Wert in Sekunden.',
+                          'Ändert die Zeit, die vergehen muss, bis die Ampel die Farbe wechselt',
                       child: Icon(
                         Icons.question_mark,
                         color: _colorTheme.primaryColor,
@@ -245,3 +245,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
     });
   }
 }
+
+//sound konfigurieren
+//slider für die sound lautstärke
+//slider für die yellow percentage 50-100% Standard: 80%
+//slider für Zeit in Rot bis Sound 1-5 Sekunden Standard: 2 Sekunden
