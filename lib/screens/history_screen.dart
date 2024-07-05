@@ -22,6 +22,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
   final Class _class;
   final RecordingRepository _recordingRepository = RecordingRepository();
 
+  static const routeName = "/history_screen";
+
   @override
   void initState() {
     super.initState();
@@ -71,7 +73,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                 return GestureDetector(
                   onTap: () {
                     _navigateToResultScreenFromHistory(
-                        context, _class, recording);
+                        context, _class, recording, routeName);
                   },
                   child: Dismissible(
                     key: Key(recording.id),
@@ -135,11 +137,11 @@ class _HistoryScreenState extends State<HistoryScreen> {
 }
 
 void _navigateToResultScreenFromHistory(
-    BuildContext context, Class classToRecord, Recording recordingToResult) {
+    BuildContext context, Class classToRecord, Recording recordingToResult, String routeName) {
   Navigator.push(
     context,
     MaterialPageRoute(
-      builder: (context) => ResultScreen(classToRecord, recordingToResult),
+      builder: (context) => ResultScreen(classToRecord, recordingToResult, routeName),
     ),
   );
 }

@@ -7,11 +7,14 @@ import 'package:pie_chart/pie_chart.dart';
 import '../features/recordings/domain/recording.dart';
 
 class ResultScreen extends StatelessWidget {
-  ResultScreen(this._class, this._recording, {super.key});
+  ResultScreen(this._class, this._recording, this.previousScreen, {super.key});
 
   final Class _class;
   final Recording _recording;
+  final String previousScreen;
   final _colorTheme = CustomThemeColors();
+
+  static const routeName = "/result_screen";
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +36,7 @@ class ResultScreen extends StatelessWidget {
             color: Colors.white,
             icon: const Icon(Icons.close),
             onPressed: () {
-              _navigateToContextScreen(context, _class);
+              _navigateToContextScreen(context, _class, previousScreen);
             },
           ),
         ],
@@ -55,9 +58,13 @@ class ResultScreen extends StatelessWidget {
     );
   }
 
-  void _navigateToContextScreen(BuildContext context, Class classToNavigate) {
-    Navigator.pop(context);
-    Navigator.pop(context);
+  void _navigateToContextScreen(BuildContext context, Class classToNavigate, String previousScreen) {
+    if(previousScreen == "/history_screen") {
+      Navigator.pop(context);
+    } else if(previousScreen == "/record_screen") {
+      Navigator.pop(context);
+      Navigator.pop(context);
+    }
   }
 
   int _totalRecordingTime() {

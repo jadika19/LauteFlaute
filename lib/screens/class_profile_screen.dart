@@ -11,6 +11,8 @@ class ClassProfileScreen extends StatefulWidget {
   const ClassProfileScreen(this._class, {super.key});
   final Class _class;
 
+  static const routeName = "/class_profile_screen";
+
   @override
   State<ClassProfileScreen> createState() => _ClassProfileScreenState(_class);
 }
