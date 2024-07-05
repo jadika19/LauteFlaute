@@ -36,6 +36,12 @@ class _HistoryScreenState extends State<HistoryScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back, color: _colorTheme.highlightColor), 
+          onPressed: () {
+            Navigator.of(context).pop(); 
+          },
+        ),
         title: Center(
           child: Text(
             'Historie',
