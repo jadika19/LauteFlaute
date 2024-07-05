@@ -30,7 +30,7 @@ class _RecordScreenState extends State<RecordScreen> {
   StreamSubscription<NoiseReading>? _noiseSubscription;
   NoiseMeter? noiseMeter;
   double threshold = 60;
-  double yellowPercentage = 0.9;
+  double yellowPercentage = 0.8;
   double delayUntilStateChangeInMilliseconds = 1000;
   late double greenToYellowThreshold;
   final elapsedStateTime = Stopwatch();
@@ -44,6 +44,7 @@ class _RecordScreenState extends State<RecordScreen> {
     threshold = _class.decibelLevel;
     greenToYellowThreshold = threshold * yellowPercentage;
     loadDelayUntilStateChangeValue();
+    loadYellowPercentage();
     elapsedStateTime.start();
     start();
     super.initState();
@@ -279,6 +280,16 @@ class _RecordScreenState extends State<RecordScreen> {
     if (delayUntilStateChangeValue != null) {
       setState(() {
         delayUntilStateChangeInMilliseconds = delayUntilStateChangeValue;
+      });
+    }
+  }
+
+  Future<void> loadYellowPercentage() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    final double? yellowPercentageValue = prefs.getDouble('yellowPercentage');
+    if (yellowPercentageValue != null) {
+      setState(() {
+        yellowPercentage = yellowPercentageValue;
       });
     }
   }

@@ -271,7 +271,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   onChanged: (value) async {
                     final SharedPreferences prefs =
                         await SharedPreferences.getInstance();
-                    prefs.setDouble('yellowPercentage', value);
+                    prefs.setDouble('yellowPercentage', value / 100);
                     setState(() {
                       _yellowPercentageSliderValue = value;
                     });
