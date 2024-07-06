@@ -84,8 +84,6 @@ class _RecordScreenState extends State<RecordScreen> {
           elapsedStateTime.elapsed.inSeconds > 5 &&
           warningSoundDue) {
         warningSoundDue = false;
-        recordedTimeOnRed.stop();
-        recordedTimeOnRed.start();
         playWarningSound();
       }
     });
