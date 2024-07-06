@@ -16,12 +16,12 @@ dependencies:
   noise_meter: ^5.0.2
   permission_handler: ^9.1.0
   flutter_iconpicker: ^3.4.5
+  pie_chart: ^5.4.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^3.0.0
-  pie_chart: ^5.4.0
 
 flutter:
   uses-material-design: true
