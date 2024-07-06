@@ -287,7 +287,7 @@ class _RecordScreenState extends State<RecordScreen> {
 
   void playWarningSound() async {
     await audioPlayer.play(
-      AssetSource('warning.mp3'),
+      AssetSource('help.mp3'),
       volume: 1.0,
     );
   }
