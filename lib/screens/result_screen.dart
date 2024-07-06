@@ -3,7 +3,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:laute_flaute/features/classes/domain/class.dart';
 import 'package:laute_flaute/utils/utils.dart';
 import 'package:pie_chart/pie_chart.dart';
-
 import '../features/recordings/domain/recording.dart';
 
 class ResultScreen extends StatelessWidget {
@@ -34,7 +33,7 @@ class ResultScreen extends StatelessWidget {
             child: RawMaterialButton(
               onPressed: () {
                 _navigateToContextScreen(context, _class);
-              },          
+              },
               elevation: 2.0,
               fillColor: Colors.red,
               padding: const EdgeInsets.all(4.0),
@@ -49,19 +48,16 @@ class ResultScreen extends StatelessWidget {
         ],
         backgroundColor: _colorTheme.primaryColor,
       ),
-      body: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              'Total: ${_totalRecordingTime()}',
-              style: GoogleFonts.aBeeZee(
-                fontSize: 25.0,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            PieChartResult(_recording),
-          ]
-      ),
+      body: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+        Text(
+          'Total: ${_totalRecordingTime()}',
+          style: GoogleFonts.aBeeZee(
+            fontSize: 25.0,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        PieChartResult(_recording),
+      ]),
     );
   }
 
@@ -70,50 +66,49 @@ class ResultScreen extends StatelessWidget {
     Navigator.pop(context);
   }
 
- String _totalRecordingTime() {
-  int totalSeconds = 0;
-  
-  if (_recording.redTime != null) {
-    totalSeconds += _recording.redTime!.inSeconds;
-  }
-  if (_recording.yellowTime != null) {
-    totalSeconds += _recording.yellowTime!.inSeconds;
-  }
-  if (_recording.greenTime != null) {
-    totalSeconds += _recording.greenTime!.inSeconds;
-  }
+  String _totalRecordingTime() {
+    int totalSeconds = 0;
 
-  final minutes = totalSeconds ~/ 60;
-  final seconds = totalSeconds % 60;
+    if (_recording.redTime != null) {
+      totalSeconds += _recording.redTime!.inSeconds;
+    }
+    if (_recording.yellowTime != null) {
+      totalSeconds += _recording.yellowTime!.inSeconds;
+    }
+    if (_recording.greenTime != null) {
+      totalSeconds += _recording.greenTime!.inSeconds;
+    }
 
-  return "$minutes Minuten $seconds Sekunden";
-}
+    final minutes = totalSeconds ~/ 60;
+    final seconds = totalSeconds % 60;
 
+    return "$minutes Minuten $seconds Sekunden";
+  }
 }
 
 class PieChartResult extends StatelessWidget {
   const PieChartResult(this.recording, {super.key});
   final Recording recording;
-  //final redResultText = recording.redTime?.inMinutes
 
   String getResultText(Duration? duration, String color) {
-  final minutes = duration?.inMinutes ?? 0;
-  final seconds = duration != null ? duration.inSeconds % 60 : 0;
-  return "$minutes Minuten $seconds Sekunden";
-}
+    final minutes = duration?.inMinutes ?? 0;
+    final seconds = duration != null ? duration.inSeconds % 60 : 0;
+    return "$color: $minutes Minuten $seconds Sekunden";
+  }
 
-double getTotalSeconds(Duration? duration) {
+  double getTotalSeconds(Duration? duration) {
     return duration?.inSeconds.toDouble() ?? 0.0;
   }
 
-
   @override
   Widget build(BuildContext context) {
-
     final Map<String, double> dataMap = {
-      getResultText(recording.redTime, "Rot"): getTotalSeconds(recording.redTime),
-      getResultText(recording.yellowTime, "Gelb"): getTotalSeconds(recording.yellowTime),
-      getResultText(recording.greenTime, "Grün"): getTotalSeconds(recording.greenTime),
+      getResultText(recording.redTime, "Rot"):
+          getTotalSeconds(recording.redTime),
+      getResultText(recording.yellowTime, "Gelb"):
+          getTotalSeconds(recording.yellowTime),
+      getResultText(recording.greenTime, "Grün"):
+          getTotalSeconds(recording.greenTime),
     };
 
     final List<Color> colorList = [
@@ -135,10 +130,7 @@ double getTotalSeconds(Duration? duration) {
         legendPosition: LegendPosition.top,
         showLegends: true,
         legendShape: BoxShape.rectangle,
-        legendTextStyle: TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 20
-        ),
+        legendTextStyle: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
       ),
       chartValuesOptions: const ChartValuesOptions(
           showChartValueBackground: true,
@@ -150,9 +142,7 @@ double getTotalSeconds(Duration? duration) {
             fontSize: 18,
             fontWeight: FontWeight.bold,
             color: Colors.black,
-          )
-      ),
+          )),
     );
   }
 }
-
