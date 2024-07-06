@@ -17,7 +17,8 @@ dependencies:
   permission_handler: ^9.1.0
   flutter_iconpicker: ^3.4.5
   pie_chart: ^5.4.0
-
+  intl: ^0.19.0
+  
 dev_dependencies:
   flutter_test:
     sdk: flutter
