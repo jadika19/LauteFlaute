@@ -7,7 +7,6 @@ import 'package:laute_flaute/features/recordings/data/recording_repository.dart'
 import 'package:laute_flaute/features/recordings/domain/recording.dart';
 import 'package:intl/intl.dart';
 
-
 class HistoryScreen extends StatefulWidget {
   const HistoryScreen(this._class, {super.key});
   final Class _class;
@@ -22,12 +21,14 @@ class _HistoryScreenState extends State<HistoryScreen> {
   final Class _class;
   final RecordingRepository _recordingRepository = RecordingRepository();
 
+  static const routeName = "/history_screen";
+
   @override
   void initState() {
     super.initState();
   }
 
- String formatDateTime(DateTime dateTime) {
+  String formatDateTime(DateTime dateTime) {
     final DateFormat formatter = DateFormat('yyyy-MM-dd HH:mm');
     return formatter.format(dateTime);
   }
@@ -37,9 +38,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: _colorTheme.highlightColor), 
+          icon: Icon(Icons.arrow_back, color: _colorTheme.highlightColor),
           onPressed: () {
-            Navigator.of(context).pop(); 
+            Navigator.of(context).pop();
           },
         ),
         title: Text(
@@ -71,7 +72,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                 return GestureDetector(
                   onTap: () {
                     _navigateToResultScreenFromHistory(
-                        context, _class, recording);
+                        context, _class, recording, routeName);
                   },
                   child: Dismissible(
                     key: Key(recording.id),
@@ -82,8 +83,14 @@ class _HistoryScreenState extends State<HistoryScreen> {
                       setState(() {});
 
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Aufzeichnung gelöscht'),
+                        SnackBar(
+                          content: Text(
+                            'Aufzeichnung gelöscht',
+                            style: GoogleFonts.aBeeZee(
+                              color: _colorTheme.primaryColor,
+                            ),
+                          ),
+                          backgroundColor: _colorTheme.backgroundMutedColor,
                         ),
                       );
                     },
@@ -97,10 +104,12 @@ class _HistoryScreenState extends State<HistoryScreen> {
                       ),
                     ),
                     child: Container(
-                      margin: const EdgeInsets.symmetric(vertical: 4.0, horizontal: 8.0),
+                      margin: const EdgeInsets.symmetric(
+                          vertical: 4.0, horizontal: 8.0),
                       decoration: BoxDecoration(
                         color: Colors.white,
-                        border: Border.all(color: _colorTheme.primaryColor, width: 2.0),
+                        border: Border.all(
+                            color: _colorTheme.primaryColor, width: 2.0),
                         borderRadius: BorderRadius.circular(8.0),
                         boxShadow: [
                           BoxShadow(
@@ -111,17 +120,16 @@ class _HistoryScreenState extends State<HistoryScreen> {
                           ),
                         ],
                       ),
-                        child: ListTile(
-                          title:
-                              Text(
-                                'Aufzeichnung vom ${formatDateTime(recording.recordStartTime)}',
-                                style: GoogleFonts.aBeeZee(
-                                  color: _colorTheme.primaryColor,
-                                  fontWeight: FontWeight.bold,
-                                ),                             
-                              ),
-                          subtitle: Text('dB: ${recording.decibelLevel.toInt()}'),
+                      child: ListTile(
+                        title: Text(
+                          'Aufzeichnung vom ${formatDateTime(recording.recordStartTime)}',
+                          style: GoogleFonts.aBeeZee(
+                            color: _colorTheme.primaryColor,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
+                        subtitle: Text('dB: ${recording.decibelLevel.toInt()}'),
+                      ),
                     ),
                   ),
                 );
@@ -134,12 +142,13 @@ class _HistoryScreenState extends State<HistoryScreen> {
   }
 }
 
-void _navigateToResultScreenFromHistory(
-    BuildContext context, Class classToRecord, Recording recordingToResult) {
+void _navigateToResultScreenFromHistory(BuildContext context,
+    Class classToRecord, Recording recordingToResult, String routeName) {
   Navigator.push(
     context,
     MaterialPageRoute(
-      builder: (context) => ResultScreen(classToRecord, recordingToResult),
+      builder: (context) =>
+          ResultScreen(classToRecord, recordingToResult, routeName),
     ),
   );
 }

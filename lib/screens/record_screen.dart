@@ -26,6 +26,8 @@ class _RecordScreenState extends State<RecordScreen> {
   final Class _class;
   final RecordingRepository _recordingRepository = RecordingRepository();
 
+  static const routeName = "/record_screen";
+
   StreamSubscription<NoiseReading>? _noiseSubscription;
   NoiseMeter? noiseMeter;
   // TODO: Hier Klassenschwellenwert statt den hardgecodeten Wert nehmen.
@@ -116,7 +118,7 @@ class _RecordScreenState extends State<RecordScreen> {
         actions: [
           RawMaterialButton(
             onPressed: () {
-              saveRecording(_class);
+              saveRecording(_class, routeName);
             },
             constraints:
                 BoxConstraints.tightFor(width: buttonSize, height: buttonSize),
@@ -245,7 +247,7 @@ class _RecordScreenState extends State<RecordScreen> {
     }
   }
 
-  void saveRecording(Class classToRecord) {
+  void saveRecording(Class classToRecord, String routeName) {
     Uuid uuid = const Uuid();
     Recording recording = Recording(
       id: uuid.v4(),
@@ -258,16 +260,16 @@ class _RecordScreenState extends State<RecordScreen> {
     );
 
     _recordingRepository.insertRecording(recording);
-    _navigateToResultScreen(classToRecord, recording);
+    _navigateToResultScreen(classToRecord, recording, routeName);
   }
 
   // TODO: Recording statt Klasse übergeben
-  void _navigateToResultScreen(classToRecord, Recording recordingToResult) {
+  void _navigateToResultScreen(classToRecord, Recording recordingToResult, String routeName) {
     stop();
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => ResultScreen(classToRecord, recordingToResult),
+        builder: (context) => ResultScreen(classToRecord, recordingToResult, routeName),
       ),
     );
   }

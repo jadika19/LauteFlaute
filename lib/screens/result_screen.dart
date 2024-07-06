@@ -6,10 +6,11 @@ import 'package:pie_chart/pie_chart.dart';
 import '../features/recordings/domain/recording.dart';
 
 class ResultScreen extends StatelessWidget {
-  ResultScreen(this._class, this._recording, {super.key});
+  ResultScreen(this._class, this._recording, this.previousScreen, {super.key});
 
   final Class _class;
   final Recording _recording;
+  final String previousScreen;
   final _colorTheme = CustomThemeColors();
 
   @override
@@ -32,7 +33,7 @@ class ResultScreen extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(0.0, 0.0, 0.0, 4.0),
             child: RawMaterialButton(
               onPressed: () {
-                _navigateToContextScreen(context, _class);
+                _navigateToContextScreen(context, _class, previousScreen);
               },
               elevation: 2.0,
               fillColor: Colors.red,
@@ -61,9 +62,13 @@ class ResultScreen extends StatelessWidget {
     );
   }
 
-  void _navigateToContextScreen(BuildContext context, Class classToNavigate) {
-    Navigator.pop(context);
-    Navigator.pop(context);
+  void _navigateToContextScreen(BuildContext context, Class classToNavigate, String previousScreen) {
+    if(previousScreen == "/history_screen") {
+      Navigator.pop(context);
+    } else if(previousScreen == "/record_screen") {
+      Navigator.pop(context);
+      Navigator.pop(context);
+    }
   }
 
   String _totalRecordingTime() {
