@@ -12,6 +12,7 @@ import 'package:laute_flaute/features/recordings/domain/recording.dart';
 import 'package:laute_flaute/features/recordings/data/recording_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
+import 'package:audioplayers/audioplayers.dart';
 
 class RecordScreen extends StatefulWidget {
   const RecordScreen(this._class, {super.key});
@@ -27,6 +28,10 @@ class _RecordScreenState extends State<RecordScreen> {
   final Class _class;
   final RecordingRepository _recordingRepository = RecordingRepository();
 
+  final AudioPlayer audioPlayer = AudioPlayer();
+  static const routeName = "/record_screen";
+  int delayUntilWarningSoundInSeconds = 5;
+
   StreamSubscription<NoiseReading>? _noiseSubscription;
   NoiseMeter? noiseMeter;
   double threshold = 60;
@@ -38,6 +43,7 @@ class _RecordScreenState extends State<RecordScreen> {
   final recordedTimeOnYellow = Stopwatch();
   final recordedTimeOnGreen = Stopwatch();
   final _recordStartTime = DateTime.now();
+  bool warningSoundDue = true;
 
   @override
   void initState() {
@@ -65,6 +71,7 @@ class _RecordScreenState extends State<RecordScreen> {
           !recordedTimeOnYellow.isRunning &&
           elapsedStateTime.elapsed.inMilliseconds >
               delayUntilStateChangeInMilliseconds) {
+        warningSoundDue = true;
         elapsedStateTime.reset();
         recordedTimeOnRed.stop();
         recordedTimeOnGreen.stop();
@@ -73,10 +80,18 @@ class _RecordScreenState extends State<RecordScreen> {
           !recordedTimeOnGreen.isRunning &&
           elapsedStateTime.elapsed.inMilliseconds >
               delayUntilStateChangeInMilliseconds) {
+        warningSoundDue = true;
         elapsedStateTime.reset();
         recordedTimeOnRed.stop();
         recordedTimeOnYellow.stop();
         recordedTimeOnGreen.start();
+      }
+      if (recordedTimeOnRed.isRunning &&
+          elapsedStateTime.elapsed.inSeconds >
+              delayUntilWarningSoundInSeconds &&
+          warningSoundDue) {
+        warningSoundDue = false;
+        playWarningSound();
       }
     });
   }
@@ -98,6 +113,8 @@ class _RecordScreenState extends State<RecordScreen> {
 
   void stop() {
     _noiseSubscription?.cancel();
+    audioPlayer.stop();
+    audioPlayer.dispose();
   }
 
   @override
@@ -118,7 +135,7 @@ class _RecordScreenState extends State<RecordScreen> {
         actions: [
           RawMaterialButton(
             onPressed: () {
-              saveRecording(_class);
+              saveRecording(_class, routeName);
             },
             constraints:
                 BoxConstraints.tightFor(width: buttonSize, height: buttonSize),
@@ -247,7 +264,7 @@ class _RecordScreenState extends State<RecordScreen> {
     }
   }
 
-  void saveRecording(Class classToRecord) {
+  void saveRecording(Class classToRecord, String routeName) {
     Uuid uuid = const Uuid();
     Recording recording = Recording(
       id: uuid.v4(),
@@ -260,15 +277,17 @@ class _RecordScreenState extends State<RecordScreen> {
     );
 
     _recordingRepository.insertRecording(recording);
-    _navigateToResultScreen(classToRecord, recording);
+    _navigateToResultScreen(classToRecord, recording, routeName);
   }
 
-  void _navigateToResultScreen(classToRecord, Recording recordingToResult) {
+  void _navigateToResultScreen(
+      classToRecord, Recording recordingToResult, String routeName) {
     stop();
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => ResultScreen(classToRecord, recordingToResult),
+        builder: (context) =>
+            ResultScreen(classToRecord, recordingToResult, routeName),
       ),
     );
   }
@@ -292,5 +311,12 @@ class _RecordScreenState extends State<RecordScreen> {
         yellowPercentage = yellowPercentageValue;
       });
     }
+  }
+
+  void playWarningSound() async {
+    await audioPlayer.play(
+      AssetSource('help.mp3'),
+      volume: 1.0,
+    );
   }
 }
