@@ -29,6 +29,7 @@ class _RecordScreenState extends State<RecordScreen> {
 
   final AudioPlayer audioPlayer = AudioPlayer();
   static const routeName = "/record_screen";
+  int delayUntilWarningSoundInSeconds = 5;
 
   StreamSubscription<NoiseReading>? _noiseSubscription;
   NoiseMeter? noiseMeter;
@@ -83,7 +84,8 @@ class _RecordScreenState extends State<RecordScreen> {
         recordedTimeOnGreen.start();
       }
       if (recordedTimeOnRed.isRunning &&
-          elapsedStateTime.elapsed.inSeconds > 5 &&
+          elapsedStateTime.elapsed.inSeconds >
+              delayUntilWarningSoundInSeconds &&
           warningSoundDue) {
         warningSoundDue = false;
         playWarningSound();
@@ -276,12 +278,14 @@ class _RecordScreenState extends State<RecordScreen> {
   }
 
   // TODO: Recording statt Klasse übergeben
-  void _navigateToResultScreen(classToRecord, Recording recordingToResult, String routeName) {
+  void _navigateToResultScreen(
+      classToRecord, Recording recordingToResult, String routeName) {
     stop();
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => ResultScreen(classToRecord, recordingToResult, routeName),
+        builder: (context) =>
+            ResultScreen(classToRecord, recordingToResult, routeName),
       ),
     );
   }
