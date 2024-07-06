@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:laute_flaute/services/route_observer_provider.dart';
-
+import 'package:flutter/services.dart';
 import 'screens/start_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+    DeviceOrientation.portraitDown,
+  ]);
   runApp(const MainApp());
 }
 
