@@ -14,25 +14,7 @@ class RecordingRepository {
   Future<List<Recording>> getAllRecordings() async {
     final db = await _databaseService.database;
     final List<Map<String, Object?>> recordingMap = await db.query('recording');
-    return [
-      for (final {
-            'id': id as String,
-            'classId': classId as String,
-            'recordStartTime': recordStartTime as DateTime,
-            'redTime': redTime as Duration?,
-            'yellowTime': yellowTime as Duration?,
-            'greenTime': greenTime as Duration?,
-            'decibelLevel': decibelLevel as double,
-          } in recordingMap)
-        Recording(
-            id: id,
-            classId: classId,
-            recordStartTime: recordStartTime,
-            redTime: redTime,
-            yellowTime: yellowTime,
-            greenTime: greenTime,
-            decibelLevel: decibelLevel),
-    ];
+    return [for (final map in recordingMap) Recording.fromMap(map)];
   }
 
   Future<Map<String, dynamic>> getRecordingById(String id) async {
