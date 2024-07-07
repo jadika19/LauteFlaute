@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:laute_flaute/features/classes/data/class_repository.dart';
 import 'package:laute_flaute/features/classes/domain/class.dart';
+import 'package:laute_flaute/screens/Probemessung_screen.dart';
 import 'package:laute_flaute/screens/add_class_dialogue.dart';
 import 'package:laute_flaute/screens/class_profile_screen.dart';
 import 'package:laute_flaute/services/route_observer_provider.dart';
@@ -111,7 +112,8 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
                           gridItemBackgroundColor: _colorTheme.primaryColor,
                           gridItemIconColor: _colorTheme.highlightColor,
                           iconData: Icons.mic,
-                          gridItemText: 'Probe');
+                          gridItemText: 'Probe',
+                          onTap: _navigateToProbemessungScreen,);
                     } else if (index == classes.length + 1) {
                       return CustomGridItem(
                           gridItemBackgroundColor: _colorTheme.primaryColor,
@@ -241,6 +243,15 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
       context,
       MaterialPageRoute(
         builder: (context) => ClassProfileScreen(classToDisplay),
+      ),
+    );
+  }
+
+  void _navigateToProbemessungScreen() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => ProbemessungScreen(),
       ),
     );
   }
