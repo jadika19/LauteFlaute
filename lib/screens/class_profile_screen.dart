@@ -21,6 +21,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen> {
   final _classRepository = ClassRepository();
   final Class _class;
   double _currentSliderValue = 0.0;
+  bool isSoundEnabled = true;
 
   @override
   void initState() {
@@ -89,20 +90,22 @@ class _ClassProfileScreenState extends State<ClassProfileScreen> {
                   Container(
                     alignment: Alignment.centerRight,
                     child: IconButton(
-                      icon: const Icon(
-                        /*_isSoundEnabled ?*/ Icons
-                            .volume_up, //: Icons.volume_off, // Étape 2: Changer l'icône
+                      icon: Icon(
+                        isSoundEnabled ? Icons.volume_up : Icons.volume_off, 
                         color: Colors.grey,
                         size: 50.0,
                       ),
                       onPressed: () {
-                        // TODO: Étape 3: Gérer l'événement onPressed
-                        /*setState(() {
-                  _isSoundEnabled = !_isSoundEnabled;
-                  // Ici, ajoutez votre logique pour activer/désactiver le son
-                });*/
+                        setState(() {
+                          isSoundEnabled = !isSoundEnabled; 
+                          //TODO: Implement logic to enable/disable sound
+                          if (isSoundEnabled) {
+                          } else {
+                          }
+                        }
+                        );
                       },
-                    ),
+                    ), 
                   ),
                 ],
               ),
@@ -114,7 +117,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen> {
                       Padding(
                         padding: const EdgeInsets.symmetric(
                             horizontal:
-                                20.0), // Adjust the horizontal padding as needed
+                                20.0), 
                         child: SliderTheme(
                           data: SliderTheme.of(context).copyWith(
                             trackShape: CustomColoredSliderTrackShape(),
@@ -139,7 +142,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen> {
                         '${_currentSliderValue.round()} db',
                         style: Theme.of(context)
                             .textTheme
-                            .headlineLarge, // muss aber noch gecheckt werden
+                            .headlineLarge, 
                       ),
                     ],
                   ),
