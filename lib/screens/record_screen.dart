@@ -138,7 +138,7 @@ class _RecordScreenState extends State<RecordScreen> {
         actions: [
           RawMaterialButton(
             onPressed: () {
-              saveRecording(_class, routeName);
+              saveRecording(_class);
             },
             constraints:
                 BoxConstraints.tightFor(width: buttonSize, height: buttonSize),
@@ -293,7 +293,7 @@ class _RecordScreenState extends State<RecordScreen> {
     }
   }
 
-  void saveRecording(Class classToRecord, String routeName) {
+  void saveRecording(Class classToRecord) {
     Uuid uuid = const Uuid();
     Recording recording = Recording(
       id: uuid.v4(),

@@ -73,6 +73,8 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        leading: null,
+        automaticallyImplyLeading: false,
         title: Center(
           child: Text(
             'Laute Flaute',

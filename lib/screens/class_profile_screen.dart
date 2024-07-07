@@ -4,6 +4,8 @@ import 'package:laute_flaute/features/classes/data/class_repository.dart';
 import 'package:laute_flaute/features/classes/domain/class.dart';
 import 'package:laute_flaute/screens/history_screen.dart';
 import 'package:laute_flaute/screens/record_screen.dart';
+import 'package:laute_flaute/screens/start_screen.dart';
+import 'package:laute_flaute/services/route_observer_provider.dart';
 import 'package:laute_flaute/utils/utils.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -18,7 +20,8 @@ class ClassProfileScreen extends StatefulWidget {
   State<ClassProfileScreen> createState() => _ClassProfileScreenState(_class);
 }
 
-class _ClassProfileScreenState extends State<ClassProfileScreen> {
+class _ClassProfileScreenState extends State<ClassProfileScreen>
+    with RouteAware {
   _ClassProfileScreenState(this._class);
   final _colorTheme = CustomThemeColors();
   final _classRepository = ClassRepository();
@@ -26,6 +29,19 @@ class _ClassProfileScreenState extends State<ClassProfileScreen> {
   double _currentSliderValue = 0.0;
   bool _soundIsEnabled = false;
   double _yellowPercentage = 0.8;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    RouteObserverProvider.routeObserver
+        .subscribe(this, ModalRoute.of(context) as PageRoute<dynamic>);
+  }
+
+  @override
+  void dispose() {
+    RouteObserverProvider.routeObserver.unsubscribe(this);
+    super.dispose();
+  }
 
   @override
   void initState() {
@@ -55,7 +71,12 @@ class _ClassProfileScreenState extends State<ClassProfileScreen> {
         }
         final bool shouldPop = await _onBackPressed();
         if (context.mounted && shouldPop) {
-          Navigator.pop(context);
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const StartScreen(),
+            ),
+          );
         }
       },
       child: Scaffold(
@@ -187,7 +208,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen> {
   }
 
   Class updateDezibelLevelForClass(Class classToRecord) {
-    if (classToRecord.decibelLevel == _currentSliderValue.toInt()) {
+    if (classToRecord.decibelLevel == _currentSliderValue) {
       return classToRecord;
     }
 
