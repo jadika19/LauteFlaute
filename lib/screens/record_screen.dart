@@ -255,12 +255,6 @@ class _RecordScreenState extends State<RecordScreen> {
           Column(
             children: [
               Container(
-                constraints: BoxConstraints(
-                  minHeight: screenHeight * 0.5,
-                  minWidth: screenWidth * 0.5,
-                  maxHeight: screenHeight * 0.5,
-                  maxWidth: screenWidth * 0.5,
-                ),
                 padding: const EdgeInsets.all(5.0),
                 alignment: Alignment.centerRight,
                 child: IconButton(

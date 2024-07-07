@@ -18,6 +18,7 @@ class StartScreen extends StatefulWidget {
 }
 
 class _StartScreenState extends State<StartScreen> with RouteAware {
+  static const routeName = "/start_screen";
   final ClassRepository _classRepository = ClassRepository();
   final _colorTheme = CustomThemeColors();
 
@@ -75,24 +76,26 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
       appBar: AppBar(
         leading: null,
         automaticallyImplyLeading: false,
-        title: Center(
-          child: Text(
-            'Laute Flaute',
-            style: GoogleFonts.aBeeZee(
-              color: _colorTheme.highlightColor,
-              fontSize: 30.0,
-              fontWeight: FontWeight.bold,
-            ),
+        title: Text(
+          'Laute Flaute',
+          style: GoogleFonts.aBeeZee(
+            color: _colorTheme.highlightColor,
+            fontSize: 30.0,
+            fontWeight: FontWeight.bold,
           ),
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.settings),
+            icon: Icon(
+              Icons.settings,
+              color: _colorTheme.highlightColor,
+            ),
             onPressed: () {
               _navigateToSettingsScreen();
             },
           ),
         ],
+        centerTitle: true,
         backgroundColor: _colorTheme.primaryColor,
       ),
       body: Center(
@@ -260,7 +263,7 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => const SettingsScreen(),
+        builder: (context) => const SettingsScreen(routeName, null),
       ),
     );
   }

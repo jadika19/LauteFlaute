@@ -4,6 +4,7 @@ import 'package:laute_flaute/features/classes/data/class_repository.dart';
 import 'package:laute_flaute/features/classes/domain/class.dart';
 import 'package:laute_flaute/screens/history_screen.dart';
 import 'package:laute_flaute/screens/record_screen.dart';
+import 'package:laute_flaute/screens/settings_screen.dart';
 import 'package:laute_flaute/screens/start_screen.dart';
 import 'package:laute_flaute/services/route_observer_provider.dart';
 import 'package:laute_flaute/utils/utils.dart';
@@ -14,8 +15,6 @@ class ClassProfileScreen extends StatefulWidget {
   const ClassProfileScreen(this._class, {super.key});
   final Class _class;
 
-  static const routeName = "/class_profile_screen";
-
   @override
   State<ClassProfileScreen> createState() => _ClassProfileScreenState(_class);
 }
@@ -23,6 +22,7 @@ class ClassProfileScreen extends StatefulWidget {
 class _ClassProfileScreenState extends State<ClassProfileScreen>
     with RouteAware {
   _ClassProfileScreenState(this._class);
+  static const routeName = "/class_profile_screen";
   final _colorTheme = CustomThemeColors();
   final _classRepository = ClassRepository();
   final Class _class;
@@ -81,16 +81,37 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
       },
       child: Scaffold(
           appBar: AppBar(
-            title: Center(
-              child: Text(
-                _class.name,
-                style: GoogleFonts.aBeeZee(
-                  color: _colorTheme.highlightColor,
-                  fontSize: 30.0,
-                  fontWeight: FontWeight.bold,
-                ),
+            leading: IconButton(
+              icon: Icon(Icons.arrow_back, color: _colorTheme.highlightColor),
+              onPressed: () {
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const StartScreen(),
+                  ),
+                );
+              },
+            ),
+            title: Text(
+              _class.name,
+              style: GoogleFonts.aBeeZee(
+                color: _colorTheme.highlightColor,
+                fontSize: 30.0,
+                fontWeight: FontWeight.bold,
               ),
             ),
+            actions: [
+              IconButton(
+                icon: Icon(
+                  Icons.settings,
+                  color: _colorTheme.highlightColor,
+                ),
+                onPressed: () {
+                  _navigateToSettingsScreen();
+                },
+              ),
+            ],
+            centerTitle: true,
             backgroundColor: _colorTheme.primaryColor,
           ),
           body: Column(
@@ -242,6 +263,15 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
     setState(() {
       _yellowPercentage = prefs.getDouble('yellowPercentage') ?? 0.8;
     });
+  }
+
+  void _navigateToSettingsScreen() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => SettingsScreen(routeName, _class),
+      ),
+    );
   }
 }
 

@@ -38,7 +38,10 @@ class _HistoryScreenState extends State<HistoryScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: _colorTheme.highlightColor),
+          icon: Icon(
+            Icons.arrow_back,
+            color: _colorTheme.highlightColor,
+          ),
           onPressed: () {
             Navigator.of(context).pop();
           },
