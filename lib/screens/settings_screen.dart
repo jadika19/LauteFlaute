@@ -17,6 +17,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool _sound = false;
   double _lightsDelaySliderValue = 1;
   double _yellowPercentageSliderValue = 50;
+  double _delayUntilWarningSoundInSeconds = 2;
 
   @override
   void initState() {
@@ -25,6 +26,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _loadSound();
     _loadChangeLightsSliderValue();
     _loadYellowPercentageSliderValue();
+    _loadDelayUntilWarningSoundSliderValue();
   }
 
   final WidgetStateProperty<Icon?> thumbIcon =
@@ -229,6 +231,106 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
+                      'Verzögerung des Tons',
+                      style: GoogleFonts.aBeeZee(
+                        color: _colorTheme.primaryColor,
+                        fontSize: 25.0,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(width: 5),
+                    Tooltip(
+                      triggerMode: TooltipTriggerMode.tap,
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                          color: _colorTheme.primaryColor,
+                          style: BorderStyle.solid,
+                        ),
+                        color: _colorTheme.backgroundMutedColor,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      preferBelow: true,
+                      showDuration: const Duration(milliseconds: 4000),
+                      textStyle: GoogleFonts.aBeeZee(
+                          color: _colorTheme.primaryColor,
+                          fontSize: 20.0,
+                          fontWeight: FontWeight.bold),
+                      message:
+                          'Ändert die Zeit, die in Rot vergehen muss, bis der Warnton ertönt',
+                      child: Icon(
+                        Icons.question_mark,
+                        color: _colorTheme.primaryColor,
+                      ),
+                    )
+                  ],
+                ),
+                Slider(
+                  value: _delayUntilWarningSoundInSeconds,
+                  min: 1,
+                  max: 4,
+                  divisions: 3,
+                  activeColor: _colorTheme.primaryColor,
+                  label: _delayUntilWarningSoundInSeconds.round().toString(),
+                  onChanged: (value) async {
+                    final SharedPreferences prefs =
+                        await SharedPreferences.getInstance();
+                    prefs.setDouble('warntonDelay', value);
+                    setState(() {
+                      _delayUntilWarningSoundInSeconds = value;
+                    });
+                  },
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    Text(
+                      '1',
+                      style: GoogleFonts.aBeeZee(
+                          color: _colorTheme.primaryColor,
+                          fontSize: 20.0,
+                          fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(width: 1),
+                    Text(
+                      '2',
+                      style: GoogleFonts.aBeeZee(
+                        color: _colorTheme.primaryColor,
+                        fontSize: 20.0,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(width: 1),
+                    Text(
+                      '3',
+                      style: GoogleFonts.aBeeZee(
+                        color: _colorTheme.primaryColor,
+                        fontSize: 20.0,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(width: 1),
+                    Text(
+                      '4',
+                      style: GoogleFonts.aBeeZee(
+                        color: _colorTheme.primaryColor,
+                        fontSize: 20.0,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 30),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 30.0),
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
                       'Anteil der Gelbphase',
                       style: GoogleFonts.aBeeZee(
                         color: _colorTheme.primaryColor,
@@ -379,9 +481,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
       _yellowPercentageSliderValue = value != null ? value * 100 : 50;
     });
   }
+
+  void _loadDelayUntilWarningSoundSliderValue() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    var value = prefs.getDouble('warntonDelay');
+    setState(() {
+      _delayUntilWarningSoundInSeconds = value ?? 2;
+    });
+  }
 }
 
 //sound konfigurieren
 //slider für die sound lautstärke
-//slider für die yellow percentage 50-100% Standard: 80%
 //slider für Zeit in Rot bis Sound 1-5 Sekunden Standard: 2 Sekunden

@@ -30,7 +30,7 @@ class _RecordScreenState extends State<RecordScreen> {
 
   final AudioPlayer audioPlayer = AudioPlayer();
   static const routeName = "/record_screen";
-  int delayUntilWarningSoundInSeconds = 5;
+  double delayUntilWarningSoundInSeconds = 2;
 
   StreamSubscription<NoiseReading>? _noiseSubscription;
   NoiseMeter? noiseMeter;
@@ -53,12 +53,18 @@ class _RecordScreenState extends State<RecordScreen> {
     loadDelayUntilStateChangeValue();
     loadYellowPercentage();
     loadWarningSoundEnabled();
+    loadWarningSoundDelay();
     elapsedStateTime.start();
     start();
     super.initState();
   }
 
   void onData(NoiseReading noiseReading) {
+    if (elapsedStateTime.elapsed.inMilliseconds >
+        delayUntilStateChangeInMilliseconds) {
+      debugPrint("Decibel: $noiseReading.meanDecibel.toString()");
+    }
+
     setState(() {
       if (noiseReading.meanDecibel > threshold &&
           !recordedTimeOnRed.isRunning &&
@@ -249,6 +255,12 @@ class _RecordScreenState extends State<RecordScreen> {
           Column(
             children: [
               Container(
+                constraints: BoxConstraints(
+                  minHeight: screenHeight * 0.5,
+                  minWidth: screenWidth * 0.5,
+                  maxHeight: screenHeight * 0.5,
+                  maxWidth: screenWidth * 0.5,
+                ),
                 padding: const EdgeInsets.all(5.0),
                 alignment: Alignment.centerRight,
                 child: IconButton(
@@ -342,17 +354,27 @@ class _RecordScreenState extends State<RecordScreen> {
     }
   }
 
-  void playWarningSound() async {
+  Future<void> playWarningSound() async {
     await audioPlayer.play(
       AssetSource('help.mp3'),
       volume: 1.0,
     );
   }
 
-  void loadWarningSoundEnabled() async {
+  Future<void> loadWarningSoundEnabled() async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     setState(() {
       warningSoundEnabled = prefs.getBool('warnton') ?? false;
     });
+  }
+
+  Future<void> loadWarningSoundDelay() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    final double? delayUntilWarningSoundValue = prefs.getDouble('warntonDelay');
+    if (delayUntilWarningSoundValue != null) {
+      setState(() {
+        delayUntilWarningSoundInSeconds = delayUntilWarningSoundValue;
+      });
+    }
   }
 }
