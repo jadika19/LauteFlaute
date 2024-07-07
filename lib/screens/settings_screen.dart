@@ -1,3 +1,4 @@
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:laute_flaute/features/classes/domain/class.dart';
@@ -21,6 +22,7 @@ class SettingsScreen extends StatefulWidget {
 class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
   _SettingsScreenState(this.previousScreen, this._class);
 
+  final AudioPlayer audioPlayer = AudioPlayer();
   final String previousScreen;
   final Class? _class;
   final _colorTheme = CustomThemeColors();
@@ -29,6 +31,98 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
   double _lightsDelaySliderValue = 1;
   double _yellowPercentageSliderValue = 50;
   double _delayUntilWarningSoundInSeconds = 2;
+  String _selectedSoundBite = 'gong';
+
+  final List<DropdownMenuItem<String>> _soundBiteOptions = [
+    DropdownMenuItem(
+      value: 'gong',
+      child: Text(
+        'Gong',
+        style: GoogleFonts.aBeeZee(
+          color: CustomThemeColors().primaryColor,
+          fontSize: 20.0,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+    ),
+    DropdownMenuItem(
+      value: 'shhh',
+      child: Text(
+        'Shhh',
+        style: GoogleFonts.aBeeZee(
+          color: CustomThemeColors().primaryColor,
+          fontSize: 20.0,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+    ),
+    DropdownMenuItem(
+      value: 'help',
+      child: Text(
+        'Hilfe',
+        style: GoogleFonts.aBeeZee(
+          color: CustomThemeColors().primaryColor,
+          fontSize: 20.0,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+    ),
+    DropdownMenuItem(
+      value: 'spring',
+      child: Text(
+        'Feder',
+        style: GoogleFonts.aBeeZee(
+          color: CustomThemeColors().primaryColor,
+          fontSize: 20.0,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+    ),
+    DropdownMenuItem(
+      value: 'wehee',
+      child: Text(
+        'Wehee',
+        style: GoogleFonts.aBeeZee(
+          color: CustomThemeColors().primaryColor,
+          fontSize: 20.0,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+    ),
+    DropdownMenuItem(
+      value: 'beep',
+      child: Text(
+        'Beep',
+        style: GoogleFonts.aBeeZee(
+          color: CustomThemeColors().primaryColor,
+          fontSize: 20.0,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+    ),
+    DropdownMenuItem(
+      value: 'carHorn',
+      child: Text(
+        'Hupe',
+        style: GoogleFonts.aBeeZee(
+          color: CustomThemeColors().primaryColor,
+          fontSize: 20.0,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+    ),
+    DropdownMenuItem(
+      value: 'evilLaugh',
+      child: Text(
+        'Lachen',
+        style: GoogleFonts.aBeeZee(
+          color: CustomThemeColors().primaryColor,
+          fontSize: 20.0,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+    ),
+  ];
 
   @override
   void initState() {
@@ -38,6 +132,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
     _loadChangeLightsSliderValue();
     _loadYellowPercentageSliderValue();
     _loadDelayUntilWarningSoundSliderValue();
+    _loadSelectedSoundBite();
   }
 
   @override
@@ -50,6 +145,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
   @override
   void dispose() {
     RouteObserverProvider.routeObserver.unsubscribe(this);
+    audioPlayer.stop();
     super.dispose();
   }
 
@@ -519,6 +615,57 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                 ],
               ),
             ),
+            const SizedBox(height: 30),
+            const SizedBox(width: 30),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 30.0),
+              child: Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Warnton auswählen',
+                        style: GoogleFonts.aBeeZee(
+                          color: _colorTheme.primaryColor,
+                          fontSize: 25.0,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(width: 30),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      DropdownButton<String>(
+                        value: _selectedSoundBite,
+                        hint: Text(
+                          'Sound auswählen',
+                          style: GoogleFonts.aBeeZee(
+                            color: _colorTheme.primaryColor,
+                            fontSize: 25.0,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        items: _soundBiteOptions,
+                        onChanged: (value) async {
+                          setState(() async {
+                            if (value != null) {
+                              final SharedPreferences prefs =
+                                  await SharedPreferences.getInstance();
+                              prefs.setString('selectedSoundBite', value);
+                              _selectedSoundBite = value;
+                              playWarningSound();
+                            }
+                          });
+                        },
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
       ),
@@ -555,12 +702,26 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
     });
   }
 
-  void _loadDelayUntilWarningSoundSliderValue() async {
+  Future<void> _loadDelayUntilWarningSoundSliderValue() async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     var value = prefs.getDouble('warntonDelay');
     setState(() {
       _delayUntilWarningSoundInSeconds = value ?? 2;
     });
+  }
+
+  Future<void> _loadSelectedSoundBite() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    setState(() {
+      _selectedSoundBite = prefs.getString('selectedSoundBite') ?? 'gong';
+    });
+  }
+
+  Future<void> playWarningSound() async {
+    await audioPlayer.play(
+      AssetSource('$_selectedSoundBite.mp3'),
+      volume: 1.0,
+    );
   }
 }
 

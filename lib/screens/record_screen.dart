@@ -43,8 +43,9 @@ class _RecordScreenState extends State<RecordScreen> {
   final recordedTimeOnYellow = Stopwatch();
   final recordedTimeOnGreen = Stopwatch();
   final _recordStartTime = DateTime.now();
-  bool warningSoundDue = true;
-  bool warningSoundEnabled = false;
+  bool _warningSoundDue = true;
+  bool _warningSoundEnabled = false;
+  String _warningSound = 'gong';
 
   @override
   void initState() {
@@ -54,6 +55,7 @@ class _RecordScreenState extends State<RecordScreen> {
     loadYellowPercentage();
     loadWarningSoundEnabled();
     loadWarningSoundDelay();
+    loadWarningSound();
     elapsedStateTime.start();
     start();
     super.initState();
@@ -79,7 +81,7 @@ class _RecordScreenState extends State<RecordScreen> {
           !recordedTimeOnYellow.isRunning &&
           elapsedStateTime.elapsed.inMilliseconds >
               delayUntilStateChangeInMilliseconds) {
-        warningSoundDue = true;
+        _warningSoundDue = true;
         elapsedStateTime.reset();
         recordedTimeOnRed.stop();
         recordedTimeOnGreen.stop();
@@ -88,7 +90,7 @@ class _RecordScreenState extends State<RecordScreen> {
           !recordedTimeOnGreen.isRunning &&
           elapsedStateTime.elapsed.inMilliseconds >
               delayUntilStateChangeInMilliseconds) {
-        warningSoundDue = true;
+        _warningSoundDue = true;
         elapsedStateTime.reset();
         recordedTimeOnRed.stop();
         recordedTimeOnYellow.stop();
@@ -97,9 +99,9 @@ class _RecordScreenState extends State<RecordScreen> {
       if (recordedTimeOnRed.isRunning &&
           elapsedStateTime.elapsed.inSeconds >
               delayUntilWarningSoundInSeconds &&
-          warningSoundEnabled &&
-          warningSoundDue) {
-        warningSoundDue = false;
+          _warningSoundEnabled &&
+          _warningSoundDue) {
+        _warningSoundDue = false;
         playWarningSound();
       }
     });
@@ -259,15 +261,15 @@ class _RecordScreenState extends State<RecordScreen> {
                 alignment: Alignment.centerRight,
                 child: IconButton(
                   icon: Icon(
-                    warningSoundEnabled ? Icons.volume_up : Icons.volume_off,
+                    _warningSoundEnabled ? Icons.volume_up : Icons.volume_off,
                     color: Colors.grey,
                     size: 50.0,
                   ),
                   onPressed: () async {
-                    warningSoundEnabled = !warningSoundEnabled;
+                    _warningSoundEnabled = !_warningSoundEnabled;
                     final SharedPreferences prefs =
                         await SharedPreferences.getInstance();
-                    prefs.setBool('warnton', warningSoundEnabled);
+                    prefs.setBool('warnton', _warningSoundEnabled);
                     setState(() {});
                   },
                 ),
@@ -350,7 +352,7 @@ class _RecordScreenState extends State<RecordScreen> {
 
   Future<void> playWarningSound() async {
     await audioPlayer.play(
-      AssetSource('help.mp3'),
+      AssetSource('$_warningSound.mp3'),
       volume: 1.0,
     );
   }
@@ -358,7 +360,7 @@ class _RecordScreenState extends State<RecordScreen> {
   Future<void> loadWarningSoundEnabled() async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     setState(() {
-      warningSoundEnabled = prefs.getBool('warnton') ?? false;
+      _warningSoundEnabled = prefs.getBool('warnton') ?? false;
     });
   }
 
@@ -368,6 +370,16 @@ class _RecordScreenState extends State<RecordScreen> {
     if (delayUntilWarningSoundValue != null) {
       setState(() {
         delayUntilWarningSoundInSeconds = delayUntilWarningSoundValue;
+      });
+    }
+  }
+
+  Future<void> loadWarningSound() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    final String? warningSound = prefs.getString('selectedSoundBite');
+    if (warningSound != null) {
+      setState(() {
+        _warningSound = warningSound;
       });
     }
   }
