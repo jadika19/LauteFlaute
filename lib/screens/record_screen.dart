@@ -56,6 +56,7 @@ class _RecordScreenState extends State<RecordScreen> {
     loadWarningSoundEnabled();
     loadWarningSoundDelay();
     loadWarningSound();
+    loadSoundVolume();
     elapsedStateTime.start();
     start();
     super.initState();
@@ -353,7 +354,6 @@ class _RecordScreenState extends State<RecordScreen> {
   Future<void> playWarningSound() async {
     await audioPlayer.play(
       AssetSource('$_warningSound.mp3'),
-      volume: 1.0,
     );
   }
 
@@ -381,6 +381,14 @@ class _RecordScreenState extends State<RecordScreen> {
       setState(() {
         _warningSound = warningSound;
       });
+    }
+  }
+
+  Future<void> loadSoundVolume() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    final double? soundVolume = prefs.getDouble('soundVolume');
+    if (soundVolume != null) {
+      audioPlayer.setVolume(soundVolume);
     }
   }
 }

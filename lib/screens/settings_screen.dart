@@ -32,6 +32,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
   double _yellowPercentageSliderValue = 50;
   double _delayUntilWarningSoundInSeconds = 2;
   String _selectedSoundBite = 'gong';
+  double _soundVolume = 1.0;
 
   final List<DropdownMenuItem<String>> _soundBiteOptions = [
     DropdownMenuItem(
@@ -133,6 +134,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
     _loadYellowPercentageSliderValue();
     _loadDelayUntilWarningSoundSliderValue();
     _loadSelectedSoundBite();
+    _loadSoundVolume();
   }
 
   @override
@@ -223,448 +225,513 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
           centerTitle: true,
           backgroundColor: _colorTheme.primaryColor,
         ),
-        body: Column(
+        body: ListView(
           children: [
-            const SizedBox(height: 10),
-            Row(
+            Column(
               children: [
-                const SizedBox(width: 30),
-                Text(
-                  "Dark Mode",
-                  style: GoogleFonts.aBeeZee(
-                    color: _colorTheme.primaryColor,
-                    fontSize: 25.0,
-                    fontWeight: FontWeight.bold,
-                  ),
+                const SizedBox(height: 10),
+                Row(
+                  children: [
+                    const SizedBox(width: 30),
+                    Text(
+                      "Dark Mode",
+                      style: GoogleFonts.aBeeZee(
+                        color: _colorTheme.primaryColor,
+                        fontSize: 25.0,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const Spacer(),
+                    Switch(
+                      value: _darkMode,
+                      activeColor: _colorTheme.highlightColor,
+                      inactiveTrackColor: _colorTheme.backgroundMutedColor,
+                      thumbIcon: thumbIcon,
+                      onChanged: (value) async {
+                        final SharedPreferences prefs =
+                            await SharedPreferences.getInstance();
+                        prefs.setBool('darkMode', value);
+                        if (!value) {
+                          MainApp.of(context).changeTheme(ThemeMode.light);
+                        } else {
+                          MainApp.of(context).changeTheme(ThemeMode.dark);
+                        }
+                        setState(() {
+                          _darkMode = value;
+                        });
+                      },
+                    ),
+                    const SizedBox(width: 30),
+                  ],
                 ),
-                const Spacer(),
-                Switch(
-                  value: _darkMode,
-                  activeColor: _colorTheme.highlightColor,
-                  inactiveTrackColor: _colorTheme.backgroundMutedColor,
-                  thumbIcon: thumbIcon,
-                  onChanged: (value) async {
-                    final SharedPreferences prefs =
-                        await SharedPreferences.getInstance();
-                    prefs.setBool('darkMode', value);
-                    if (!value) {
-                      MainApp.of(context).changeTheme(ThemeMode.light);
-                    } else {
-                      MainApp.of(context).changeTheme(ThemeMode.dark);
-                    }
-                    setState(() {
-                      _darkMode = value;
-                    });
-                  },
+                const SizedBox(height: 10),
+                Row(
+                  children: [
+                    const SizedBox(width: 30),
+                    Text(
+                      "Warnton",
+                      style: GoogleFonts.aBeeZee(
+                        color: _colorTheme.primaryColor,
+                        fontSize: 25.0,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const Spacer(),
+                    Switch(
+                      value: _sound,
+                      activeColor: _colorTheme.highlightColor,
+                      inactiveTrackColor: _colorTheme.backgroundMutedColor,
+                      thumbIcon: thumbIcon,
+                      onChanged: (value) async {
+                        final SharedPreferences prefs =
+                            await SharedPreferences.getInstance();
+                        prefs.setBool('warnton', value);
+                        setState(() {
+                          _sound = value;
+                        });
+                      },
+                    ),
+                    const SizedBox(width: 30),
+                  ],
                 ),
-                const SizedBox(width: 30),
-              ],
-            ),
-            const SizedBox(height: 10),
-            Row(
-              children: [
-                const SizedBox(width: 30),
-                Text(
-                  "Warnton",
-                  style: GoogleFonts.aBeeZee(
-                    color: _colorTheme.primaryColor,
-                    fontSize: 25.0,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const Spacer(),
-                Switch(
-                  value: _sound,
-                  activeColor: _colorTheme.highlightColor,
-                  inactiveTrackColor: _colorTheme.backgroundMutedColor,
-                  thumbIcon: thumbIcon,
-                  onChanged: (value) async {
-                    final SharedPreferences prefs =
-                        await SharedPreferences.getInstance();
-                    prefs.setBool('warnton', value);
-                    setState(() {
-                      _sound = value;
-                    });
-                  },
-                ),
-                const SizedBox(width: 30),
-              ],
-            ),
-            const SizedBox(height: 30),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 30.0),
-              child: Column(
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                const SizedBox(height: 30),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 30.0),
+                  child: Column(
                     children: [
-                      Text(
-                        'Verzögerung der Ampel',
-                        style: GoogleFonts.aBeeZee(
-                          color: _colorTheme.primaryColor,
-                          fontSize: 25.0,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      const SizedBox(width: 5),
-                      Tooltip(
-                        triggerMode: TooltipTriggerMode.tap,
-                        decoration: BoxDecoration(
-                          border: Border.all(
-                            color: _colorTheme.primaryColor,
-                            style: BorderStyle.solid,
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'Verzögerung der Ampel',
+                            style: GoogleFonts.aBeeZee(
+                              color: _colorTheme.primaryColor,
+                              fontSize: 25.0,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
-                          color: _colorTheme.backgroundMutedColor,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        preferBelow: true,
-                        showDuration: const Duration(milliseconds: 4000),
-                        textStyle: GoogleFonts.aBeeZee(
-                            color: _colorTheme.primaryColor,
-                            fontSize: 20.0,
-                            fontWeight: FontWeight.bold),
-                        message:
-                            'Ändert die Zeit, die vergehen muss, bis die Ampel die Farbe wechselt',
-                        child: Icon(
-                          Icons.question_mark,
-                          color: _colorTheme.primaryColor,
-                        ),
-                      )
-                    ],
-                  ),
-                  Slider(
-                    value: _lightsDelaySliderValue,
-                    min: 1,
-                    max: 4,
-                    divisions: 3,
-                    activeColor: _colorTheme.primaryColor,
-                    label: _lightsDelaySliderValue.round().toString(),
-                    onChanged: (value) async {
-                      final SharedPreferences prefs =
-                          await SharedPreferences.getInstance();
-                      prefs.setDouble('changeLightsAfterValue', value * 1000);
-                      setState(() {
-                        _lightsDelaySliderValue = value;
-                      });
-                    },
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    children: [
-                      Text(
-                        '1',
-                        style: GoogleFonts.aBeeZee(
-                            color: _colorTheme.primaryColor,
-                            fontSize: 20.0,
-                            fontWeight: FontWeight.bold),
+                          const SizedBox(width: 5),
+                          Tooltip(
+                            triggerMode: TooltipTriggerMode.tap,
+                            decoration: BoxDecoration(
+                              border: Border.all(
+                                color: _colorTheme.primaryColor,
+                                style: BorderStyle.solid,
+                              ),
+                              color: _colorTheme.backgroundMutedColor,
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            preferBelow: true,
+                            showDuration: const Duration(milliseconds: 4000),
+                            textStyle: GoogleFonts.aBeeZee(
+                                color: _colorTheme.primaryColor,
+                                fontSize: 20.0,
+                                fontWeight: FontWeight.bold),
+                            message:
+                                'Ändert die Zeit, die vergehen muss, bis die Ampel die Farbe wechselt',
+                            child: Icon(
+                              Icons.question_mark,
+                              color: _colorTheme.primaryColor,
+                            ),
+                          )
+                        ],
                       ),
-                      const SizedBox(width: 1),
-                      Text(
-                        '2',
-                        style: GoogleFonts.aBeeZee(
-                          color: _colorTheme.primaryColor,
-                          fontSize: 20.0,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      const SizedBox(width: 1),
-                      Text(
-                        '3',
-                        style: GoogleFonts.aBeeZee(
-                          color: _colorTheme.primaryColor,
-                          fontSize: 20.0,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      const SizedBox(width: 1),
-                      Text(
-                        '4',
-                        style: GoogleFonts.aBeeZee(
-                          color: _colorTheme.primaryColor,
-                          fontSize: 20.0,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 30),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 30.0),
-              child: Column(
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        'Verzögerung des Tons',
-                        style: GoogleFonts.aBeeZee(
-                          color: _colorTheme.primaryColor,
-                          fontSize: 25.0,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      const SizedBox(width: 5),
-                      Tooltip(
-                        triggerMode: TooltipTriggerMode.tap,
-                        decoration: BoxDecoration(
-                          border: Border.all(
-                            color: _colorTheme.primaryColor,
-                            style: BorderStyle.solid,
-                          ),
-                          color: _colorTheme.backgroundMutedColor,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        preferBelow: true,
-                        showDuration: const Duration(milliseconds: 4000),
-                        textStyle: GoogleFonts.aBeeZee(
-                            color: _colorTheme.primaryColor,
-                            fontSize: 20.0,
-                            fontWeight: FontWeight.bold),
-                        message:
-                            'Ändert die Zeit, die in Rot vergehen muss, bis der Warnton ertönt',
-                        child: Icon(
-                          Icons.question_mark,
-                          color: _colorTheme.primaryColor,
-                        ),
-                      )
-                    ],
-                  ),
-                  Slider(
-                    value: _delayUntilWarningSoundInSeconds,
-                    min: 1,
-                    max: 4,
-                    divisions: 3,
-                    activeColor: _colorTheme.primaryColor,
-                    label: _delayUntilWarningSoundInSeconds.round().toString(),
-                    onChanged: (value) async {
-                      final SharedPreferences prefs =
-                          await SharedPreferences.getInstance();
-                      prefs.setDouble('warntonDelay', value);
-                      setState(() {
-                        _delayUntilWarningSoundInSeconds = value;
-                      });
-                    },
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    children: [
-                      Text(
-                        '1',
-                        style: GoogleFonts.aBeeZee(
-                            color: _colorTheme.primaryColor,
-                            fontSize: 20.0,
-                            fontWeight: FontWeight.bold),
-                      ),
-                      const SizedBox(width: 1),
-                      Text(
-                        '2',
-                        style: GoogleFonts.aBeeZee(
-                          color: _colorTheme.primaryColor,
-                          fontSize: 20.0,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      const SizedBox(width: 1),
-                      Text(
-                        '3',
-                        style: GoogleFonts.aBeeZee(
-                          color: _colorTheme.primaryColor,
-                          fontSize: 20.0,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      const SizedBox(width: 1),
-                      Text(
-                        '4',
-                        style: GoogleFonts.aBeeZee(
-                          color: _colorTheme.primaryColor,
-                          fontSize: 20.0,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 30),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 30.0),
-              child: Column(
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        'Anteil der Gelbphase',
-                        style: GoogleFonts.aBeeZee(
-                          color: _colorTheme.primaryColor,
-                          fontSize: 25.0,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      const SizedBox(width: 5),
-                      Tooltip(
-                        triggerMode: TooltipTriggerMode.tap,
-                        decoration: BoxDecoration(
-                          border: Border.all(
-                            color: _colorTheme.primaryColor,
-                            style: BorderStyle.solid,
-                          ),
-                          color: _colorTheme.backgroundMutedColor,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        preferBelow: true,
-                        showDuration: const Duration(milliseconds: 4000),
-                        textStyle: GoogleFonts.aBeeZee(
-                            color: _colorTheme.primaryColor,
-                            fontSize: 20.0,
-                            fontWeight: FontWeight.bold),
-                        message:
-                            'Ändert den Prozentsatz des Schwellenwerts für die Gelbphase in Abhängigkeit von der Rotphase',
-                        child: Icon(
-                          Icons.question_mark,
-                          color: _colorTheme.primaryColor,
-                        ),
-                      )
-                    ],
-                  ),
-                  Slider(
-                    value: _yellowPercentageSliderValue,
-                    min: 50,
-                    max: 100,
-                    divisions: 5,
-                    activeColor: _colorTheme.primaryColor,
-                    label: _yellowPercentageSliderValue.round().toString(),
-                    onChanged: (value) async {
-                      final SharedPreferences prefs =
-                          await SharedPreferences.getInstance();
-                      prefs.setDouble('yellowPercentage', value / 100);
-                      setState(() {
-                        _yellowPercentageSliderValue = value;
-                      });
-                    },
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    children: [
-                      Text(
-                        '50',
-                        style: GoogleFonts.aBeeZee(
-                            color: _colorTheme.primaryColor,
-                            fontSize: 20.0,
-                            fontWeight: FontWeight.bold),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.only(left: 5.0),
-                        child: Text(
-                          '60',
-                          style: GoogleFonts.aBeeZee(
-                            color: _colorTheme.primaryColor,
-                            fontSize: 20.0,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.only(left: 5.0),
-                        child: Text(
-                          '70',
-                          style: GoogleFonts.aBeeZee(
-                            color: _colorTheme.primaryColor,
-                            fontSize: 20.0,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.only(left: 5.0),
-                        child: Text(
-                          '80',
-                          style: GoogleFonts.aBeeZee(
-                            color: _colorTheme.primaryColor,
-                            fontSize: 20.0,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.only(left: 5.0),
-                        child: Text(
-                          '90',
-                          style: GoogleFonts.aBeeZee(
-                            color: _colorTheme.primaryColor,
-                            fontSize: 20.0,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                      Text(
-                        '100',
-                        style: GoogleFonts.aBeeZee(
-                          color: _colorTheme.primaryColor,
-                          fontSize: 20.0,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 30),
-            const SizedBox(width: 30),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 30.0),
-              child: Column(
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Warnton auswählen',
-                        style: GoogleFonts.aBeeZee(
-                          color: _colorTheme.primaryColor,
-                          fontSize: 25.0,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(width: 30),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      DropdownButton<String>(
-                        value: _selectedSoundBite,
-                        hint: Text(
-                          'Sound auswählen',
-                          style: GoogleFonts.aBeeZee(
-                            color: _colorTheme.primaryColor,
-                            fontSize: 25.0,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        items: _soundBiteOptions,
+                      Slider(
+                        value: _lightsDelaySliderValue,
+                        min: 1,
+                        max: 4,
+                        divisions: 3,
+                        activeColor: _colorTheme.primaryColor,
+                        label: _lightsDelaySliderValue.round().toString(),
                         onChanged: (value) async {
-                          setState(() async {
-                            if (value != null) {
-                              final SharedPreferences prefs =
-                                  await SharedPreferences.getInstance();
-                              prefs.setString('selectedSoundBite', value);
-                              _selectedSoundBite = value;
-                              playWarningSound();
-                            }
+                          final SharedPreferences prefs =
+                              await SharedPreferences.getInstance();
+                          prefs.setDouble(
+                              'changeLightsAfterValue', value * 1000);
+                          setState(() {
+                            _lightsDelaySliderValue = value;
+                          });
+                        },
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        children: [
+                          Text(
+                            '1',
+                            style: GoogleFonts.aBeeZee(
+                                color: _colorTheme.primaryColor,
+                                fontSize: 20.0,
+                                fontWeight: FontWeight.bold),
+                          ),
+                          const SizedBox(width: 1),
+                          Text(
+                            '2',
+                            style: GoogleFonts.aBeeZee(
+                              color: _colorTheme.primaryColor,
+                              fontSize: 20.0,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          const SizedBox(width: 1),
+                          Text(
+                            '3',
+                            style: GoogleFonts.aBeeZee(
+                              color: _colorTheme.primaryColor,
+                              fontSize: 20.0,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          const SizedBox(width: 1),
+                          Text(
+                            '4',
+                            style: GoogleFonts.aBeeZee(
+                              color: _colorTheme.primaryColor,
+                              fontSize: 20.0,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 30),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 30.0),
+                  child: Column(
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'Verzögerung des Tons',
+                            style: GoogleFonts.aBeeZee(
+                              color: _colorTheme.primaryColor,
+                              fontSize: 25.0,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          const SizedBox(width: 5),
+                          Tooltip(
+                            triggerMode: TooltipTriggerMode.tap,
+                            decoration: BoxDecoration(
+                              border: Border.all(
+                                color: _colorTheme.primaryColor,
+                                style: BorderStyle.solid,
+                              ),
+                              color: _colorTheme.backgroundMutedColor,
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            preferBelow: true,
+                            showDuration: const Duration(milliseconds: 4000),
+                            textStyle: GoogleFonts.aBeeZee(
+                                color: _colorTheme.primaryColor,
+                                fontSize: 20.0,
+                                fontWeight: FontWeight.bold),
+                            message:
+                                'Ändert die Zeit, die in Rot vergehen muss, bis der Warnton ertönt',
+                            child: Icon(
+                              Icons.question_mark,
+                              color: _colorTheme.primaryColor,
+                            ),
+                          )
+                        ],
+                      ),
+                      Slider(
+                        value: _delayUntilWarningSoundInSeconds,
+                        min: 1,
+                        max: 4,
+                        divisions: 3,
+                        activeColor: _colorTheme.primaryColor,
+                        label:
+                            _delayUntilWarningSoundInSeconds.round().toString(),
+                        onChanged: (value) async {
+                          final SharedPreferences prefs =
+                              await SharedPreferences.getInstance();
+                          prefs.setDouble('warntonDelay', value);
+                          setState(() {
+                            _delayUntilWarningSoundInSeconds = value;
+                          });
+                        },
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        children: [
+                          Text(
+                            '1',
+                            style: GoogleFonts.aBeeZee(
+                                color: _colorTheme.primaryColor,
+                                fontSize: 20.0,
+                                fontWeight: FontWeight.bold),
+                          ),
+                          const SizedBox(width: 1),
+                          Text(
+                            '2',
+                            style: GoogleFonts.aBeeZee(
+                              color: _colorTheme.primaryColor,
+                              fontSize: 20.0,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          const SizedBox(width: 1),
+                          Text(
+                            '3',
+                            style: GoogleFonts.aBeeZee(
+                              color: _colorTheme.primaryColor,
+                              fontSize: 20.0,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          const SizedBox(width: 1),
+                          Text(
+                            '4',
+                            style: GoogleFonts.aBeeZee(
+                              color: _colorTheme.primaryColor,
+                              fontSize: 20.0,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 30),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 30.0),
+                  child: Column(
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'Anteil der Gelbphase',
+                            style: GoogleFonts.aBeeZee(
+                              color: _colorTheme.primaryColor,
+                              fontSize: 25.0,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          const SizedBox(width: 5),
+                          Tooltip(
+                            triggerMode: TooltipTriggerMode.tap,
+                            decoration: BoxDecoration(
+                              border: Border.all(
+                                color: _colorTheme.primaryColor,
+                                style: BorderStyle.solid,
+                              ),
+                              color: _colorTheme.backgroundMutedColor,
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            preferBelow: true,
+                            showDuration: const Duration(milliseconds: 4000),
+                            textStyle: GoogleFonts.aBeeZee(
+                                color: _colorTheme.primaryColor,
+                                fontSize: 20.0,
+                                fontWeight: FontWeight.bold),
+                            message:
+                                'Ändert den Prozentsatz des Schwellenwerts für die Gelbphase in Abhängigkeit von der Rotphase',
+                            child: Icon(
+                              Icons.question_mark,
+                              color: _colorTheme.primaryColor,
+                            ),
+                          )
+                        ],
+                      ),
+                      Slider(
+                        value: _yellowPercentageSliderValue,
+                        min: 50,
+                        max: 100,
+                        divisions: 5,
+                        activeColor: _colorTheme.primaryColor,
+                        label: _yellowPercentageSliderValue.round().toString(),
+                        onChanged: (value) async {
+                          final SharedPreferences prefs =
+                              await SharedPreferences.getInstance();
+                          prefs.setDouble('yellowPercentage', value / 100);
+                          setState(() {
+                            _yellowPercentageSliderValue = value;
+                          });
+                        },
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        children: [
+                          Text(
+                            '50',
+                            style: GoogleFonts.aBeeZee(
+                                color: _colorTheme.primaryColor,
+                                fontSize: 20.0,
+                                fontWeight: FontWeight.bold),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(left: 5.0),
+                            child: Text(
+                              '60',
+                              style: GoogleFonts.aBeeZee(
+                                color: _colorTheme.primaryColor,
+                                fontSize: 20.0,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(left: 5.0),
+                            child: Text(
+                              '70',
+                              style: GoogleFonts.aBeeZee(
+                                color: _colorTheme.primaryColor,
+                                fontSize: 20.0,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(left: 5.0),
+                            child: Text(
+                              '80',
+                              style: GoogleFonts.aBeeZee(
+                                color: _colorTheme.primaryColor,
+                                fontSize: 20.0,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(left: 5.0),
+                            child: Text(
+                              '90',
+                              style: GoogleFonts.aBeeZee(
+                                color: _colorTheme.primaryColor,
+                                fontSize: 20.0,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                          Text(
+                            '100',
+                            style: GoogleFonts.aBeeZee(
+                              color: _colorTheme.primaryColor,
+                              fontSize: 20.0,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 30),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 30.0),
+                  child: Column(
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Warnton auswählen',
+                            style: GoogleFonts.aBeeZee(
+                              color: _colorTheme.primaryColor,
+                              fontSize: 25.0,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(width: 30),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          DropdownButton<String>(
+                            value: _selectedSoundBite,
+                            hint: Text(
+                              'Sound auswählen',
+                              style: GoogleFonts.aBeeZee(
+                                color: _colorTheme.primaryColor,
+                                fontSize: 25.0,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            items: _soundBiteOptions,
+                            onChanged: (value) async {
+                              setState(() async {
+                                if (value != null) {
+                                  final SharedPreferences prefs =
+                                      await SharedPreferences.getInstance();
+                                  prefs.setString('selectedSoundBite', value);
+                                  _selectedSoundBite = value;
+                                  playWarningSound();
+                                }
+                              });
+                            },
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 30),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 30.0),
+                  child: Column(
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'Lautstärke',
+                            style: GoogleFonts.aBeeZee(
+                              color: _colorTheme.primaryColor,
+                              fontSize: 25.0,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          const SizedBox(width: 5),
+                          Tooltip(
+                            triggerMode: TooltipTriggerMode.tap,
+                            decoration: BoxDecoration(
+                              border: Border.all(
+                                color: _colorTheme.primaryColor,
+                                style: BorderStyle.solid,
+                              ),
+                              color: _colorTheme.backgroundMutedColor,
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            preferBelow: true,
+                            showDuration: const Duration(milliseconds: 4000),
+                            textStyle: GoogleFonts.aBeeZee(
+                                color: _colorTheme.primaryColor,
+                                fontSize: 20.0,
+                                fontWeight: FontWeight.bold),
+                            message: 'Ändert die Lautstärke des Warntons',
+                            child: Icon(
+                              Icons.question_mark,
+                              color: _colorTheme.primaryColor,
+                            ),
+                          )
+                        ],
+                      ),
+                      Slider(
+                        value: _soundVolume,
+                        min: 0,
+                        max: 1,
+                        activeColor: _colorTheme.primaryColor,
+                        label: _soundVolume.toString(),
+                        onChanged: (value) async {
+                          final SharedPreferences prefs =
+                              await SharedPreferences.getInstance();
+                          prefs.setDouble('soundVolume', value);
+                          setState(() {
+                            _soundVolume = value;
                           });
                         },
                       ),
                     ],
                   ),
-                ],
-              ),
+                ),
+                const SizedBox(height: 30),
+              ],
             ),
           ],
         ),
@@ -720,8 +787,15 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
   Future<void> playWarningSound() async {
     await audioPlayer.play(
       AssetSource('$_selectedSoundBite.mp3'),
-      volume: 1.0,
+      volume: _soundVolume,
     );
+  }
+
+  Future<void> _loadSoundVolume() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    setState(() {
+      _soundVolume = prefs.getDouble('soundVolume') ?? 1.0;
+    });
   }
 }
 
