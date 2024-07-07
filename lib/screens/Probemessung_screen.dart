@@ -25,6 +25,13 @@ class _ProbemessungScreenState extends State<ProbemessungScreen>{
     if (!(await checkPermission())) await requestPermission();
   }
 
+  
+
+@override
+void initState() {
+  super.initState();
+  start(); // Ensure permissions are requested on widget initialization
+}
   @override
   Widget build(BuildContext context) {
     return PopScope(
@@ -55,11 +62,9 @@ class _ProbemessungScreenState extends State<ProbemessungScreen>{
           body: Column(
             children: [
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                mainAxisAlignment: MainAxisAlignment.end,
                 children: [                 
                   Container(
-                    alignment: Alignment.centerRight,
-                    width: double.infinity,
                     child: IconButton(
                       icon: Icon(
                         isSoundEnabled ? Icons.volume_up : Icons.volume_off, 
