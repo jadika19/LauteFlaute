@@ -4,29 +4,50 @@ import 'package:laute_flaute/features/classes/data/class_repository.dart';
 import 'package:laute_flaute/features/classes/domain/class.dart';
 import 'package:laute_flaute/screens/history_screen.dart';
 import 'package:laute_flaute/screens/record_screen.dart';
+import 'package:laute_flaute/screens/settings_screen.dart';
+import 'package:laute_flaute/screens/start_screen.dart';
+import 'package:laute_flaute/services/route_observer_provider.dart';
 import 'package:laute_flaute/utils/utils.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class ClassProfileScreen extends StatefulWidget {
   const ClassProfileScreen(this._class, {super.key});
   final Class _class;
 
-  static const routeName = "/class_profile_screen";
-
   @override
   State<ClassProfileScreen> createState() => _ClassProfileScreenState(_class);
 }
 
-class _ClassProfileScreenState extends State<ClassProfileScreen> {
+class _ClassProfileScreenState extends State<ClassProfileScreen>
+    with RouteAware {
   _ClassProfileScreenState(this._class);
+  static const routeName = "/class_profile_screen";
   final _colorTheme = CustomThemeColors();
   final _classRepository = ClassRepository();
   final Class _class;
   double _currentSliderValue = 0.0;
+  bool _soundIsEnabled = false;
+  double _yellowPercentage = 0.8;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    RouteObserverProvider.routeObserver
+        .subscribe(this, ModalRoute.of(context) as PageRoute<dynamic>);
+  }
+
+  @override
+  void dispose() {
+    RouteObserverProvider.routeObserver.unsubscribe(this);
+    super.dispose();
+  }
 
   @override
   void initState() {
     _currentSliderValue = _class.decibelLevel;
+    loadSoundPreference();
+    loadYellowPercentage();
     start();
     super.initState();
   }
@@ -50,21 +71,47 @@ class _ClassProfileScreenState extends State<ClassProfileScreen> {
         }
         final bool shouldPop = await _onBackPressed();
         if (context.mounted && shouldPop) {
-          Navigator.pop(context);
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const StartScreen(),
+            ),
+          );
         }
       },
       child: Scaffold(
           appBar: AppBar(
-            title: Center(
-              child: Text(
-                _class.name,
-                style: GoogleFonts.aBeeZee(
-                  color: _colorTheme.highlightColor,
-                  fontSize: 30.0,
-                  fontWeight: FontWeight.bold,
-                ),
+            leading: IconButton(
+              icon: Icon(Icons.arrow_back, color: _colorTheme.highlightColor),
+              onPressed: () {
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const StartScreen(),
+                  ),
+                );
+              },
+            ),
+            title: Text(
+              _class.name,
+              style: GoogleFonts.aBeeZee(
+                color: _colorTheme.highlightColor,
+                fontSize: 30.0,
+                fontWeight: FontWeight.bold,
               ),
             ),
+            actions: [
+              IconButton(
+                icon: Icon(
+                  Icons.settings,
+                  color: _colorTheme.highlightColor,
+                ),
+                onPressed: () {
+                  _navigateToSettingsScreen();
+                },
+              ),
+            ],
+            centerTitle: true,
             backgroundColor: _colorTheme.primaryColor,
           ),
           body: Column(
@@ -91,18 +138,17 @@ class _ClassProfileScreenState extends State<ClassProfileScreen> {
                   Container(
                     alignment: Alignment.centerRight,
                     child: IconButton(
-                      icon: const Icon(
-                        /*_isSoundEnabled ?*/ Icons
-                            .volume_up, //: Icons.volume_off, // Étape 2: Changer l'icône
+                      icon: Icon(
+                        _soundIsEnabled ? Icons.volume_up : Icons.volume_off,
                         color: Colors.grey,
                         size: 50.0,
                       ),
-                      onPressed: () {
-                        // TODO: Étape 3: Gérer l'événement onPressed
-                        /*setState(() {
-                  _isSoundEnabled = !_isSoundEnabled;
-                  // Ici, ajoutez votre logique pour activer/désactiver le son
-                });*/
+                      onPressed: () async {
+                        _soundIsEnabled = !_soundIsEnabled;
+                        final SharedPreferences prefs =
+                            await SharedPreferences.getInstance();
+                        prefs.setBool('warnton', _soundIsEnabled);
+                        setState(() {});
                       },
                     ),
                   ),
@@ -119,7 +165,8 @@ class _ClassProfileScreenState extends State<ClassProfileScreen> {
                                 20.0), // Adjust the horizontal padding as needed
                         child: SliderTheme(
                           data: SliderTheme.of(context).copyWith(
-                            trackShape: CustomColoredSliderTrackShape(),
+                            trackShape: CustomColoredSliderTrackShape(
+                                _yellowPercentage),
                             trackHeight: 17.0,
                             thumbColor: Colors.grey[400]!,
                             thumbShape: const RoundSliderThumbShape(
@@ -182,7 +229,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen> {
   }
 
   Class updateDezibelLevelForClass(Class classToRecord) {
-    if (classToRecord.decibelLevel == _currentSliderValue.toInt()) {
+    if (classToRecord.decibelLevel == _currentSliderValue) {
       return classToRecord;
     }
 
@@ -203,9 +250,35 @@ class _ClassProfileScreenState extends State<ClassProfileScreen> {
       ),
     );
   }
+
+  Future<void> loadSoundPreference() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    setState(() {
+      _soundIsEnabled = prefs.getBool('warnton') ?? false;
+    });
+  }
+
+  Future<void> loadYellowPercentage() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    setState(() {
+      _yellowPercentage = prefs.getDouble('yellowPercentage') ?? 0.8;
+    });
+  }
+
+  void _navigateToSettingsScreen() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => SettingsScreen(routeName, _class),
+      ),
+    );
+  }
 }
 
 class CustomColoredSliderTrackShape extends SliderTrackShape {
+  const CustomColoredSliderTrackShape(this._yellowPercentage);
+  final double _yellowPercentage;
+
   @override
   void paint(
     PaintingContext context,
@@ -218,7 +291,7 @@ class CustomColoredSliderTrackShape extends SliderTrackShape {
     bool? isEnabled,
     bool? isDiscrete,
     required TextDirection textDirection,
-  }) {
+  }) async {
     final Paint borderPaint = Paint()
       ..color = Colors.black // Couleur de la bordure
       ..style = PaintingStyle.stroke
@@ -241,8 +314,7 @@ class CustomColoredSliderTrackShape extends SliderTrackShape {
     final double adjustedThumbCenter = textDirection == TextDirection.ltr
         ? thumbCenter.dx - offset.dx
         : trackWidth - (thumbCenter.dx - offset.dx);
-
-    final double greenSegmentEnd = adjustedThumbCenter * 0.7;
+    final double greenSegmentEnd = adjustedThumbCenter * _yellowPercentage;
     final double yellowSegmentEnd = adjustedThumbCenter;
 
     context.canvas.drawRect(

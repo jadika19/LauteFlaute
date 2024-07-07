@@ -38,7 +38,10 @@ class _HistoryScreenState extends State<HistoryScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: _colorTheme.highlightColor),
+          icon: Icon(
+            Icons.arrow_back,
+            color: _colorTheme.highlightColor,
+          ),
           onPressed: () {
             Navigator.of(context).pop();
           },
@@ -54,89 +57,101 @@ class _HistoryScreenState extends State<HistoryScreen> {
         centerTitle: true,
         backgroundColor: _colorTheme.primaryColor,
       ),
-      body: FutureBuilder<List<Recording>>(
-        future: _recordingRepository.getRecordingsByClassId(_class.id),
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(child: CircularProgressIndicator());
-          } else if (snapshot.hasError) {
-            return Center(child: Text('Fehler: ${snapshot.error}'));
-          } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
-            return const Center(child: Text('Keine Aufzeichnungen gefunden'));
-          } else {
-            final recordings = snapshot.data!;
-            return ListView.builder(
-              itemCount: recordings.length,
-              itemBuilder: (context, index) {
-                final recording = recordings[recordings.length - index - 1];
-                return GestureDetector(
-                  onTap: () {
-                    _navigateToResultScreenFromHistory(
-                        context, _class, recording, routeName);
-                  },
-                  child: Dismissible(
-                    key: Key(recording.id),
-                    direction: DismissDirection.endToStart,
-                    onDismissed: (direction) async {
-                      await _recordingRepository
-                          .deleteRecordingById(recording.id);
-                      setState(() {});
+      body: ScrollbarTheme(
+        data: ScrollbarThemeData(
+          thickness: WidgetStateProperty.all(8.0),
+          thumbColor: WidgetStateProperty.all(_colorTheme.primaryColor),
+        ),
+        child: Scrollbar(
+          thickness: 8,
+          trackVisibility: true,
+          child: FutureBuilder<List<Recording>>(
+            future: _recordingRepository.getRecordingsByClassId(_class.id),
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return const Center(child: CircularProgressIndicator());
+              } else if (snapshot.hasError) {
+                return Center(child: Text('Fehler: ${snapshot.error}'));
+              } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
+                return const Center(
+                    child: Text('Keine Aufzeichnungen gefunden'));
+              } else {
+                final recordings = snapshot.data!;
+                return ListView.builder(
+                  itemCount: recordings.length,
+                  itemBuilder: (context, index) {
+                    final recording = recordings[recordings.length - index - 1];
+                    return GestureDetector(
+                      onTap: () {
+                        _navigateToResultScreenFromHistory(
+                            context, _class, recording, routeName);
+                      },
+                      child: Dismissible(
+                        key: Key(recording.id),
+                        direction: DismissDirection.endToStart,
+                        onDismissed: (direction) async {
+                          await _recordingRepository
+                              .deleteRecordingById(recording.id);
+                          setState(() {});
 
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(
-                            'Aufzeichnung gelöscht',
-                            style: GoogleFonts.aBeeZee(
-                              color: _colorTheme.primaryColor,
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                'Aufzeichnung gelöscht',
+                                style: GoogleFonts.aBeeZee(
+                                  color: _colorTheme.primaryColor,
+                                ),
+                              ),
+                              backgroundColor: _colorTheme.backgroundMutedColor,
                             ),
-                          ),
-                          backgroundColor: _colorTheme.backgroundMutedColor,
-                        ),
-                      );
-                    },
-                    background: Container(
-                      color: Colors.red,
-                      alignment: Alignment.centerRight,
-                      padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                      child: const Icon(
-                        Icons.delete,
-                        color: Colors.white,
-                      ),
-                    ),
-                    child: Container(
-                      margin: const EdgeInsets.symmetric(
-                          vertical: 4.0, horizontal: 8.0),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        border: Border.all(
-                            color: _colorTheme.primaryColor, width: 2.0),
-                        borderRadius: BorderRadius.circular(8.0),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.grey.withOpacity(0.5),
-                            spreadRadius: 2,
-                            blurRadius: 5,
-                            offset: const Offset(0, 3),
-                          ),
-                        ],
-                      ),
-                      child: ListTile(
-                        title: Text(
-                          'Aufzeichnung vom ${formatDateTime(recording.recordStartTime)}',
-                          style: GoogleFonts.aBeeZee(
-                            color: _colorTheme.primaryColor,
-                            fontWeight: FontWeight.bold,
+                          );
+                        },
+                        background: Container(
+                          color: Colors.red,
+                          alignment: Alignment.centerRight,
+                          padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                          child: const Icon(
+                            Icons.delete,
+                            color: Colors.white,
                           ),
                         ),
-                        subtitle: Text('dB: ${recording.decibelLevel.toInt()}'),
+                        child: Container(
+                          margin: const EdgeInsets.symmetric(
+                              vertical: 4.0, horizontal: 8.0),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            border: Border.all(
+                                color: _colorTheme.primaryColor, width: 2.0),
+                            borderRadius: BorderRadius.circular(8.0),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.grey.withOpacity(0.5),
+                                spreadRadius: 2,
+                                blurRadius: 5,
+                                offset: const Offset(0, 3),
+                              ),
+                            ],
+                          ),
+                          child: ListTile(
+                            title: Text(
+                              'Aufzeichnung vom ${formatDateTime(recording.recordStartTime)}',
+                              style: GoogleFonts.aBeeZee(
+                                color: _colorTheme.primaryColor,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            subtitle:
+                                Text('dB: ${recording.decibelLevel.toInt()}'),
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
+                    );
+                  },
                 );
-              },
-            );
-          }
-        },
+              }
+            },
+          ),
+        ),
       ),
     );
   }

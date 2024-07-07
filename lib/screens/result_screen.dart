@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:laute_flaute/features/classes/domain/class.dart';
+import 'package:laute_flaute/screens/class_profile_screen.dart';
 import 'package:laute_flaute/utils/utils.dart';
 import 'package:pie_chart/pie_chart.dart';
 import '../features/recordings/domain/recording.dart';
@@ -62,12 +63,17 @@ class ResultScreen extends StatelessWidget {
     );
   }
 
-  void _navigateToContextScreen(BuildContext context, Class classToNavigate, String previousScreen) {
-    if(previousScreen == "/history_screen") {
+  void _navigateToContextScreen(
+      BuildContext context, Class classToNavigate, String previousScreen) {
+    if (previousScreen == "/history_screen") {
       Navigator.pop(context);
-    } else if(previousScreen == "/record_screen") {
-      Navigator.pop(context);
-      Navigator.pop(context);
+    } else if (previousScreen == "/record_screen") {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (context) => ClassProfileScreen(_class),
+        ),
+      );
     }
   }
 

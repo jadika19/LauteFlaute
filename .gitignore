@@ -85,4 +85,5 @@ windows/flutter/generated_plugins.cmake
 
 macos/Flutter/ephemeral/Flutter-Generated.xcconfig
 macos/Flutter/ephemeral/flutter_export_environment.sh
+macos/Flutter/GeneratedPluginRegistrant.swift
 devtools_options.yaml
