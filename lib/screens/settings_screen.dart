@@ -530,7 +530,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                                 fontSize: 20.0,
                                 fontWeight: FontWeight.bold),
                             message:
-                                'Ändert den Prozentsatz des Schwellenwerts für die Gelbphase in Abhängigkeit von der Rotphase',
+                                'Prozentualer Anteil der Gelbphase an der Grünphase',
                             child: Icon(
                               Icons.question_mark,
                               color: _colorTheme.primaryColor,
@@ -567,7 +567,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                           Padding(
                             padding: const EdgeInsets.only(left: 5.0),
                             child: Text(
-                              '60',
+                              '40',
                               style: GoogleFonts.aBeeZee(
                                 color: _colorTheme.primaryColor,
                                 fontSize: 20.0,
@@ -578,7 +578,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                           Padding(
                             padding: const EdgeInsets.only(left: 5.0),
                             child: Text(
-                              '70',
+                              '30',
                               style: GoogleFonts.aBeeZee(
                                 color: _colorTheme.primaryColor,
                                 fontSize: 20.0,
@@ -589,7 +589,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                           Padding(
                             padding: const EdgeInsets.only(left: 5.0),
                             child: Text(
-                              '80',
+                              '20',
                               style: GoogleFonts.aBeeZee(
                                 color: _colorTheme.primaryColor,
                                 fontSize: 20.0,
@@ -600,7 +600,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                           Padding(
                             padding: const EdgeInsets.only(left: 5.0),
                             child: Text(
-                              '90',
+                              '10',
                               style: GoogleFonts.aBeeZee(
                                 color: _colorTheme.primaryColor,
                                 fontSize: 20.0,
@@ -609,7 +609,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                             ),
                           ),
                           Text(
-                            '100',
+                            ' 0 ',
                             style: GoogleFonts.aBeeZee(
                               color: _colorTheme.primaryColor,
                               fontSize: 20.0,
@@ -655,15 +655,16 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                             ),
                             items: _soundBiteOptions,
                             onChanged: (value) async {
-                              setState(() async {
-                                if (value != null) {
-                                  final SharedPreferences prefs =
-                                      await SharedPreferences.getInstance();
-                                  prefs.setString('selectedSoundBite', value);
+                              if (value != null) {
+                                final SharedPreferences prefs =
+                                    await SharedPreferences.getInstance();
+                                await prefs.setString(
+                                    'selectedSoundBite', value);
+                                setState(() {
                                   _selectedSoundBite = value;
-                                  playWarningSound();
-                                }
-                              });
+                                });
+                                playWarningSound();
+                              }
                             },
                           ),
                         ],
