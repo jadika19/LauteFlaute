@@ -8,10 +8,12 @@ import 'package:laute_flaute/utils/utils.dart';
 import 'package:noise_meter/noise_meter.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:laute_flaute/features/recordings/domain/recording.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
+import 'package:audioplayers/audioplayers.dart';
 
 class TrialRecordScreen extends StatefulWidget {
-  const TrialRecordScreen();
+  const TrialRecordScreen({super.key});
 
   @override
   State<TrialRecordScreen> createState() => _TrialRecordScreenState();
@@ -20,31 +22,44 @@ class TrialRecordScreen extends StatefulWidget {
 class _TrialRecordScreenState extends State<TrialRecordScreen> {
   _TrialRecordScreenState();
   final _colorTheme = CustomThemeColors();
+  double delayUntilWarningSoundInSeconds = 2;
+  final AudioPlayer audioPlayer = AudioPlayer();
 
   StreamSubscription<NoiseReading>? _noiseSubscription;
   NoiseMeter? noiseMeter;
-  // TODO: Hier Klassenschwellenwert statt den hardgecodeten Wert nehmen.
   double threshold = 70;
   double yellowPercentage = 0.9;
-  final delayUntilStateChangeInMilliseconds = 1000;
-  //final ProbemessungScreen _probe = ProbemessungScreen(latestDecibelValue);
+  double delayUntilStateChangeInMilliseconds = 1000;
   late double greenToYellowThreshold;
   final elapsedStateTime = Stopwatch();
   final recordedTimeOnRed = Stopwatch();
   final recordedTimeOnYellow = Stopwatch();
   final recordedTimeOnGreen = Stopwatch();
   final _recordStartTime = DateTime.now();
+  bool _warningSoundDue = true;
+  bool _warningSoundEnabled = false;
+  String _warningSound = 'gong';
 
   @override
   void initState() {
-    //threshold = _probe.latestDecibelValue;
     greenToYellowThreshold = threshold * yellowPercentage;
+    loadDelayUntilStateChangeValue();
+    loadYellowPercentage();
+    loadWarningSoundEnabled();
+    loadWarningSoundDelay();
+    loadWarningSound();
+    loadSoundVolume();
     elapsedStateTime.start();
     start();
     super.initState();
   }
 
   void onData(NoiseReading noiseReading) {
+    if (elapsedStateTime.elapsed.inMilliseconds >
+        delayUntilStateChangeInMilliseconds) {
+      debugPrint("Decibel: $noiseReading.meanDecibel.toString()");
+    }
+
     setState(() {
       if (noiseReading.meanDecibel > threshold &&
           !recordedTimeOnRed.isRunning &&
@@ -59,6 +74,7 @@ class _TrialRecordScreenState extends State<TrialRecordScreen> {
           !recordedTimeOnYellow.isRunning &&
           elapsedStateTime.elapsed.inMilliseconds >
               delayUntilStateChangeInMilliseconds) {
+        _warningSoundDue = true;
         elapsedStateTime.reset();
         recordedTimeOnRed.stop();
         recordedTimeOnGreen.stop();
@@ -67,10 +83,19 @@ class _TrialRecordScreenState extends State<TrialRecordScreen> {
           !recordedTimeOnGreen.isRunning &&
           elapsedStateTime.elapsed.inMilliseconds >
               delayUntilStateChangeInMilliseconds) {
+        _warningSoundDue = true;
         elapsedStateTime.reset();
         recordedTimeOnRed.stop();
         recordedTimeOnYellow.stop();
         recordedTimeOnGreen.start();
+      }
+      if (recordedTimeOnRed.isRunning &&
+          elapsedStateTime.elapsed.inSeconds >
+              delayUntilWarningSoundInSeconds &&
+          _warningSoundEnabled &&
+          _warningSoundDue) {
+        _warningSoundDue = false;
+        playWarningSound();
       }
     });
   }
@@ -92,6 +117,8 @@ class _TrialRecordScreenState extends State<TrialRecordScreen> {
 
   void stop() {
     _noiseSubscription?.cancel();
+    audioPlayer.stop();
+    audioPlayer.dispose();
   }
 
   @override
@@ -139,83 +166,109 @@ class _TrialRecordScreenState extends State<TrialRecordScreen> {
         toolbarHeight: appBarHeight,
         backgroundColor: _colorTheme.primaryColor,
       ),
-      body: Column(
+      body: Row(
         children: [
-          const SizedBox(height: 10),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.start,
+          Column(
             children: [
-              const SizedBox(width: 10),
-              Container(
-                width: circleSize,
-                height: circleSize,
-                decoration: BoxDecoration(
-                  color:
-                      getCircleColor(recordedTimeOnRed.isRunning, Colors.red),
-                  shape: BoxShape.circle,
-                ),
+              const SizedBox(height: 10),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  const SizedBox(width: 10),
+                  Container(
+                    width: circleSize,
+                    height: circleSize,
+                    decoration: BoxDecoration(
+                      color: getCircleColor(
+                          recordedTimeOnRed.isRunning, Colors.red),
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Text(
+                    formatDuration(recordedTimeOnRed.elapsed),
+                    style: GoogleFonts.aBeeZee(
+                      color: Colors.red,
+                      fontSize: 30.0,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(width: 10),
-              Text(
-                formatDuration(recordedTimeOnRed.elapsed),
-                style: GoogleFonts.aBeeZee(
-                  color: Colors.red,
-                  fontSize: 30.0,
-                  fontWeight: FontWeight.bold,
-                ),
+              const SizedBox(height: 10),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  const SizedBox(width: 10),
+                  Container(
+                    width: circleSize,
+                    height: circleSize,
+                    decoration: BoxDecoration(
+                      color: getCircleColor(
+                          recordedTimeOnYellow.isRunning, Colors.yellow),
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Text(
+                    formatDuration(recordedTimeOnYellow.elapsed),
+                    style: GoogleFonts.aBeeZee(
+                      color: Colors.yellow,
+                      fontSize: 30.0,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  const SizedBox(width: 10),
+                  Container(
+                    width: circleSize,
+                    height: circleSize,
+                    decoration: BoxDecoration(
+                      color: getCircleColor(
+                          recordedTimeOnGreen.isRunning, Colors.green),
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Text(
+                    formatDuration(recordedTimeOnGreen.elapsed),
+                    style: GoogleFonts.aBeeZee(
+                      color: Colors.green,
+                      fontSize: 30.0,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
-          const SizedBox(height: 10),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.start,
+          Column(
             children: [
-              const SizedBox(width: 10),
               Container(
-                width: circleSize,
-                height: circleSize,
-                decoration: BoxDecoration(
-                  color: getCircleColor(
-                      recordedTimeOnYellow.isRunning, Colors.yellow),
-                  shape: BoxShape.circle,
-                ),
-              ),
-              const SizedBox(width: 10),
-              Text(
-                formatDuration(recordedTimeOnYellow.elapsed),
-                style: GoogleFonts.aBeeZee(
-                  color: Colors.yellow,
-                  fontSize: 30.0,
-                  fontWeight: FontWeight.bold,
+                padding: const EdgeInsets.all(5.0),
+                alignment: Alignment.centerRight,
+                child: IconButton(
+                  icon: Icon(
+                    _warningSoundEnabled ? Icons.volume_up : Icons.volume_off,
+                    color: Colors.grey,
+                    size: 50.0,
+                  ),
+                  onPressed: () async {
+                    _warningSoundEnabled = !_warningSoundEnabled;
+                    final SharedPreferences prefs =
+                        await SharedPreferences.getInstance();
+                    prefs.setBool('warnton', _warningSoundEnabled);
+                    setState(() {});
+                  },
                 ),
               ),
             ],
-          ),
-          const SizedBox(height: 10),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              const SizedBox(width: 10),
-              Container(
-                width: circleSize,
-                height: circleSize,
-                decoration: BoxDecoration(
-                  color: getCircleColor(
-                      recordedTimeOnGreen.isRunning, Colors.green),
-                  shape: BoxShape.circle,
-                ),
-              ),
-              const SizedBox(width: 10),
-              Text(
-                formatDuration(recordedTimeOnGreen.elapsed),
-                style: GoogleFonts.aBeeZee(
-                  color: Colors.green,
-                  fontSize: 30.0,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ],
-          ),
+          )
         ],
       ),
     );
@@ -255,8 +308,7 @@ class _TrialRecordScreenState extends State<TrialRecordScreen> {
     _navigateToTrialResultScreen(context, recording);
   }
 
-  // TODO: Recording statt Klasse übergeben
-  
+ 
   void _navigateToTrialResultScreen(BuildContext context, Recording recording) {
   stop();
   Navigator.push(
@@ -266,6 +318,70 @@ class _TrialRecordScreenState extends State<TrialRecordScreen> {
     ),
   );
 }
+  
+    Future<void> loadDelayUntilStateChangeValue() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    final double? delayUntilStateChangeValue =
+        prefs.getDouble('changeLightsAfterValue');
+    if (delayUntilStateChangeValue != null) {
+      setState(() {
+        delayUntilStateChangeInMilliseconds = delayUntilStateChangeValue;
+      });
+    }
+  }
+
+  Future<void> loadYellowPercentage() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    final double? yellowPercentageValue = prefs.getDouble('yellowPercentage');
+    if (yellowPercentageValue != null) {
+      setState(() {
+        yellowPercentage = yellowPercentageValue;
+      });
+    }
+  }
+
+  Future<void> playWarningSound() async {
+    await audioPlayer.play(
+      AssetSource('$_warningSound.mp3'),
+    );
+  }
+
+  Future<void> loadWarningSoundEnabled() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    setState(() {
+      _warningSoundEnabled = prefs.getBool('warnton') ?? false;
+    });
+  }
+  
+    Future<void> loadWarningSoundDelay() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    final double? delayUntilWarningSoundValue = prefs.getDouble('warntonDelay');
+    if (delayUntilWarningSoundValue != null) {
+      setState(() {
+        delayUntilWarningSoundInSeconds = delayUntilWarningSoundValue;
+      });
+    }
+  }
+  
+    Future<void> loadWarningSound() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    final String? warningSound = prefs.getString('selectedSoundBite');
+    if (warningSound != null) {
+      setState(() {
+        _warningSound = warningSound;
+      });
+    }
+  }
+
+  Future<void> loadSoundVolume() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    final double? soundVolume = prefs.getDouble('soundVolume');
+    if (soundVolume != null) {
+      audioPlayer.setVolume(soundVolume);
+    }
+  }
+
+
 }
 
 

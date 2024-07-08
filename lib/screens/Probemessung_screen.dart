@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:laute_flaute/screens/trials_record_screen.dart';
 import 'package:laute_flaute/utils/utils.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class ProbemessungScreen extends StatefulWidget {
 
@@ -14,7 +15,8 @@ class ProbemessungScreen extends StatefulWidget {
 class _ProbemessungScreenState extends State<ProbemessungScreen>{
   final _colorTheme = CustomThemeColors();
   double _currentSliderValue = 70.0;
-  bool isSoundEnabled = true;
+  bool _soundIsEnabled = false;
+  double _yellowPercentage = 0.8;
 
   Future<bool> checkPermission() async => await Permission.microphone.isGranted;
 
@@ -29,8 +31,10 @@ class _ProbemessungScreenState extends State<ProbemessungScreen>{
 
 @override
 void initState() {
+  loadSoundPreference();
+  loadYellowPercentage();
   super.initState();
-  start(); // Ensure permissions are requested on widget initialization
+  start(); 
 }
   @override
   Widget build(BuildContext context) {
@@ -40,8 +44,7 @@ void initState() {
         if (didPop) {
           return;
         }
-        //final bool shouldPop = await _onBackPressed();
-        if (context.mounted /*&& shouldPop*/) {
+        if (context.mounted) {
           Navigator.pop(context);
         }
       },
@@ -65,21 +68,19 @@ void initState() {
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [                 
                   Container(
-                    child: IconButton(
+                    alignment: Alignment.centerRight,
+                    child: IconButton( 
                       icon: Icon(
-                        isSoundEnabled ? Icons.volume_up : Icons.volume_off, 
+                        _soundIsEnabled ? Icons.volume_up : Icons.volume_off,
                         color: Colors.grey,
                         size: 50.0,
                       ),
-                      onPressed: () {
-                        setState(() {
-                          isSoundEnabled = !isSoundEnabled; 
-                          //TODO: Implement logic to enable/disable sound
-                          if (isSoundEnabled) {
-                          } else {
-                          }
-                        }
-                        );
+                      onPressed: () async {
+                        _soundIsEnabled = !_soundIsEnabled;
+                        final SharedPreferences prefs =
+                            await SharedPreferences.getInstance();
+                        prefs.setBool('warnton', _soundIsEnabled);
+                        setState(() {});
                       },
                     ), 
                   ),
@@ -96,7 +97,8 @@ void initState() {
                                 20.0), 
                         child: SliderTheme(
                           data: SliderTheme.of(context).copyWith(
-                            trackShape: CustomColoredSliderTrackShape(),
+                            trackShape: CustomColoredSliderTrackShape(
+                                _yellowPercentage),
                             trackHeight: 17.0,
                             thumbColor: Colors.grey[400]!,
                             thumbShape: const RoundSliderThumbShape(
@@ -142,20 +144,40 @@ void initState() {
           )),
     );
   }
+
+  void _navigateToTrialRecordScreen (BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const TrialRecordScreen(),
+      ),
+    );
+
+    
+}
+Future<void> loadSoundPreference() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    setState(() {
+      _soundIsEnabled = prefs.getBool('warnton') ?? false;
+    });
+  }
+
+  Future<void> loadYellowPercentage() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    setState(() {
+      _yellowPercentage = prefs.getDouble('yellowPercentage') ?? 0.8;
+    });
+  }
   
 
 }
 
-void _navigateToTrialRecordScreen (BuildContext context) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => TrialRecordScreen(),
-      ),
-    );
-}
+
 
 class CustomColoredSliderTrackShape extends SliderTrackShape {
+  const CustomColoredSliderTrackShape(this._yellowPercentage);
+  final double _yellowPercentage;
+
   @override
   void paint(
     PaintingContext context,
@@ -168,11 +190,11 @@ class CustomColoredSliderTrackShape extends SliderTrackShape {
     bool? isEnabled,
     bool? isDiscrete,
     required TextDirection textDirection,
-  }) {
+  }) async {
     final Paint borderPaint = Paint()
-      ..color = Colors.black // Couleur de la bordure
+      ..color = Colors.black
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1; // Épaisseur de la bordure
+      ..strokeWidth = 1;
     final double trackWidth = parentBox.size.width;
     final double trackHeight = sliderTheme.trackHeight ?? 4.0;
 
@@ -191,8 +213,7 @@ class CustomColoredSliderTrackShape extends SliderTrackShape {
     final double adjustedThumbCenter = textDirection == TextDirection.ltr
         ? thumbCenter.dx - offset.dx
         : trackWidth - (thumbCenter.dx - offset.dx);
-
-    final double greenSegmentEnd = adjustedThumbCenter * 0.7;
+    final double greenSegmentEnd = adjustedThumbCenter * _yellowPercentage;
     final double yellowSegmentEnd = adjustedThumbCenter;
 
     context.canvas.drawRect(

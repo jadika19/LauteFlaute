@@ -27,7 +27,6 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
   final _classRepository = ClassRepository();
   final Class _class;
   double _currentSliderValue = 0.0;
-  bool isSoundEnabled = true;
   bool _soundIsEnabled = false;
   double _yellowPercentage = 0.8;
 
@@ -138,23 +137,12 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
                   ),
                   Container(
                     alignment: Alignment.centerRight,
-                    child: IconButton(
-                      icon: Icon(
-                        isSoundEnabled ? Icons.volume_up : Icons.volume_off, 
+                    child: IconButton( 
                       icon: Icon(
                         _soundIsEnabled ? Icons.volume_up : Icons.volume_off,
                         color: Colors.grey,
                         size: 50.0,
                       ),
-                      onPressed: () {
-                        setState(() {
-                          isSoundEnabled = !isSoundEnabled; 
-                          //TODO: Implement logic to enable/disable sound
-                          if (isSoundEnabled) {
-                          } else {
-                          }
-                        }
-                        );
                       onPressed: () async {
                         _soundIsEnabled = !_soundIsEnabled;
                         final SharedPreferences prefs =

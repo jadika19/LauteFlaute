@@ -6,11 +6,11 @@ import 'package:pie_chart/pie_chart.dart';
 import '../features/recordings/domain/recording.dart';
 
 class TrialResultScreen extends StatelessWidget {
-  TrialResultScreen(this._recording);
+  TrialResultScreen(this._recording, {super.key});
   final Recording _recording;
   final _colorTheme = CustomThemeColors();
 
-  @override
+ @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
@@ -26,29 +26,36 @@ class TrialResultScreen extends StatelessWidget {
         ),
         centerTitle: true,
         actions: [
-          IconButton(
-            color: Colors.white,
-            icon: const Icon(Icons.close),
-            onPressed: () {
-              _navigateToContextScreen(context);
-            },
+          Padding(
+            padding: const EdgeInsets.fromLTRB(0.0, 0.0, 0.0, 4.0),
+            child: RawMaterialButton(
+              onPressed: () {
+                _navigateToContextScreen(context);
+              },
+              elevation: 2.0,
+              fillColor: Colors.red,
+              padding: const EdgeInsets.all(4.0),
+              shape: const CircleBorder(),
+              child: const Icon(
+                Icons.close,
+                color: Colors.white,
+                size: 45.0,
+              ),
+            ),
           ),
         ],
         backgroundColor: _colorTheme.primaryColor,
       ),
-      body: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              'Insgesamt: ${_totalRecordingTime()} Minuten',
-              style: GoogleFonts.aBeeZee(
-                fontSize: 25.0,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            PieChartResult(_recording),
-          ]
-      ),
+      body: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+        Text(
+          'Total: ${_totalRecordingTime()}',
+          style: GoogleFonts.aBeeZee(
+            fontSize: 25.0,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        PieChartResult(_recording),
+      ]),
     );
   }
 
@@ -57,37 +64,49 @@ class TrialResultScreen extends StatelessWidget {
     Navigator.pop(context);
   }
 
-  int _totalRecordingTime() {
-    int totalMinutes = 0;
+  String _totalRecordingTime() {
+    int totalSeconds = 0;
+
     if (_recording.redTime != null) {
-      totalMinutes += _recording.redTime!.inMinutes;
+      totalSeconds += _recording.redTime!.inSeconds;
     }
     if (_recording.yellowTime != null) {
-      totalMinutes += _recording.yellowTime!.inMinutes;
+      totalSeconds += _recording.yellowTime!.inSeconds;
     }
     if (_recording.greenTime != null) {
-      totalMinutes += _recording.greenTime!.inMinutes;
+      totalSeconds += _recording.greenTime!.inSeconds;
     }
-    return totalMinutes;
+
+    final minutes = totalSeconds ~/ 60;
+    final seconds = totalSeconds % 60;
+
+    return "$minutes Minuten $seconds Sekunden";
   }
 }
 
 class PieChartResult extends StatelessWidget {
   const PieChartResult(this.recording, {super.key});
   final Recording recording;
-  //final redResultText = recording.redTime?.inMinutes
 
   String getResultText(Duration? duration, String color) {
-    final durationString = duration?.inMinutes != null ? duration?.inMinutes.toString(): "0";
-    return "$color: $durationString Minuten";
+    final minutes = duration?.inMinutes ?? 0;
+    final seconds = duration != null ? duration.inSeconds % 60 : 0;
+    return "$color: $minutes Minuten $seconds Sekunden";
   }
+
+  double getTotalSeconds(Duration? duration) {
+    return duration?.inSeconds.toDouble() ?? 0.0;
+  }
+
   @override
   Widget build(BuildContext context) {
-
     final Map<String, double> dataMap = {
-      getResultText(recording.redTime, "Rot"): recording.redTime?.inMinutes.toDouble() ?? 0,
-      getResultText(recording.yellowTime, "Gelb"): recording.yellowTime?.inMinutes.toDouble() ?? 0,
-      getResultText(recording.greenTime, "Grün"): recording.greenTime?.inMinutes.toDouble() ?? 0,
+      getResultText(recording.redTime, "Rot"):
+          getTotalSeconds(recording.redTime),
+      getResultText(recording.yellowTime, "Gelb"):
+          getTotalSeconds(recording.yellowTime),
+      getResultText(recording.greenTime, "Grün"):
+          getTotalSeconds(recording.greenTime),
     };
 
     final List<Color> colorList = [
@@ -109,10 +128,7 @@ class PieChartResult extends StatelessWidget {
         legendPosition: LegendPosition.top,
         showLegends: true,
         legendShape: BoxShape.rectangle,
-        legendTextStyle: TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 20
-        ),
+        legendTextStyle: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
       ),
       chartValuesOptions: const ChartValuesOptions(
           showChartValueBackground: true,
@@ -124,9 +140,7 @@ class PieChartResult extends StatelessWidget {
             fontSize: 18,
             fontWeight: FontWeight.bold,
             color: Colors.black,
-          )
-      ),
+          )),
     );
   }
 }
-
