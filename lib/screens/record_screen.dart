@@ -63,11 +63,6 @@ class _RecordScreenState extends State<RecordScreen> {
   }
 
   void onData(NoiseReading noiseReading) {
-    if (elapsedStateTime.elapsed.inMilliseconds >
-        delayUntilStateChangeInMilliseconds) {
-      debugPrint("Decibel: $noiseReading.meanDecibel.toString()");
-    }
-
     setState(() {
       if (noiseReading.meanDecibel > threshold &&
           !recordedTimeOnRed.isRunning &&
@@ -313,8 +308,9 @@ class _RecordScreenState extends State<RecordScreen> {
       greenTime: recordedTimeOnGreen.elapsed,
       decibelLevel: _class.decibelLevel,
     );
-
-    _recordingRepository.insertRecording(recording);
+    if (_class.name != 'Probemessung') {
+      _recordingRepository.insertRecording(recording);
+    }
     _navigateToResultScreen(classToRecord, recording, routeName);
   }
 

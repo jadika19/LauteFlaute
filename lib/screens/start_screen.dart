@@ -122,10 +122,12 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
                   itemBuilder: (context, index) {
                     if (index == 0) {
                       return CustomGridItem(
-                          gridItemBackgroundColor: _colorTheme.primaryColor,
-                          gridItemIconColor: _colorTheme.highlightColor,
-                          iconData: Icons.mic,
-                          gridItemText: 'Probe');
+                        gridItemBackgroundColor: _colorTheme.primaryColor,
+                        gridItemIconColor: _colorTheme.highlightColor,
+                        iconData: Icons.mic,
+                        gridItemText: 'Probe',
+                        onTap: _navigateToTrialScreen,
+                      );
                     } else if (index == classes.length + 1) {
                       return CustomGridItem(
                           gridItemBackgroundColor: _colorTheme.primaryColor,
@@ -250,11 +252,20 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
     );
   }
 
+  void _navigateToTrialScreen() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const ClassProfileScreen(),
+      ),
+    );
+  }
+
   void _navigateToClassProfileScreen(Class classToDisplay) {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => ClassProfileScreen(classToDisplay),
+        builder: (context) => ClassProfileScreen(classData: classToDisplay),
       ),
     );
   }
