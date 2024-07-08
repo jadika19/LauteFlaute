@@ -5,6 +5,7 @@ import 'package:laute_flaute/features/classes/domain/class.dart';
 import 'package:laute_flaute/screens/Probemessung_screen.dart';
 import 'package:laute_flaute/screens/add_class_dialogue.dart';
 import 'package:laute_flaute/screens/class_profile_screen.dart';
+import 'package:laute_flaute/screens/settings_screen.dart';
 import 'package:laute_flaute/services/route_observer_provider.dart';
 import 'package:laute_flaute/utils/icon_map.dart';
 import 'package:laute_flaute/utils/utils.dart';
@@ -18,6 +19,7 @@ class StartScreen extends StatefulWidget {
 }
 
 class _StartScreenState extends State<StartScreen> with RouteAware {
+  static const routeName = "/start_screen";
   final ClassRepository _classRepository = ClassRepository();
   final _colorTheme = CustomThemeColors();
 
@@ -73,16 +75,28 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Center(
-          child: Text(
-            'Laute Flaute',
-            style: GoogleFonts.aBeeZee(
-              color: _colorTheme.highlightColor,
-              fontSize: 30.0,
-              fontWeight: FontWeight.bold,
-            ),
+        leading: null,
+        automaticallyImplyLeading: false,
+        title: Text(
+          'Laute Flaute',
+          style: GoogleFonts.aBeeZee(
+            color: _colorTheme.highlightColor,
+            fontSize: 30.0,
+            fontWeight: FontWeight.bold,
           ),
         ),
+        actions: [
+          IconButton(
+            icon: Icon(
+              Icons.settings,
+              color: _colorTheme.highlightColor,
+            ),
+            onPressed: () {
+              _navigateToSettingsScreen();
+            },
+          ),
+        ],
+        centerTitle: true,
         backgroundColor: _colorTheme.primaryColor,
       ),
       body: Center(
@@ -252,6 +266,15 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
       context,
       MaterialPageRoute(
         builder: (context) => ProbemessungScreen(),
+      ),
+    );
+  }
+
+  void _navigateToSettingsScreen() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const SettingsScreen(routeName, null),
       ),
     );
   }

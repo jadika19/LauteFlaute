@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:laute_flaute/features/classes/domain/class.dart';
+import 'package:laute_flaute/screens/result_screen.dart';
 import 'package:laute_flaute/utils/utils.dart';
+import 'package:laute_flaute/features/recordings/data/recording_repository.dart';
+import 'package:laute_flaute/features/recordings/domain/recording.dart';
+import 'package:intl/intl.dart';
 
 class HistoryScreen extends StatefulWidget {
   const HistoryScreen(this._class, {super.key});
@@ -15,23 +19,151 @@ class _HistoryScreenState extends State<HistoryScreen> {
   _HistoryScreenState(this._class);
   final _colorTheme = CustomThemeColors();
   final Class _class;
+  final RecordingRepository _recordingRepository = RecordingRepository();
+
+  static const routeName = "/history_screen";
+
+  @override
+  void initState() {
+    super.initState();
+  }
+
+  String formatDateTime(DateTime dateTime) {
+    final DateFormat formatter = DateFormat('yyyy-MM-dd HH:mm');
+    return formatter.format(dateTime);
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Center(
-          child: Text(
-            'Historie',
-            style: GoogleFonts.aBeeZee(
-              color: _colorTheme.highlightColor,
-              fontSize: 30.0,
-              fontWeight: FontWeight.bold,
-            ),
+        leading: IconButton(
+          icon: Icon(
+            Icons.arrow_back,
+            color: _colorTheme.highlightColor,
+          ),
+          onPressed: () {
+            Navigator.of(context).pop();
+          },
+        ),
+        title: Text(
+          'Historie ${_class.name}',
+          style: GoogleFonts.aBeeZee(
+            color: _colorTheme.highlightColor,
+            fontSize: 30.0,
+            fontWeight: FontWeight.bold,
           ),
         ),
+        centerTitle: true,
         backgroundColor: _colorTheme.primaryColor,
+      ),
+      body: ScrollbarTheme(
+        data: ScrollbarThemeData(
+          thickness: WidgetStateProperty.all(8.0),
+          thumbColor: WidgetStateProperty.all(_colorTheme.primaryColor),
+        ),
+        child: Scrollbar(
+          thickness: 8,
+          trackVisibility: true,
+          child: FutureBuilder<List<Recording>>(
+            future: _recordingRepository.getRecordingsByClassId(_class.id),
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return const Center(child: CircularProgressIndicator());
+              } else if (snapshot.hasError) {
+                return Center(child: Text('Fehler: ${snapshot.error}'));
+              } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
+                return const Center(
+                    child: Text('Keine Aufzeichnungen gefunden'));
+              } else {
+                final recordings = snapshot.data!;
+                return ListView.builder(
+                  itemCount: recordings.length,
+                  itemBuilder: (context, index) {
+                    final recording = recordings[recordings.length - index - 1];
+                    return GestureDetector(
+                      onTap: () {
+                        _navigateToResultScreenFromHistory(
+                            context, _class, recording, routeName);
+                      },
+                      child: Dismissible(
+                        key: Key(recording.id),
+                        direction: DismissDirection.endToStart,
+                        onDismissed: (direction) async {
+                          await _recordingRepository
+                              .deleteRecordingById(recording.id);
+                          setState(() {});
+
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                'Aufzeichnung gelöscht',
+                                style: GoogleFonts.aBeeZee(
+                                  color: _colorTheme.primaryColor,
+                                ),
+                              ),
+                              backgroundColor: _colorTheme.backgroundMutedColor,
+                            ),
+                          );
+                        },
+                        background: Container(
+                          color: Colors.red,
+                          alignment: Alignment.centerRight,
+                          padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                          child: const Icon(
+                            Icons.delete,
+                            color: Colors.white,
+                          ),
+                        ),
+                        child: Container(
+                          margin: const EdgeInsets.symmetric(
+                              vertical: 4.0, horizontal: 8.0),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            border: Border.all(
+                                color: _colorTheme.primaryColor, width: 2.0),
+                            borderRadius: BorderRadius.circular(8.0),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.grey.withOpacity(0.5),
+                                spreadRadius: 2,
+                                blurRadius: 5,
+                                offset: const Offset(0, 3),
+                              ),
+                            ],
+                          ),
+                          child: ListTile(
+                            title: Text(
+                              'Aufzeichnung vom ${formatDateTime(recording.recordStartTime)}',
+                              style: GoogleFonts.aBeeZee(
+                                color: _colorTheme.primaryColor,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            subtitle:
+                                Text('dB: ${recording.decibelLevel.toInt()}'),
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                );
+              }
+            },
+          ),
+        ),
       ),
     );
   }
+}
+
+void _navigateToResultScreenFromHistory(BuildContext context,
+    Class classToRecord, Recording recordingToResult, String routeName) {
+  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (context) =>
+          ResultScreen(classToRecord, recordingToResult, routeName),
+    ),
+  );
 }
