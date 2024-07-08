@@ -63,11 +63,6 @@ class _RecordScreenState extends State<RecordScreen> {
   }
 
   void onData(NoiseReading noiseReading) {
-    if (elapsedStateTime.elapsed.inMilliseconds >
-        delayUntilStateChangeInMilliseconds) {
-      debugPrint("Decibel: $noiseReading.meanDecibel.toString()");
-    }
-
     setState(() {
       if (noiseReading.meanDecibel > threshold &&
           !recordedTimeOnRed.isRunning &&

@@ -90,7 +90,8 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
           appBar: AppBar(
             leading: IconButton(
               icon: Icon(Icons.arrow_back, color: _colorTheme.highlightColor),
-              onPressed: () {
+              onPressed: () async {
+                await _onBackPressed();
                 Navigator.pushReplacement(
                   context,
                   MaterialPageRoute(
@@ -238,7 +239,9 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
   }
 
   Class updateDezibelLevelForClass(Class? classToRecord) {
-    if (classToRecord!.decibelLevel == _currentSliderValue) {
+    if (classToRecord != null &&
+            classToRecord.decibelLevel == _currentSliderValue ||
+        classToRecord!.name == 'Probemessung') {
       return classToRecord;
     }
 
@@ -247,9 +250,8 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
         id: classToRecord.id,
         name: classToRecord.name,
         icon: classToRecord.icon);
-    if (classToRecord.name != 'Probemessung') {
-      _classRepository.updateClass(updatedClass);
-    }
+
+    _classRepository.updateClass(updatedClass);
     return updatedClass;
   }
 
@@ -277,10 +279,11 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
   }
 
   void _navigateToSettingsScreen() {
+    final updatedClass = updateDezibelLevelForClass(_class);
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => SettingsScreen(routeName, _class),
+        builder: (context) => SettingsScreen(routeName, updatedClass),
       ),
     );
   }
