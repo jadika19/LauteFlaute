@@ -71,7 +71,7 @@ class ResultScreen extends StatelessWidget {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-          builder: (context) => ClassProfileScreen(_class),
+          builder: (context) => ClassProfileScreen(classData: _class,),
         ),
       );
     }

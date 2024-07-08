@@ -12,11 +12,12 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ClassProfileScreen extends StatefulWidget {
-  const ClassProfileScreen(this._class, {super.key});
-  final Class _class;
+  const ClassProfileScreen({this.classData, super.key});
+  final Class? classData;
 
   @override
-  State<ClassProfileScreen> createState() => _ClassProfileScreenState(_class);
+  State<ClassProfileScreen> createState() =>
+      _ClassProfileScreenState(classData);
 }
 
 class _ClassProfileScreenState extends State<ClassProfileScreen>
@@ -25,7 +26,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
   static const routeName = "/class_profile_screen";
   final _colorTheme = CustomThemeColors();
   final _classRepository = ClassRepository();
-  final Class _class;
+  Class? _class;
   double _currentSliderValue = 0.0;
   bool _soundIsEnabled = false;
   double _yellowPercentage = 0.8;
@@ -43,9 +44,15 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
     super.dispose();
   }
 
+  void ifClassIsNullCreateProbemessungClass() {
+    _class ??= const Class(
+        id: '0000', name: 'Probemessung', icon: 'school', decibelLevel: 70);
+  }
+
   @override
   void initState() {
-    _currentSliderValue = _class.decibelLevel;
+    ifClassIsNullCreateProbemessungClass();
+    _currentSliderValue = _class!.decibelLevel;
     loadSoundPreference();
     loadYellowPercentage();
     start();
@@ -93,7 +100,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
               },
             ),
             title: Text(
-              _class.name,
+              _class!.name,
               style: GoogleFonts.aBeeZee(
                 color: _colorTheme.highlightColor,
                 fontSize: 30.0,
@@ -119,22 +126,24 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Container(
-                    alignment: Alignment.centerLeft,
-                    child: RawMaterialButton(
-                        onPressed: () {
-                          _navigateToHistoryScreen(context, _class);
-                        },
-                        elevation: 2.0,
-                        fillColor: Colors.grey,
-                        padding: const EdgeInsets.all(15.0),
-                        shape: const CircleBorder(),
-                        child: const Icon(
-                          Icons.history,
-                          size: 50.0,
-                          color: Colors.white,
-                        )),
-                  ),
+                  if (_class!.name != 'Probemessung')
+                    Container(
+                      alignment: Alignment.centerLeft,
+                      child: RawMaterialButton(
+                          onPressed: () {
+                            _navigateToHistoryScreen(context, _class);
+                          },
+                          elevation: 2.0,
+                          fillColor: Colors.grey,
+                          padding: const EdgeInsets.all(15.0),
+                          shape: const CircleBorder(),
+                          child: const Icon(
+                            Icons.history,
+                            size: 50.0,
+                            color: Colors.white,
+                          )),
+                    ),
+                  const Spacer(),
                   Container(
                     alignment: Alignment.centerRight,
                     child: IconButton(
@@ -213,7 +222,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
     );
   }
 
-  void _navigateToRecordScreen(BuildContext context, Class classToRecord) {
+  void _navigateToRecordScreen(BuildContext context, Class? classToRecord) {
     final updatedClass = updateDezibelLevelForClass(classToRecord);
     Navigator.push(
       context,
@@ -228,8 +237,8 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
     return true;
   }
 
-  Class updateDezibelLevelForClass(Class classToRecord) {
-    if (classToRecord.decibelLevel == _currentSliderValue) {
+  Class updateDezibelLevelForClass(Class? classToRecord) {
+    if (classToRecord!.decibelLevel == _currentSliderValue) {
       return classToRecord;
     }
 
@@ -238,15 +247,17 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
         id: classToRecord.id,
         name: classToRecord.name,
         icon: classToRecord.icon);
-    _classRepository.updateClass(updatedClass);
+    if (classToRecord.name != 'Probemessung') {
+      _classRepository.updateClass(updatedClass);
+    }
     return updatedClass;
   }
 
-  void _navigateToHistoryScreen(BuildContext context, Class classToNavigate) {
+  void _navigateToHistoryScreen(BuildContext context, Class? classToNavigate) {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => HistoryScreen(classToNavigate),
+        builder: (context) => HistoryScreen(classToNavigate!),
       ),
     );
   }
