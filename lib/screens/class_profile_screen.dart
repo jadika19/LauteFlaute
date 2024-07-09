@@ -195,9 +195,11 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
                             trackShape: CustomColoredSliderTrackShape(
                                 _yellowPercentage),
                             trackHeight: 17.0,
-                            thumbColor: Colors.grey[400]!,
+                            thumbColor: Colors.grey[400],
                             thumbShape: const RoundSliderThumbShape(
-                                enabledThumbRadius: 20.0),
+                              enabledThumbRadius: 20.0,
+                              pressedElevation: 5,
+                            ),
                           ),
                           child: Slider(
                             value: _currentSliderValue,
@@ -230,13 +232,13 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
                       _navigateToRecordScreen(context, _class);
                     },
                     elevation: 2.0,
-                    fillColor: Colors.red,
+                    fillColor: _colorTheme.primaryColor,
                     padding: const EdgeInsets.all(15.0),
                     shape: const CircleBorder(),
-                    child: const Icon(
+                    child: Icon(
                       Icons.mic,
                       size: 50.0,
-                      color: Colors.white,
+                      color: _colorTheme.highlightColor,
                     ),
                   ),
                   const SizedBox(height: 10.0),
