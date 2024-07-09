@@ -28,7 +28,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
   final AudioPlayer audioPlayer = AudioPlayer();
   final String previousScreen;
   final Class? _class;
-  //final _colorTheme = CustomThemeColors();
+  final _colorTheme = CustomThemeColors();
   bool _darkMode = false;
   bool _sound = false;
   double _lightsDelaySliderValue = 1;
@@ -731,7 +731,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                 ),
                 const SizedBox(height: 30),
                 RawMaterialButton(
-                  fillColor: _colorTheme.backgroundMutedColor,
+                  fillColor: Theme.of(context).colorScheme.tertiary,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
@@ -750,7 +750,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                   child: Text(
                     'App zurücksetzen',
                     style: GoogleFonts.aBeeZee(
-                      color: _colorTheme.primaryColor,
+                      color: Theme.of(context).colorScheme.primary,
                       fontSize: 20.0,
                       fontWeight: FontWeight.bold,
                     ),
