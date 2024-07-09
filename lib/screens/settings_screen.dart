@@ -182,7 +182,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
             Navigator.pushReplacement(
               context,
               MaterialPageRoute(
-                builder: (context) => ClassProfileScreen(_class),
+                builder: (context) => ClassProfileScreen(classData: _class),
               ),
             );
           }
@@ -208,7 +208,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                 Navigator.pushReplacement(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => ClassProfileScreen(_class),
+                    builder: (context) => ClassProfileScreen(classData: _class),
                   ),
                 );
               }

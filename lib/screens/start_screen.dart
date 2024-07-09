@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:laute_flaute/features/classes/data/class_repository.dart';
 import 'package:laute_flaute/features/classes/domain/class.dart';
-import 'package:laute_flaute/screens/Probemessung_screen.dart';
 import 'package:laute_flaute/screens/add_class_dialogue.dart';
 import 'package:laute_flaute/screens/class_profile_screen.dart';
 import 'package:laute_flaute/screens/settings_screen.dart';
@@ -22,6 +21,7 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
   static const routeName = "/start_screen";
   final ClassRepository _classRepository = ClassRepository();
   final _colorTheme = CustomThemeColors();
+  late Class _class;
 
   @override
   void didChangeDependencies() {
@@ -122,12 +122,16 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
                   itemCount: classes.length + 2,
                   itemBuilder: (context, index) {
                     if (index == 0) {
+                      _class = const Class(
+        id: '0000', name: 'Probemessung', icon: 'school', decibelLevel: 70);
                       return CustomGridItem(
                           gridItemBackgroundColor: _colorTheme.primaryColor,
                           gridItemIconColor: _colorTheme.highlightColor,
                           iconData: Icons.mic,
                           gridItemText: 'Probe',
-                          onTap: _navigateToProbemessungScreen,);
+                           onTap: () {
+                          _navigateToClassProfileScreen(_class);
+                        },);
                     } else if (index == classes.length + 1) {
                       return CustomGridItem(
                           gridItemBackgroundColor: _colorTheme.primaryColor,
@@ -256,16 +260,7 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => ClassProfileScreen(classToDisplay),
-      ),
-    );
-  }
-
-  void _navigateToProbemessungScreen() {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => ProbemessungScreen(),
+        builder: (context) => ClassProfileScreen(classData: classToDisplay),
       ),
     );
   }
@@ -278,4 +273,5 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
       ),
     );
   }
+
 }
