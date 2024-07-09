@@ -8,6 +8,7 @@ import 'package:laute_flaute/screens/settings_screen.dart';
 import 'package:laute_flaute/services/route_observer_provider.dart';
 import 'package:laute_flaute/utils/icon_map.dart';
 import 'package:laute_flaute/utils/utils.dart';
+import 'package:laute_flaute/widgets/confirm_dialogue.dart';
 import 'package:laute_flaute/widgets/custom_grid_item.dart';
 
 class StartScreen extends StatefulWidget {
@@ -122,10 +123,12 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
                   itemBuilder: (context, index) {
                     if (index == 0) {
                       return CustomGridItem(
-                          gridItemBackgroundColor: _colorTheme.primaryColor,
-                          gridItemIconColor: _colorTheme.highlightColor,
-                          iconData: Icons.mic,
-                          gridItemText: 'Probe');
+                        gridItemBackgroundColor: _colorTheme.primaryColor,
+                        gridItemIconColor: _colorTheme.highlightColor,
+                        iconData: Icons.mic,
+                        gridItemText: 'Probe',
+                        onTap: _navigateToTrialScreen,
+                      );
                     } else if (index == classes.length + 1) {
                       return CustomGridItem(
                           gridItemBackgroundColor: _colorTheme.primaryColor,
@@ -140,7 +143,7 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
                           _navigateToClassProfileScreen(classToDisplay);
                         },
                         onLongPress: () {
-                          _deleteClassDialogue(context, classToDisplay);
+                          _deleteClassDialogue(classToDisplay);
                         },
                         child: Column(
                           children: [
@@ -197,55 +200,22 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
     );
   }
 
-  void _deleteClassDialogue(BuildContext context, Class classToDisplay) {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(
-          'Klasse löschen?',
-          style: GoogleFonts.aBeeZee(
-            color: _colorTheme.primaryColor,
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        content: Text(
-          'Möchten Sie ${classToDisplay.name} und alle zugehörigen Messungen wirklich löschen?',
-          style: GoogleFonts.aBeeZee(),
-        ),
-        actions: [
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: _colorTheme.primaryColor,
-              shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.all(Radius.circular(8)),
-              ),
-              padding: const EdgeInsets.all(16),
-            ),
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(
-              "Abbrechen",
-              style: GoogleFonts.aBeeZee(color: _colorTheme.highlightColor),
-            ),
-          ),
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: _colorTheme.backgroundMutedColor,
-              shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.all(Radius.circular(8)),
-              ),
-              padding: const EdgeInsets.all(16),
-            ),
-            onPressed: () async {
-              await _deleteClass(classToDisplay);
-              Navigator.pop(context, true);
-            },
-            child: Text(
-              "Löschen",
-              style: GoogleFonts.aBeeZee(color: _colorTheme.primaryColor),
-            ),
-          ),
-        ],
+  void _deleteClassDialogue(Class classToDisplay) {
+    final confirmDialogue = CustomConfirmDialogue(
+        "Klasse löschen?",
+        "Möchtest du die Klasse ${classToDisplay.name} wirklich löschen? Alle Messungen gehen verloren.",
+        "Bestätigen",
+        "Abbrechen", () {
+      _deleteClass(classToDisplay);
+    }, context);
+    confirmDialogue.buildDialogue();
+  }
+
+  void _navigateToTrialScreen() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const ClassProfileScreen(),
       ),
     );
   }
@@ -254,7 +224,7 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => ClassProfileScreen(classToDisplay),
+        builder: (context) => ClassProfileScreen(classData: classToDisplay),
       ),
     );
   }

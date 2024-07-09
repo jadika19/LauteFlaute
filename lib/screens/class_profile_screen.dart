@@ -12,11 +12,12 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ClassProfileScreen extends StatefulWidget {
-  const ClassProfileScreen(this._class, {super.key});
-  final Class _class;
+  const ClassProfileScreen({this.classData, super.key});
+  final Class? classData;
 
   @override
-  State<ClassProfileScreen> createState() => _ClassProfileScreenState(_class);
+  State<ClassProfileScreen> createState() =>
+      _ClassProfileScreenState(classData);
 }
 
 class _ClassProfileScreenState extends State<ClassProfileScreen>
@@ -25,7 +26,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
   static const routeName = "/class_profile_screen";
   final _colorTheme = CustomThemeColors();
   final _classRepository = ClassRepository();
-  final Class _class;
+  Class? _class;
   double _currentSliderValue = 0.0;
   bool _soundIsEnabled = false;
   double _yellowPercentage = 0.8;
@@ -43,9 +44,15 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
     super.dispose();
   }
 
+  void ifClassIsNullCreateProbemessungClass() {
+    _class ??= const Class(
+        id: '0000', name: 'Probemessung', icon: 'school', decibelLevel: 70);
+  }
+
   @override
   void initState() {
-    _currentSliderValue = _class.decibelLevel;
+    ifClassIsNullCreateProbemessungClass();
+    _currentSliderValue = _class!.decibelLevel;
     loadSoundPreference();
     loadYellowPercentage();
     start();
@@ -83,7 +90,8 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
           appBar: AppBar(
             leading: IconButton(
               icon: Icon(Icons.arrow_back, color: _colorTheme.highlightColor),
-              onPressed: () {
+              onPressed: () async {
+                await _onBackPressed();
                 Navigator.pushReplacement(
                   context,
                   MaterialPageRoute(
@@ -93,7 +101,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
               },
             ),
             title: Text(
-              _class.name,
+              _class!.name,
               style: GoogleFonts.aBeeZee(
                 color: _colorTheme.highlightColor,
                 fontSize: 30.0,
@@ -119,38 +127,58 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Container(
-                    alignment: Alignment.centerLeft,
-                    child: RawMaterialButton(
-                        onPressed: () {
-                          _navigateToHistoryScreen(context, _class);
-                        },
-                        elevation: 2.0,
-                        fillColor: Colors.grey,
-                        padding: const EdgeInsets.all(15.0),
-                        shape: const CircleBorder(),
-                        child: const Icon(
-                          Icons.history,
-                          size: 50.0,
-                          color: Colors.white,
-                        )),
-                  ),
-                  Container(
-                    alignment: Alignment.centerRight,
-                    child: IconButton(
-                      icon: Icon(
-                        _soundIsEnabled ? Icons.volume_up : Icons.volume_off,
-                        color: Colors.grey,
-                        size: 50.0,
-                      ),
-                      onPressed: () async {
-                        _soundIsEnabled = !_soundIsEnabled;
-                        final SharedPreferences prefs =
-                            await SharedPreferences.getInstance();
-                        prefs.setBool('warnton', _soundIsEnabled);
-                        setState(() {});
-                      },
+                  if (_class!.name != 'Probemessung')
+                    Column(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(15.0),
+                          alignment: Alignment.centerLeft,
+                          child: RawMaterialButton(
+                              onPressed: () {
+                                _navigateToHistoryScreen(context, _class);
+                              },
+                              elevation: 2.0,
+                              fillColor: _colorTheme.backgroundMutedColor,
+                              padding: const EdgeInsets.all(15.0),
+                              shape: const CircleBorder(),
+                              child: Icon(Icons.history,
+                                  size: 50.0, color: _colorTheme.primaryColor)),
+                        ),
+                        Text(
+                          'Historie',
+                          style: GoogleFonts.aBeeZee(
+                            color: _colorTheme.primaryColor,
+                            fontSize: 15.0,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
                     ),
+                  const Spacer(),
+                  Column(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(15.0),
+                        alignment: Alignment.centerRight,
+                        child: IconButton(
+                          icon: Icon(
+                            _soundIsEnabled
+                                ? Icons.volume_up
+                                : Icons.volume_off,
+                            color: _colorTheme.primaryColor,
+                            size: 50.0,
+                          ),
+                          onPressed: () async {
+                            _soundIsEnabled = !_soundIsEnabled;
+                            final SharedPreferences prefs =
+                                await SharedPreferences.getInstance();
+                            prefs.setBool('warnton', _soundIsEnabled);
+                            setState(() {});
+                          },
+                        ),
+                      ),
+                      const SizedBox(height: 15.0),
+                    ],
                   ),
                 ],
               ),
@@ -159,18 +187,19 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: <Widget>[
+                      const SizedBox(height: 40.0),
                       Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal:
-                                20.0), // Adjust the horizontal padding as needed
+                        padding: const EdgeInsets.symmetric(horizontal: 20.0),
                         child: SliderTheme(
                           data: SliderTheme.of(context).copyWith(
                             trackShape: CustomColoredSliderTrackShape(
                                 _yellowPercentage),
                             trackHeight: 17.0,
-                            thumbColor: Colors.grey[400]!,
+                            thumbColor: Colors.grey[400],
                             thumbShape: const RoundSliderThumbShape(
-                                enabledThumbRadius: 20.0),
+                              enabledThumbRadius: 20.0,
+                              pressedElevation: 5,
+                            ),
                           ),
                           child: Slider(
                             value: _currentSliderValue,
@@ -186,34 +215,50 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
                       ),
                       Text(
                         '${_currentSliderValue.round()} db',
-                        style: Theme.of(context)
-                            .textTheme
-                            .headlineLarge, // muss aber noch gecheckt werden
+                        style: GoogleFonts.aBeeZee(
+                          color: _colorTheme.primaryColor,
+                          fontSize: 30.0,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ],
                   ),
                 ),
               ),
-              RawMaterialButton(
-                onPressed: () {
-                  _navigateToRecordScreen(context, _class);
-                },
-                elevation: 2.0,
-                fillColor: Colors.red,
-                padding: const EdgeInsets.all(15.0),
-                shape: const CircleBorder(),
-                child: const Icon(
-                  Icons.mic,
-                  size: 50.0,
-                  color: Colors.white,
-                ),
+              Column(
+                children: [
+                  RawMaterialButton(
+                    onPressed: () {
+                      _navigateToRecordScreen(context, _class);
+                    },
+                    elevation: 2.0,
+                    fillColor: _colorTheme.primaryColor,
+                    padding: const EdgeInsets.all(15.0),
+                    shape: const CircleBorder(),
+                    child: Icon(
+                      Icons.mic,
+                      size: 50.0,
+                      color: _colorTheme.highlightColor,
+                    ),
+                  ),
+                  const SizedBox(height: 10.0),
+                  Text(
+                    'Messung starten',
+                    style: GoogleFonts.aBeeZee(
+                      color: _colorTheme.primaryColor,
+                      fontSize: 20.0,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(height: 40.0),
+                ],
               ),
             ],
           )),
     );
   }
 
-  void _navigateToRecordScreen(BuildContext context, Class classToRecord) {
+  void _navigateToRecordScreen(BuildContext context, Class? classToRecord) {
     final updatedClass = updateDezibelLevelForClass(classToRecord);
     Navigator.push(
       context,
@@ -228,8 +273,10 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
     return true;
   }
 
-  Class updateDezibelLevelForClass(Class classToRecord) {
-    if (classToRecord.decibelLevel == _currentSliderValue) {
+  Class updateDezibelLevelForClass(Class? classToRecord) {
+    if (classToRecord != null &&
+            classToRecord.decibelLevel == _currentSliderValue ||
+        classToRecord!.name == 'Probemessung') {
       return classToRecord;
     }
 
@@ -238,15 +285,16 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
         id: classToRecord.id,
         name: classToRecord.name,
         icon: classToRecord.icon);
+
     _classRepository.updateClass(updatedClass);
     return updatedClass;
   }
 
-  void _navigateToHistoryScreen(BuildContext context, Class classToNavigate) {
+  void _navigateToHistoryScreen(BuildContext context, Class? classToNavigate) {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => HistoryScreen(classToNavigate),
+        builder: (context) => HistoryScreen(classToNavigate!),
       ),
     );
   }
@@ -266,18 +314,20 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
   }
 
   void _navigateToSettingsScreen() {
+    final updatedClass = updateDezibelLevelForClass(_class);
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => SettingsScreen(routeName, _class),
+        builder: (context) => SettingsScreen(routeName, updatedClass),
       ),
     );
   }
 }
 
 class CustomColoredSliderTrackShape extends SliderTrackShape {
-  const CustomColoredSliderTrackShape(this._yellowPercentage);
+  CustomColoredSliderTrackShape(this._yellowPercentage);
   final double _yellowPercentage;
+  final _colorTheme = CustomThemeColors();
 
   @override
   void paint(
@@ -291,11 +341,11 @@ class CustomColoredSliderTrackShape extends SliderTrackShape {
     bool? isEnabled,
     bool? isDiscrete,
     required TextDirection textDirection,
-  }) async {
+  }) {
     final Paint borderPaint = Paint()
-      ..color = Colors.black // Couleur de la bordure
+      ..color = _colorTheme.primaryColor
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1; // Épaisseur de la bordure
+      ..strokeWidth = 8;
     final double trackWidth = parentBox.size.width;
     final double trackHeight = sliderTheme.trackHeight ?? 4.0;
 
@@ -317,39 +367,65 @@ class CustomColoredSliderTrackShape extends SliderTrackShape {
     final double greenSegmentEnd = adjustedThumbCenter * _yellowPercentage;
     final double yellowSegmentEnd = adjustedThumbCenter;
 
-    context.canvas.drawRect(
-        Rect.fromLTWH(
-            offset.dx,
-            offset.dy + (parentBox.size.height - trackHeight) / 2,
-            trackWidth,
-            trackHeight),
-        borderPaint);
+    final Radius trackRadius = Radius.circular(trackHeight / 2);
+    const Radius zeroRadius = Radius.circular(0);
 
-    context.canvas.drawRect(
+    // Draw the track outline
+    context.canvas.drawRRect(
+      RRect.fromRectAndRadius(
         Rect.fromLTWH(
-            offset.dx,
-            offset.dy + (parentBox.size.height - trackHeight) / 2,
-            greenSegmentEnd,
-            trackHeight),
-        activePaint);
+          offset.dx,
+          offset.dy + (parentBox.size.height - trackHeight) / 2,
+          trackWidth,
+          trackHeight,
+        ),
+        trackRadius,
+      ),
+      borderPaint,
+    );
 
+    // Draw the active track segment with rounded left edge and rectangular right edge
+    context.canvas.drawRRect(
+      RRect.fromLTRBAndCorners(
+        offset.dx,
+        offset.dy + (parentBox.size.height - trackHeight) / 2,
+        offset.dx + greenSegmentEnd,
+        offset.dy + (parentBox.size.height + trackHeight) / 2,
+        topLeft: trackRadius,
+        bottomLeft: trackRadius,
+        topRight: zeroRadius,
+        bottomRight: zeroRadius,
+      ),
+      activePaint,
+    );
+
+    // Draw the in-between track segment as a rectangle
     if (yellowSegmentEnd > greenSegmentEnd) {
       context.canvas.drawRect(
-          Rect.fromLTWH(
-              offset.dx + greenSegmentEnd,
-              offset.dy + (parentBox.size.height - trackHeight) / 2,
-              yellowSegmentEnd - greenSegmentEnd,
-              trackHeight),
-          inBetweenPaint);
+        Rect.fromLTWH(
+          offset.dx + greenSegmentEnd,
+          offset.dy + (parentBox.size.height - trackHeight) / 2,
+          yellowSegmentEnd - greenSegmentEnd,
+          trackHeight,
+        ),
+        inBetweenPaint,
+      );
     }
 
-    context.canvas.drawRect(
-        Rect.fromLTWH(
-            offset.dx + yellowSegmentEnd,
-            offset.dy + (parentBox.size.height - trackHeight) / 2,
-            trackWidth - yellowSegmentEnd,
-            trackHeight),
-        inactivePaint);
+    // Draw the inactive track segment with rectangular left edge and rounded right edge
+    context.canvas.drawRRect(
+      RRect.fromLTRBAndCorners(
+        offset.dx + yellowSegmentEnd,
+        offset.dy + (parentBox.size.height - trackHeight) / 2,
+        offset.dx + trackWidth,
+        offset.dy + (parentBox.size.height + trackHeight) / 2,
+        topLeft: zeroRadius,
+        bottomLeft: zeroRadius,
+        topRight: trackRadius,
+        bottomRight: trackRadius,
+      ),
+      inactivePaint,
+    );
   }
 
   @override
