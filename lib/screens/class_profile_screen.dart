@@ -172,7 +172,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
                       Padding(
                         padding: const EdgeInsets.symmetric(
                             horizontal:
-                                20.0), // Adjust the horizontal padding as needed
+                                20.0),
                         child: SliderTheme(
                           data: SliderTheme.of(context).copyWith(
                             trackShape: CustomColoredSliderTrackShape(
@@ -198,7 +198,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
                         '${_currentSliderValue.round()} db',
                         style: Theme.of(context)
                             .textTheme
-                            .headlineLarge, // muss aber noch gecheckt werden
+                            .headlineLarge,
                       ),
                     ],
                   ),
@@ -307,9 +307,9 @@ class CustomColoredSliderTrackShape extends SliderTrackShape {
     required TextDirection textDirection,
   }) async {
     final Paint borderPaint = Paint()
-      ..color = Colors.black // Couleur de la bordure
+      ..color = Colors.black
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1; // Épaisseur de la bordure
+      ..strokeWidth = 1;
     final double trackWidth = parentBox.size.width;
     final double trackHeight = sliderTheme.trackHeight ?? 4.0;
 
