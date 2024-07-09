@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:laute_flaute/features/classes/domain/class.dart';
@@ -20,6 +21,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
   final _colorTheme = CustomThemeColors();
   final Class _class;
   final RecordingRepository _recordingRepository = RecordingRepository();
+  Recording? _lastDeletedRecording;
 
   static const routeName = "/history_screen";
 
@@ -87,17 +89,65 @@ class _HistoryScreenState extends State<HistoryScreen> {
                         key: Key(recording.id),
                         direction: DismissDirection.endToStart,
                         onDismissed: (direction) async {
+                          _lastDeletedRecording = recording;
                           await _recordingRepository
                               .deleteRecordingById(recording.id);
                           setState(() {});
 
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
-                              content: Text(
-                                'Aufzeichnung gelöscht',
-                                style: GoogleFonts.aBeeZee(
-                                  color: _colorTheme.primaryColor,
-                                ),
+                              content: Column(
+                                children: [
+                                  Row(
+                                    children: [
+                                      Text(
+                                        'Aufzeichnung gelöscht',
+                                        style: GoogleFonts.aBeeZee(
+                                          color: _colorTheme.primaryColor,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.end,
+                                    children: [
+                                      Icon(
+                                        Icons.rotate_left,
+                                        color: _colorTheme.primaryColor,
+                                      ),
+                                      RichText(
+                                        text: TextSpan(
+                                            style: GoogleFonts.aBeeZee(
+                                              color: _colorTheme.primaryColor,
+                                            ),
+                                            children: <TextSpan>[
+                                              TextSpan(
+                                                  text: 'Rückgängig machen',
+                                                  style: GoogleFonts.aBeeZee(
+                                                    color: _colorTheme
+                                                        .primaryColor,
+                                                    fontWeight: FontWeight.bold,
+                                                  ),
+                                                  recognizer:
+                                                      TapGestureRecognizer()
+                                                        ..onTap = () {
+                                                          if (_lastDeletedRecording !=
+                                                              null) {
+                                                            _recordingRepository
+                                                                .insertRecording(
+                                                                    _lastDeletedRecording
+                                                                        as Recording);
+                                                          }
+                                                          setState(() {
+                                                            _lastDeletedRecording =
+                                                                null;
+                                                          });
+                                                        }),
+                                            ]),
+                                      )
+                                    ],
+                                  ),
+                                ],
                               ),
                               backgroundColor: _colorTheme.backgroundMutedColor,
                             ),

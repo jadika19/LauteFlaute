@@ -25,8 +25,13 @@ class RecordingRepository {
   }
 
   Future<List<Recording>> getRecordingsByClassId(String id) {
-    return getAllRecordings().then((recordings) =>
-        recordings.where((recording) => recording.classId == id).toList());
+    return getAllRecordings().then((recordings) {
+      List<Recording> filteredRecordings =
+          recordings.where((recording) => recording.classId == id).toList();
+      filteredRecordings
+          .sort((a, b) => a.recordStartTime.compareTo(b.recordStartTime));
+      return filteredRecordings;
+    });
   }
 
   Future<void> updateRecording(Recording updatedRecording) async {

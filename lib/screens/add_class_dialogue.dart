@@ -134,6 +134,9 @@ class _AddClassDialogState extends State<AddClassDialog> {
                       if (value == null || value.isEmpty) {
                         return 'Bitte geben Sie einen Namen ein';
                       }
+                      if (value == 'Probemessung') {
+                        return 'Wählen Sie einen anderen Namen aus.';
+                      }
                       return null;
                     },
                   ),
