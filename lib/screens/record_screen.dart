@@ -255,7 +255,7 @@ class _RecordScreenState extends State<RecordScreen> {
                 child: IconButton(
                   icon: Icon(
                     _warningSoundEnabled ? Icons.volume_up : Icons.volume_off,
-                    color: _colorTheme.primaryColor,
+                    color: Theme.of(context).colorScheme.primary,
                     size: 50.0,
                   ),
                   onPressed: () async {

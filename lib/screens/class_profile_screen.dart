@@ -146,11 +146,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
                         ),
                         Text(
                           'Historie',
-                          style: GoogleFonts.aBeeZee(
-                            color: _colorTheme.primaryColor,
-                            fontSize: 15.0,
-                            fontWeight: FontWeight.bold,
-                          ),
+                          style: Theme.of(context).textTheme.bodySmall
                         ),
                       ],
                     ),
@@ -193,7 +189,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
                         child: SliderTheme(
                           data: SliderTheme.of(context).copyWith(
                             trackShape: CustomColoredSliderTrackShape(
-                                _yellowPercentage),
+                                _yellowPercentage, context),
                             trackHeight: 17.0,
                             thumbColor: Colors.grey[400],
                             thumbShape: const RoundSliderThumbShape(
@@ -240,11 +236,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
                   const SizedBox(height: 10.0),
                   Text(
                     'Messung starten',
-                    style: GoogleFonts.aBeeZee(
-                      color: _colorTheme.primaryColor,
-                      fontSize: 20.0,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: Theme.of(context).textTheme.bodyMedium,
                   ),
                   const SizedBox(height: 40.0),
                 ],
@@ -321,9 +313,9 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
 }
 
 class CustomColoredSliderTrackShape extends SliderTrackShape {
-  CustomColoredSliderTrackShape(this._yellowPercentage);
+  CustomColoredSliderTrackShape(this._yellowPercentage, this.context);
   final double _yellowPercentage;
-  final _colorTheme = CustomThemeColors();
+  final BuildContext context;
 
   @override
   void paint(
@@ -339,7 +331,7 @@ class CustomColoredSliderTrackShape extends SliderTrackShape {
     required TextDirection textDirection,
   }) {
     final Paint borderPaint = Paint()
-      ..color = _colorTheme.primaryColor
+      ..color = Theme.of(this.context).colorScheme.primary
       ..style = PaintingStyle.stroke
       ..strokeWidth = 8;
     final double trackWidth = parentBox.size.width;

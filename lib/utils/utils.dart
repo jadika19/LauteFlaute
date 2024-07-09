@@ -78,7 +78,7 @@ ThemeData darkTheme() {
       foregroundColor: Colors.white,
       iconTheme: const IconThemeData(color: Colors.white),
       titleTextStyle: GoogleFonts.aBeeZee(
-        color: Color.fromARGB(255, 19, 215, 230),
+        color: const Color.fromARGB(255, 19, 215, 230),
         fontSize: 30.0,
         fontWeight: FontWeight.bold,
       )
@@ -89,17 +89,17 @@ ThemeData darkTheme() {
     ),
     textTheme: TextTheme(
       bodyLarge: GoogleFonts.aBeeZee(
-        color: Color.fromARGB(255, 148, 8, 3),
+        color: const Color.fromARGB(255, 148, 8, 3),
         fontSize: 25.0,
         fontWeight: FontWeight.bold,
       ),
       bodyMedium: GoogleFonts.aBeeZee(
-        color: Color.fromARGB(255, 23, 170, 50),
+        color: const Color.fromARGB(255, 23, 170, 50),
         fontSize: 20.0,
         fontWeight: FontWeight.bold,
       ),
       bodySmall: GoogleFonts.aBeeZee(
-        color: Color.fromARGB(255, 112, 9, 88),
+        color: const Color.fromARGB(255, 112, 9, 88),
         fontSize: 16.0,
         fontWeight: FontWeight.bold,
       ),
