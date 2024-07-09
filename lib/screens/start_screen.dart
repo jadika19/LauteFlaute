@@ -21,7 +21,6 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
   static const routeName = "/start_screen";
   final ClassRepository _classRepository = ClassRepository();
   final _colorTheme = CustomThemeColors();
-  late Class _class;
 
   @override
   void didChangeDependencies() {
@@ -122,16 +121,13 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
                   itemCount: classes.length + 2,
                   itemBuilder: (context, index) {
                     if (index == 0) {
-                      _class = const Class(
-        id: '0000', name: 'Probemessung', icon: 'school', decibelLevel: 70);
                       return CustomGridItem(
-                          gridItemBackgroundColor: _colorTheme.primaryColor,
-                          gridItemIconColor: _colorTheme.highlightColor,
-                          iconData: Icons.mic,
-                          gridItemText: 'Probe',
-                           onTap: () {
-                          _navigateToClassProfileScreen(_class);
-                        },);
+                        gridItemBackgroundColor: _colorTheme.primaryColor,
+                        gridItemIconColor: _colorTheme.highlightColor,
+                        iconData: Icons.mic,
+                        gridItemText: 'Probe',
+                        onTap: _navigateToTrialScreen,
+                      );
                     } else if (index == classes.length + 1) {
                       return CustomGridItem(
                           gridItemBackgroundColor: _colorTheme.primaryColor,
@@ -256,6 +252,15 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
     );
   }
 
+  void _navigateToTrialScreen() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const ClassProfileScreen(),
+      ),
+    );
+  }
+
   void _navigateToClassProfileScreen(Class classToDisplay) {
     Navigator.push(
       context,
@@ -273,5 +278,4 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
       ),
     );
   }
-
 }

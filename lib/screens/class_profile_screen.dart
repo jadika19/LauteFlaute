@@ -44,9 +44,14 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
     super.dispose();
   }
 
+  void ifClassIsNullCreateProbemessungClass() {
+    _class ??= const Class(
+        id: '0000', name: 'Probemessung', icon: 'school', decibelLevel: 70);
+  }
 
   @override
   void initState() {
+    ifClassIsNullCreateProbemessungClass();
     _currentSliderValue = _class!.decibelLevel;
     loadSoundPreference();
     loadYellowPercentage();
@@ -142,7 +147,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
                   const Spacer(),
                   Container(
                     alignment: Alignment.centerRight,
-                    child: IconButton( 
+                    child: IconButton(
                       icon: Icon(
                         _soundIsEnabled ? Icons.volume_up : Icons.volume_off,
                         color: Colors.grey,
@@ -155,7 +160,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
                         prefs.setBool('warnton', _soundIsEnabled);
                         setState(() {});
                       },
-                    ), 
+                    ),
                   ),
                 ],
               ),
@@ -167,7 +172,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
                       Padding(
                         padding: const EdgeInsets.symmetric(
                             horizontal:
-                                20.0), 
+                                20.0), // Adjust the horizontal padding as needed
                         child: SliderTheme(
                           data: SliderTheme.of(context).copyWith(
                             trackShape: CustomColoredSliderTrackShape(
@@ -193,7 +198,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
                         '${_currentSliderValue.round()} db',
                         style: Theme.of(context)
                             .textTheme
-                            .headlineLarge, 
+                            .headlineLarge, // muss aber noch gecheckt werden
                       ),
                     ],
                   ),
