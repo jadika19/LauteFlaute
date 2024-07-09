@@ -5,8 +5,10 @@ import 'package:laute_flaute/features/classes/domain/class.dart';
 import 'package:laute_flaute/main.dart';
 import 'package:laute_flaute/screens/class_profile_screen.dart';
 import 'package:laute_flaute/screens/start_screen.dart';
+import 'package:laute_flaute/services/database_service.dart';
 import 'package:laute_flaute/services/route_observer_provider.dart';
 import 'package:laute_flaute/utils/utils.dart';
+import 'package:laute_flaute/widgets/confirm_dialogue.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -21,6 +23,7 @@ class SettingsScreen extends StatefulWidget {
 
 class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
   _SettingsScreenState(this.previousScreen, this._class);
+  final DatabaseService _databaseService = DatabaseService();
 
   final AudioPlayer audioPlayer = AudioPlayer();
   final String previousScreen;
@@ -732,12 +735,54 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                   ),
                 ),
                 const SizedBox(height: 30),
+                RawMaterialButton(
+                  fillColor: _colorTheme.backgroundMutedColor,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 50.0,
+                    vertical: 10.0,
+                  ),
+                  onPressed: () => CustomConfirmDialogue(
+                    "Zurücksetzen bestätigen",
+                    "Alle Einstellungen und Daten gehen verloren!",
+                    "Zurücksetzen",
+                    "Abbrechen",
+                    _resetAppData,
+                    context,
+                  ).buildDialogue(),
+                  child: Text(
+                    'App zurücksetzen',
+                    style: GoogleFonts.aBeeZee(
+                      color: _colorTheme.primaryColor,
+                      fontSize: 20.0,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 30),
               ],
             ),
           ],
         ),
       ),
     );
+  }
+
+  Future<void> _resetAppData() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    prefs.clear();
+    await _databaseService.resetDatabase();
+    setState(() {
+      _darkMode = false;
+      _sound = false;
+      _lightsDelaySliderValue = 1;
+      _yellowPercentageSliderValue = 50;
+      _delayUntilWarningSoundInSeconds = 2;
+      _selectedSoundBite = 'gong';
+      _soundVolume = 1.0;
+    });
   }
 
   Future<void> _loadDarkMode() async {

@@ -9,6 +9,24 @@ class DatabaseService {
     return _instance;
   }
 
+  var createClassTableSQL = 'CREATE TABLE class('
+      'id TEXT PRIMARY KEY, '
+      'name TEXT NOT NULL, '
+      'icon TEXT NOT NULL DEFAULT school, '
+      'decibelLevel REAL NOT NULL DEFAULT 60'
+      ')';
+
+  var createRecordingTableSQL = 'CREATE TABLE recording('
+      'id TEXT PRIMARY KEY, '
+      'classId TEXT NOT NULL, '
+      'recordStartTime TEXT NOT NULL, '
+      'redTime INTEGER, '
+      'yellowTime INTEGER, '
+      'greenTime INTEGER, '
+      'decibelLevel REAL NOT NULL DEFAULT 60, '
+      'FOREIGN KEY(classId) REFERENCES class(id) ON DELETE CASCADE'
+      ')';
+
   DatabaseService._internal();
 
   Future<Database> get database async {
@@ -29,29 +47,21 @@ class DatabaseService {
         // Enable foreign key support
         await db.execute('PRAGMA foreign_keys = ON');
 
-        // Create the class table
-        await db.execute(
-          'CREATE TABLE class('
-          'id TEXT PRIMARY KEY, '
-          'name TEXT NOT NULL, '
-          'icon TEXT NOT NULL DEFAULT school, '
-          'decibelLevel REAL NOT NULL DEFAULT 60'
-          ')',
-        );
+        await db.execute(createClassTableSQL);
 
-        // Create the recording table with foreign key constraint
-        await db.execute('CREATE TABLE recording('
-            'id TEXT PRIMARY KEY, '
-            'classId TEXT NOT NULL, '
-            'recordStartTime TEXT NOT NULL, '
-            'redTime INTEGER, '
-            'yellowTime INTEGER, '
-            'greenTime INTEGER, '
-            'decibelLevel REAL NOT NULL DEFAULT 60, '
-            'FOREIGN KEY(classId) REFERENCES class(id) ON DELETE CASCADE'
-            ')');
+        await db.execute(createRecordingTableSQL);
       },
       version: 1,
     );
+  }
+
+  Future<void> resetDatabase() async {
+    final db = _database;
+    await db!.execute('DROP TABLE IF EXISTS recording');
+    await db.execute('DROP TABLE IF EXISTS class');
+
+    await db.execute(createClassTableSQL);
+
+    await db.execute(createRecordingTableSQL);
   }
 }
