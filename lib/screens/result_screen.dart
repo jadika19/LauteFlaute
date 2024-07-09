@@ -77,7 +77,8 @@ class ResultScreen extends StatelessWidget {
     if (previousScreen == "/history_screen") {
       Navigator.pop(context);
     } else if (previousScreen == "/record_screen") {
-      Navigator.pushReplacement(
+      Navigator.popUntil(context, ModalRoute.withName("/start_screen"));
+      Navigator.push(
         context,
         MaterialPageRoute(
           builder: (context) => ClassProfileScreen(_class),

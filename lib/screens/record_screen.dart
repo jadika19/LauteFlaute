@@ -162,7 +162,9 @@ class _RecordScreenState extends State<RecordScreen> {
                 TextButton(
                   onPressed: () {
                     stop();
-                    Navigator.pushReplacement(
+                    Navigator.popUntil(
+                        context, ModalRoute.withName("/start_screen"));
+                    Navigator.push(
                       context,
                       MaterialPageRoute(
                         builder: (context) => ClassProfileScreen(_class),
