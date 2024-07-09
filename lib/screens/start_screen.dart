@@ -73,13 +73,14 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Theme.of(context).colorScheme.surface,
       appBar: AppBar(
         leading: null,
         automaticallyImplyLeading: false,
         title: Text(
           'Laute Flaute',
           style: GoogleFonts.aBeeZee(
-            color: _colorTheme.highlightColor,
+            color: Theme.of(context).appBarTheme.foregroundColor,
             fontSize: 30.0,
             fontWeight: FontWeight.bold,
           ),
@@ -88,7 +89,7 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
           IconButton(
             icon: Icon(
               Icons.settings,
-              color: _colorTheme.highlightColor,
+              color: Theme.of(context).appBarTheme.iconTheme?.color,
             ),
             onPressed: () {
               _navigateToSettingsScreen();
@@ -96,7 +97,7 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
           ),
         ],
         centerTitle: true,
-        backgroundColor: _colorTheme.primaryColor,
+        backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
       ),
       body: Center(
         child: FutureBuilder<List<Class>>(
@@ -122,16 +123,16 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
                   itemBuilder: (context, index) {
                     if (index == 0) {
                       return CustomGridItem(
-                        gridItemBackgroundColor: _colorTheme.primaryColor,
-                        gridItemIconColor: _colorTheme.highlightColor,
+                        gridItemBackgroundColor: Theme.of(context).colorScheme.secondary,
+                        gridItemIconColor: Theme.of(context).colorScheme.surface,
                         iconData: Icons.mic,
                         gridItemText: 'Probe',
                         onTap: _navigateToTrialScreen,
                       );
                     } else if (index == classes.length + 1) {
                       return CustomGridItem(
-                          gridItemBackgroundColor: _colorTheme.primaryColor,
-                          gridItemIconColor: _colorTheme.highlightColor,
+                          gridItemBackgroundColor: Theme.of(context).colorScheme.secondary,
+                          gridItemIconColor: Theme.of(context).colorScheme.surface,
                           iconData: Icons.add,
                           gridItemText: 'Neue Klasse',
                           onTap: _showAddClassDialog);
@@ -158,13 +159,13 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
                                     ),
                                     width: double.infinity,
                                     decoration: BoxDecoration(
-                                      color: _colorTheme.backgroundMutedColor,
+                                      color: Theme.of(context).colorScheme.primary,
                                       borderRadius: BorderRadius.circular(16),
                                     ),
                                     child: Icon(
                                       getIconDataFromKey(classToDisplay.icon),
                                       size: 60,
-                                      color: _colorTheme.primaryColor,
+                                      color: Theme.of(context).colorScheme.tertiary,
                                     ),
                                   ),
                                 ],
