@@ -5,6 +5,7 @@ import 'package:laute_flaute/features/classes/domain/class.dart';
 import 'package:laute_flaute/main.dart';
 import 'package:laute_flaute/screens/class_profile_screen.dart';
 import 'package:laute_flaute/screens/start_screen.dart';
+import 'package:laute_flaute/services/database_service.dart';
 import 'package:laute_flaute/services/route_observer_provider.dart';
 import 'package:laute_flaute/utils/utils.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -21,6 +22,7 @@ class SettingsScreen extends StatefulWidget {
 
 class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
   _SettingsScreenState(this.previousScreen, this._class);
+  final DatabaseService _databaseService = DatabaseService();
 
   final AudioPlayer audioPlayer = AudioPlayer();
   final String previousScreen;
@@ -732,12 +734,36 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                   ),
                 ),
                 const SizedBox(height: 30),
+                RawMaterialButton(
+                  fillColor: _colorTheme.primaryColor,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 50.0,
+                    vertical: 10.0,
+                  ),
+                  onPressed: _resetAppData,
+                  child: Text(
+                    'App zurücksetzen',
+                    style: GoogleFonts.aBeeZee(
+                      color: _colorTheme.highlightColor,
+                      fontSize: 20.0,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 30),
               ],
             ),
           ],
         ),
       ),
     );
+  }
+
+  Future<void> _resetAppData() async {
+    await _databaseService.resetDatabase();
   }
 
   Future<void> _loadDarkMode() async {
