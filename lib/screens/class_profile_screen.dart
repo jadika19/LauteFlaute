@@ -224,13 +224,13 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
                       _navigateToRecordScreen(context, _class);
                     },
                     elevation: 2.0,
-                    fillColor: _colorTheme.primaryColor,
+                    fillColor: Theme.of(context).colorScheme.primary,
                     padding: const EdgeInsets.all(15.0),
                     shape: const CircleBorder(),
                     child: Icon(
                       Icons.mic,
                       size: 50.0,
-                      color: _colorTheme.highlightColor,
+                      color: Theme.of(context).colorScheme.secondary,
                     ),
                   ),
                   const SizedBox(height: 10.0),
