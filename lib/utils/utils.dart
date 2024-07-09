@@ -24,9 +24,9 @@ ThemeData lightTheme() {
     ),
     colorScheme: const ColorScheme.light(
       //surface: Color.fromRGBO(0, 0, 0, 1),
-      primary: Color.fromRGBO(66, 66, 66, 1),
-      secondary:Color.fromRGBO(150, 147, 147, 1),
-      tertiary: Colors.white   
+      primary: Color.fromARGB(255, 17, 48, 101),
+      secondary: Colors.amberAccent,
+      tertiary: Color.fromRGBO(238, 238, 238, 1)   
     ),  
   );
 }

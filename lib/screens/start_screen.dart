@@ -123,16 +123,16 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
                   itemBuilder: (context, index) {
                     if (index == 0) {
                       return CustomGridItem(
-                        gridItemBackgroundColor: Theme.of(context).colorScheme.secondary,
-                        gridItemIconColor: Theme.of(context).colorScheme.surface,
+                        gridItemBackgroundColor: Theme.of(context).colorScheme.primary,
+                        gridItemIconColor: Theme.of(context).colorScheme.secondary,
                         iconData: Icons.mic,
                         gridItemText: 'Probe',
                         onTap: _navigateToTrialScreen,
                       );
                     } else if (index == classes.length + 1) {
                       return CustomGridItem(
-                          gridItemBackgroundColor: Theme.of(context).colorScheme.secondary,
-                          gridItemIconColor: Theme.of(context).colorScheme.surface,
+                          gridItemBackgroundColor: Theme.of(context).colorScheme.primary,
+                          gridItemIconColor: Theme.of(context).colorScheme.secondary,
                           iconData: Icons.add,
                           gridItemText: 'Neue Klasse',
                           onTap: _showAddClassDialog);
@@ -159,13 +159,13 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
                                     ),
                                     width: double.infinity,
                                     decoration: BoxDecoration(
-                                      color: Theme.of(context).colorScheme.primary,
+                                      color: Theme.of(context).colorScheme.tertiary,
                                       borderRadius: BorderRadius.circular(16),
                                     ),
                                     child: Icon(
                                       getIconDataFromKey(classToDisplay.icon),
                                       size: 60,
-                                      color: Theme.of(context).colorScheme.tertiary,
+                                      color: Theme.of(context).colorScheme.primary,
                                     ),
                                   ),
                                 ],

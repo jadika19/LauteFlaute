@@ -25,7 +25,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
   final AudioPlayer audioPlayer = AudioPlayer();
   final String previousScreen;
   final Class? _class;
-  final _colorTheme = CustomThemeColors();
+  //final _colorTheme = CustomThemeColors();
   bool _darkMode = false;
   bool _sound = false;
   double _lightsDelaySliderValue = 1;
@@ -193,7 +193,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
           leading: IconButton(
             icon: Icon(
               Icons.arrow_back,
-              color: _colorTheme.highlightColor,
+              color: Theme.of(context).primaryColor,
             ),
             onPressed: () {
               if (previousScreen == '/start_screen') {
@@ -217,13 +217,13 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
           title: Text(
             'Einstellungen',
             style: GoogleFonts.aBeeZee(
-              color: _colorTheme.highlightColor,
+              color: Theme.of(context).colorScheme.secondary,
               fontSize: 30.0,
               fontWeight: FontWeight.bold,
             ),
           ),
           centerTitle: true,
-          backgroundColor: _colorTheme.primaryColor,
+          backgroundColor: Theme.of(context).colorScheme.primary,
         ),
         body: ListView(
           children: [
@@ -236,7 +236,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                     Text(
                       "Dark Mode",
                       style: GoogleFonts.aBeeZee(
-                        color: _colorTheme.primaryColor,
+                        color: Theme.of(context).colorScheme.primary,
                         fontSize: 25.0,
                         fontWeight: FontWeight.bold,
                       ),
@@ -244,8 +244,8 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                     const Spacer(),
                     Switch(
                       value: _darkMode,
-                      activeColor: _colorTheme.highlightColor,
-                      inactiveTrackColor: _colorTheme.backgroundMutedColor,
+                      activeColor: Theme.of(context).colorScheme.secondary,
+                      inactiveTrackColor: Theme.of(context).colorScheme.tertiary,
                       thumbIcon: thumbIcon,
                       onChanged: (value) async {
                         final SharedPreferences prefs =
@@ -271,7 +271,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                     Text(
                       "Warnton",
                       style: GoogleFonts.aBeeZee(
-                        color: _colorTheme.primaryColor,
+                        color: Theme.of(context).colorScheme.primary,
                         fontSize: 25.0,
                         fontWeight: FontWeight.bold,
                       ),
@@ -279,8 +279,8 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                     const Spacer(),
                     Switch(
                       value: _sound,
-                      activeColor: _colorTheme.highlightColor,
-                      inactiveTrackColor: _colorTheme.backgroundMutedColor,
+                      activeColor: Theme.of(context).colorScheme.secondary,
+                      inactiveTrackColor:Theme.of(context).colorScheme.tertiary,
                       thumbIcon: thumbIcon,
                       onChanged: (value) async {
                         final SharedPreferences prefs =
@@ -305,7 +305,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                           Text(
                             'Verzögerung der Ampel',
                             style: GoogleFonts.aBeeZee(
-                              color: _colorTheme.primaryColor,
+                              color: Theme.of(context).colorScheme.primary,
                               fontSize: 25.0,
                               fontWeight: FontWeight.bold,
                             ),
@@ -315,23 +315,23 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                             triggerMode: TooltipTriggerMode.tap,
                             decoration: BoxDecoration(
                               border: Border.all(
-                                color: _colorTheme.primaryColor,
+                                color: Theme.of(context).colorScheme.primary,
                                 style: BorderStyle.solid,
                               ),
-                              color: _colorTheme.backgroundMutedColor,
+                              color: Theme.of(context).colorScheme.tertiary,
                               borderRadius: BorderRadius.circular(10),
                             ),
                             preferBelow: true,
                             showDuration: const Duration(milliseconds: 4000),
                             textStyle: GoogleFonts.aBeeZee(
-                                color: _colorTheme.primaryColor,
+                                color: Theme.of(context).colorScheme.primary,
                                 fontSize: 20.0,
                                 fontWeight: FontWeight.bold),
                             message:
                                 'Ändert die Zeit, die vergehen muss, bis die Ampel die Farbe wechselt',
                             child: Icon(
                               Icons.question_mark,
-                              color: _colorTheme.primaryColor,
+                              color: Theme.of(context).colorScheme.primary,
                             ),
                           )
                         ],
@@ -341,7 +341,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                         min: 1,
                         max: 4,
                         divisions: 3,
-                        activeColor: _colorTheme.primaryColor,
+                        activeColor: Theme.of(context).colorScheme.primary,
                         label: _lightsDelaySliderValue.round().toString(),
                         onChanged: (value) async {
                           final SharedPreferences prefs =
@@ -359,7 +359,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                           Text(
                             '1',
                             style: GoogleFonts.aBeeZee(
-                                color: _colorTheme.primaryColor,
+                                color:Theme.of(context).colorScheme.primary,
                                 fontSize: 20.0,
                                 fontWeight: FontWeight.bold),
                           ),
@@ -367,7 +367,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                           Text(
                             '2',
                             style: GoogleFonts.aBeeZee(
-                              color: _colorTheme.primaryColor,
+                              color: Theme.of(context).colorScheme.primary,
                               fontSize: 20.0,
                               fontWeight: FontWeight.bold,
                             ),
@@ -376,7 +376,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                           Text(
                             '3',
                             style: GoogleFonts.aBeeZee(
-                              color: _colorTheme.primaryColor,
+                              color: Theme.of(context).colorScheme.primary,
                               fontSize: 20.0,
                               fontWeight: FontWeight.bold,
                             ),
@@ -385,7 +385,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                           Text(
                             '4',
                             style: GoogleFonts.aBeeZee(
-                              color: _colorTheme.primaryColor,
+                              color: Theme.of(context).colorScheme.primary,
                               fontSize: 20.0,
                               fontWeight: FontWeight.bold,
                             ),
@@ -406,7 +406,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                           Text(
                             'Verzögerung des Tons',
                             style: GoogleFonts.aBeeZee(
-                              color: _colorTheme.primaryColor,
+                              color: Theme.of(context).colorScheme.primary,
                               fontSize: 25.0,
                               fontWeight: FontWeight.bold,
                             ),
@@ -416,23 +416,23 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                             triggerMode: TooltipTriggerMode.tap,
                             decoration: BoxDecoration(
                               border: Border.all(
-                                color: _colorTheme.primaryColor,
+                                color: Theme.of(context).colorScheme.primary,
                                 style: BorderStyle.solid,
                               ),
-                              color: _colorTheme.backgroundMutedColor,
+                              color: Theme.of(context).colorScheme.tertiary,
                               borderRadius: BorderRadius.circular(10),
                             ),
                             preferBelow: true,
                             showDuration: const Duration(milliseconds: 4000),
                             textStyle: GoogleFonts.aBeeZee(
-                                color: _colorTheme.primaryColor,
+                                color: Theme.of(context).colorScheme.primary,
                                 fontSize: 20.0,
                                 fontWeight: FontWeight.bold),
                             message:
                                 'Ändert die Zeit, die in Rot vergehen muss, bis der Warnton ertönt',
                             child: Icon(
                               Icons.question_mark,
-                              color: _colorTheme.primaryColor,
+                              color: Theme.of(context).colorScheme.primary,
                             ),
                           )
                         ],
@@ -442,7 +442,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                         min: 1,
                         max: 4,
                         divisions: 3,
-                        activeColor: _colorTheme.primaryColor,
+                        activeColor: Theme.of(context).colorScheme.primary,
                         label:
                             _delayUntilWarningSoundInSeconds.round().toString(),
                         onChanged: (value) async {
@@ -460,7 +460,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                           Text(
                             '1',
                             style: GoogleFonts.aBeeZee(
-                                color: _colorTheme.primaryColor,
+                                color:Theme.of(context).colorScheme.primary,
                                 fontSize: 20.0,
                                 fontWeight: FontWeight.bold),
                           ),
@@ -468,7 +468,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                           Text(
                             '2',
                             style: GoogleFonts.aBeeZee(
-                              color: _colorTheme.primaryColor,
+                              color: Theme.of(context).colorScheme.primary,
                               fontSize: 20.0,
                               fontWeight: FontWeight.bold,
                             ),
@@ -477,7 +477,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                           Text(
                             '3',
                             style: GoogleFonts.aBeeZee(
-                              color: _colorTheme.primaryColor,
+                              color: Theme.of(context).colorScheme.primary,
                               fontSize: 20.0,
                               fontWeight: FontWeight.bold,
                             ),
@@ -486,7 +486,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                           Text(
                             '4',
                             style: GoogleFonts.aBeeZee(
-                              color: _colorTheme.primaryColor,
+                              color: Theme.of(context).colorScheme.primary,
                               fontSize: 20.0,
                               fontWeight: FontWeight.bold,
                             ),
@@ -507,7 +507,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                           Text(
                             'Anteil der Gelbphase',
                             style: GoogleFonts.aBeeZee(
-                              color: _colorTheme.primaryColor,
+                              color: Theme.of(context).colorScheme.primary,
                               fontSize: 25.0,
                               fontWeight: FontWeight.bold,
                             ),
@@ -517,23 +517,23 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                             triggerMode: TooltipTriggerMode.tap,
                             decoration: BoxDecoration(
                               border: Border.all(
-                                color: _colorTheme.primaryColor,
+                                color: Theme.of(context).colorScheme.primary,
                                 style: BorderStyle.solid,
                               ),
-                              color: _colorTheme.backgroundMutedColor,
+                              color: Theme.of(context).colorScheme.tertiary,
                               borderRadius: BorderRadius.circular(10),
                             ),
                             preferBelow: true,
                             showDuration: const Duration(milliseconds: 4000),
                             textStyle: GoogleFonts.aBeeZee(
-                                color: _colorTheme.primaryColor,
+                                color: Theme.of(context).colorScheme.primary,
                                 fontSize: 20.0,
                                 fontWeight: FontWeight.bold),
                             message:
                                 'Prozentualer Anteil der Gelbphase an der Grünphase',
                             child: Icon(
                               Icons.question_mark,
-                              color: _colorTheme.primaryColor,
+                              color: Theme.of(context).colorScheme.primary,
                             ),
                           )
                         ],
@@ -543,7 +543,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                         min: 50,
                         max: 100,
                         divisions: 5,
-                        activeColor: _colorTheme.primaryColor,
+                        activeColor: Theme.of(context).colorScheme.primary,
                         label: _yellowPercentageSliderValue.round().toString(),
                         onChanged: (value) async {
                           final SharedPreferences prefs =
@@ -560,7 +560,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                           Text(
                             '50',
                             style: GoogleFonts.aBeeZee(
-                                color: _colorTheme.primaryColor,
+                                color: Theme.of(context).colorScheme.primary,
                                 fontSize: 20.0,
                                 fontWeight: FontWeight.bold),
                           ),
@@ -569,7 +569,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                             child: Text(
                               '40',
                               style: GoogleFonts.aBeeZee(
-                                color: _colorTheme.primaryColor,
+                                color: Theme.of(context).colorScheme.primary,
                                 fontSize: 20.0,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -580,7 +580,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                             child: Text(
                               '30',
                               style: GoogleFonts.aBeeZee(
-                                color: _colorTheme.primaryColor,
+                                color: Theme.of(context).colorScheme.primary,
                                 fontSize: 20.0,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -591,7 +591,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                             child: Text(
                               '20',
                               style: GoogleFonts.aBeeZee(
-                                color: _colorTheme.primaryColor,
+                                color: Theme.of(context).colorScheme.primary,
                                 fontSize: 20.0,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -602,7 +602,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                             child: Text(
                               '10',
                               style: GoogleFonts.aBeeZee(
-                                color: _colorTheme.primaryColor,
+                                color: Theme.of(context).colorScheme.primary,
                                 fontSize: 20.0,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -611,7 +611,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                           Text(
                             ' 0 ',
                             style: GoogleFonts.aBeeZee(
-                              color: _colorTheme.primaryColor,
+                              color: Theme.of(context).colorScheme.primary,
                               fontSize: 20.0,
                               fontWeight: FontWeight.bold,
                             ),
@@ -632,7 +632,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                           Text(
                             'Warnton auswählen',
                             style: GoogleFonts.aBeeZee(
-                              color: _colorTheme.primaryColor,
+                              color: Theme.of(context).colorScheme.primary,
                               fontSize: 25.0,
                               fontWeight: FontWeight.bold,
                             ),
@@ -648,7 +648,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                             hint: Text(
                               'Sound auswählen',
                               style: GoogleFonts.aBeeZee(
-                                color: _colorTheme.primaryColor,
+                                color: Theme.of(context).colorScheme.primary,
                                 fontSize: 25.0,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -683,7 +683,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                           Text(
                             'Lautstärke',
                             style: GoogleFonts.aBeeZee(
-                              color: _colorTheme.primaryColor,
+                              color: Theme.of(context).colorScheme.primary,
                               fontSize: 25.0,
                               fontWeight: FontWeight.bold,
                             ),
@@ -693,22 +693,22 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                             triggerMode: TooltipTriggerMode.tap,
                             decoration: BoxDecoration(
                               border: Border.all(
-                                color: _colorTheme.primaryColor,
+                                color: Theme.of(context).colorScheme.primary,
                                 style: BorderStyle.solid,
                               ),
-                              color: _colorTheme.backgroundMutedColor,
+                              color: Theme.of(context).colorScheme.tertiary,
                               borderRadius: BorderRadius.circular(10),
                             ),
                             preferBelow: true,
                             showDuration: const Duration(milliseconds: 4000),
                             textStyle: GoogleFonts.aBeeZee(
-                                color: _colorTheme.primaryColor,
+                                color: Theme.of(context).colorScheme.primary,
                                 fontSize: 20.0,
                                 fontWeight: FontWeight.bold),
                             message: 'Ändert die Lautstärke des Warntons',
                             child: Icon(
                               Icons.question_mark,
-                              color: _colorTheme.primaryColor,
+                              color: Theme.of(context).colorScheme.primary,
                             ),
                           )
                         ],
@@ -717,7 +717,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                         value: _soundVolume,
                         min: 0,
                         max: 1,
-                        activeColor: _colorTheme.primaryColor,
+                        activeColor: Theme.of(context).colorScheme.primary,
                         label: _soundVolume.toString(),
                         onChanged: (value) async {
                           final SharedPreferences prefs =
