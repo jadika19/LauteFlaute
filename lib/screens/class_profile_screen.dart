@@ -44,14 +44,9 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
     super.dispose();
   }
 
-  void ifClassIsNullCreateProbemessungClass() {
-    _class ??= const Class(
-        id: '0000', name: 'Probemessung', icon: 'school', decibelLevel: 70);
-  }
 
   @override
   void initState() {
-    ifClassIsNullCreateProbemessungClass();
     _currentSliderValue = _class!.decibelLevel;
     loadSoundPreference();
     loadYellowPercentage();
