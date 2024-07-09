@@ -735,7 +735,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                 ),
                 const SizedBox(height: 30),
                 RawMaterialButton(
-                  fillColor: _colorTheme.primaryColor,
+                  fillColor: _colorTheme.backgroundMutedColor,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
@@ -747,7 +747,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                   child: Text(
                     'App zurücksetzen',
                     style: GoogleFonts.aBeeZee(
-                      color: _colorTheme.highlightColor,
+                      color: _colorTheme.primaryColor,
                       fontSize: 20.0,
                       fontWeight: FontWeight.bold,
                     ),
@@ -763,7 +763,18 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
   }
 
   Future<void> _resetAppData() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    prefs.clear();
     await _databaseService.resetDatabase();
+    setState(() {
+      _darkMode = false;
+      _sound = false;
+      _lightsDelaySliderValue = 1;
+      _yellowPercentageSliderValue = 50;
+      _delayUntilWarningSoundInSeconds = 2;
+      _selectedSoundBite = 'gong';
+      _soundVolume = 1.0;
+    });
   }
 
   Future<void> _loadDarkMode() async {
