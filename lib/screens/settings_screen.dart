@@ -8,6 +8,7 @@ import 'package:laute_flaute/screens/start_screen.dart';
 import 'package:laute_flaute/services/database_service.dart';
 import 'package:laute_flaute/services/route_observer_provider.dart';
 import 'package:laute_flaute/utils/utils.dart';
+import 'package:laute_flaute/widgets/confirm_dialogue.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -743,7 +744,14 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                     horizontal: 50.0,
                     vertical: 10.0,
                   ),
-                  onPressed: _resetAppData,
+                  onPressed: () => CustomConfirmDialogue(
+                    "Zurücksetzen bestätigen",
+                    "Alle Einstellungen und Daten gehen verloren!",
+                    "Zurücksetzen",
+                    "Abbrechen",
+                    _resetAppData,
+                    context,
+                  ).buildDialogue(),
                   child: Text(
                     'App zurücksetzen',
                     style: GoogleFonts.aBeeZee(
