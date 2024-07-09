@@ -87,9 +87,13 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
         }
       },
       child: Scaffold(
+        backgroundColor: Theme.of(context).primaryColor,
           appBar: AppBar(
             leading: IconButton(
-              icon: Icon(Icons.arrow_back, color: _colorTheme.highlightColor),
+              icon: Icon(
+                Icons.arrow_back,
+                 color: Theme.of(context).appBarTheme.iconTheme?.color,
+                 ),
               onPressed: () async {
                 await _onBackPressed();
                 Navigator.pushReplacement(
@@ -102,17 +106,13 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
             ),
             title: Text(
               _class!.name,
-              style: GoogleFonts.aBeeZee(
-                color: _colorTheme.highlightColor,
-                fontSize: 30.0,
-                fontWeight: FontWeight.bold,
-              ),
+              style: Theme.of(context).appBarTheme.titleTextStyle,
             ),
             actions: [
               IconButton(
                 icon: Icon(
                   Icons.settings,
-                  color: _colorTheme.highlightColor,
+                  color: Theme.of(context).appBarTheme.iconTheme?.color,
                 ),
                 onPressed: () {
                   _navigateToSettingsScreen();
@@ -120,7 +120,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
               ),
             ],
             centerTitle: true,
-            backgroundColor: _colorTheme.primaryColor,
+            backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
           ),
           body: Column(
             children: [
@@ -135,13 +135,13 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
                             _navigateToHistoryScreen(context, _class);
                           },
                           elevation: 2.0,
-                          fillColor: Colors.grey,
+                          fillColor: Theme.of(context).colorScheme.tertiary,
                           padding: const EdgeInsets.all(15.0),
                           shape: const CircleBorder(),
-                          child: const Icon(
+                          child: Icon(
                             Icons.history,
                             size: 50.0,
-                            color: Colors.white,
+                            color: Theme.of(context).colorScheme.primary,
                           )),
                     ),
                   const Spacer(),
@@ -150,7 +150,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
                     child: IconButton(
                       icon: Icon(
                         _soundIsEnabled ? Icons.volume_up : Icons.volume_off,
-                        color: Colors.grey,
+                        color: Theme.of(context).colorScheme.primary,
                         size: 50.0,
                       ),
                       onPressed: () async {
@@ -196,9 +196,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
                       ),
                       Text(
                         '${_currentSliderValue.round()} db',
-                        style: Theme.of(context)
-                            .textTheme
-                            .headlineLarge, // muss aber noch gecheckt werden
+                        style: Theme.of(context).textTheme.bodyLarge,
                       ),
                     ],
                   ),

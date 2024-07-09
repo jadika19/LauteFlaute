@@ -9,6 +9,7 @@ class CustomGridItem extends StatelessWidget {
     required IconData iconData,
     required String gridItemText,
     void Function()? onTap,
+     this.textStyle,
   })  : _gridItemBackgroundColor = gridItemBackgroundColor,
         _gridItemIconColor = gridItemIconColor,
         _iconData = iconData,
@@ -20,6 +21,7 @@ class CustomGridItem extends StatelessWidget {
   final IconData _iconData;
   final String _gridItemText;
   final Function()? _onTab;
+  final TextStyle? textStyle;
 
   @override
   Widget build(BuildContext context) {
@@ -51,10 +53,7 @@ class CustomGridItem extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             _gridItemText,
-            style: GoogleFonts.aBeeZee(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-            ),
+            style: textStyle,
             textAlign: TextAlign.center,
           ),
         ],

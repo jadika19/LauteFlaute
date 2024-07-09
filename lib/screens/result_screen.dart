@@ -17,16 +17,13 @@ class ResultScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Theme.of(context).primaryColor,
       appBar: AppBar(
         leading: null,
         automaticallyImplyLeading: false,
         title: Text(
           'Ergebnis',
-          style: GoogleFonts.aBeeZee(
-            color: _colorTheme.highlightColor,
-            fontSize: 30.0,
-            fontWeight: FontWeight.bold,
-          ),
+          style: Theme.of(context).appBarTheme.titleTextStyle,
         ),
         centerTitle: true,
         actions: [
@@ -48,15 +45,12 @@ class ResultScreen extends StatelessWidget {
             ),
           ),
         ],
-        backgroundColor: _colorTheme.primaryColor,
+        backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
       ),
       body: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
         Text(
           'Total: ${_totalRecordingTime()}',
-          style: GoogleFonts.aBeeZee(
-            fontSize: 25.0,
-            fontWeight: FontWeight.bold,
-          ),
+          style: Theme.of(context).textTheme.bodyLarge,
         ),
         PieChartResult(_recording),
       ]),
@@ -128,6 +122,8 @@ class PieChartResult extends StatelessWidget {
       Colors.green,
     ];
 
+    final textStyle = Theme.of(context).textTheme.bodyMedium;
+
     return PieChart(
       dataMap: dataMap,
       animationDuration: const Duration(milliseconds: 800),
@@ -137,11 +133,11 @@ class PieChartResult extends StatelessWidget {
       initialAngleInDegree: 270,
       chartType: ChartType.disc,
       ringStrokeWidth: 32,
-      legendOptions: const LegendOptions(
+      legendOptions: LegendOptions(
         legendPosition: LegendPosition.top,
         showLegends: true,
         legendShape: BoxShape.rectangle,
-        legendTextStyle: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+        legendTextStyle: textStyle as TextStyle
       ),
       chartValuesOptions: const ChartValuesOptions(
           showChartValueBackground: true,

@@ -73,17 +73,13 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Theme.of(context).colorScheme.surface,
+      backgroundColor: Theme.of(context).primaryColor,
       appBar: AppBar(
         leading: null,
         automaticallyImplyLeading: false,
         title: Text(
           'Laute Flaute',
-          style: GoogleFonts.aBeeZee(
-            color: Theme.of(context).appBarTheme.foregroundColor,
-            fontSize: 30.0,
-            fontWeight: FontWeight.bold,
-          ),
+          style: Theme.of(context).appBarTheme.titleTextStyle,
         ),
         actions: [
           IconButton(
@@ -128,6 +124,7 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
                         iconData: Icons.mic,
                         gridItemText: 'Probe',
                         onTap: _navigateToTrialScreen,
+                        textStyle: Theme.of(context).textTheme.bodySmall,
                       );
                     } else if (index == classes.length + 1) {
                       return CustomGridItem(
@@ -135,7 +132,9 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
                           gridItemIconColor: Theme.of(context).colorScheme.secondary,
                           iconData: Icons.add,
                           gridItemText: 'Neue Klasse',
-                          onTap: _showAddClassDialog);
+                          onTap: _showAddClassDialog,
+                          textStyle: Theme.of(context).textTheme.bodySmall,
+                          );
                     } else {
                       final classToDisplay = classes[index - 1];
                       return GestureDetector(
@@ -159,7 +158,7 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
                                     ),
                                     width: double.infinity,
                                     decoration: BoxDecoration(
-                                      color: Theme.of(context).colorScheme.tertiary,
+                                      color: Theme.of(context).colorScheme.surface,
                                       borderRadius: BorderRadius.circular(16),
                                     ),
                                     child: Icon(
@@ -178,10 +177,7 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
                                 classToDisplay.name.length > 11
                                     ? '${classToDisplay.name.substring(0, 8)}...'
                                     : classToDisplay.name,
-                                style: GoogleFonts.aBeeZee(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                ),
+                                style: Theme.of(context).textTheme.bodySmall,
                                 textAlign: TextAlign.center,
                                 overflow: TextOverflow.ellipsis,
                               ),

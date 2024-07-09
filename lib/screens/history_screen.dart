@@ -36,11 +36,12 @@ class _HistoryScreenState extends State<HistoryScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Theme.of(context).primaryColor,
       appBar: AppBar(
         leading: IconButton(
           icon: Icon(
             Icons.arrow_back,
-            color: _colorTheme.highlightColor,
+            color: Theme.of(context).appBarTheme.iconTheme?.color,
           ),
           onPressed: () {
             Navigator.of(context).pop();
@@ -48,14 +49,10 @@ class _HistoryScreenState extends State<HistoryScreen> {
         ),
         title: Text(
           'Historie ${_class.name}',
-          style: GoogleFonts.aBeeZee(
-            color: _colorTheme.highlightColor,
-            fontSize: 30.0,
-            fontWeight: FontWeight.bold,
-          ),
+          style: Theme.of(context).appBarTheme.titleTextStyle,
         ),
         centerTitle: true,
-        backgroundColor: _colorTheme.primaryColor,
+        backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
       ),
       body: ScrollbarTheme(
         data: ScrollbarThemeData(
@@ -119,9 +116,10 @@ class _HistoryScreenState extends State<HistoryScreen> {
                           margin: const EdgeInsets.symmetric(
                               vertical: 4.0, horizontal: 8.0),
                           decoration: BoxDecoration(
-                            color: Colors.white,
+                            color: Theme.of(context).colorScheme.tertiary,
                             border: Border.all(
-                                color: _colorTheme.primaryColor, width: 2.0),
+                                color: Theme.of(context).colorScheme.primary,
+                                ),
                             borderRadius: BorderRadius.circular(8.0),
                             boxShadow: [
                               BoxShadow(
@@ -135,13 +133,13 @@ class _HistoryScreenState extends State<HistoryScreen> {
                           child: ListTile(
                             title: Text(
                               'Aufzeichnung vom ${formatDateTime(recording.recordStartTime)}',
-                              style: GoogleFonts.aBeeZee(
-                                color: _colorTheme.primaryColor,
-                                fontWeight: FontWeight.bold,
-                              ),
+                              style: Theme.of(context).textTheme.bodySmall
                             ),
                             subtitle:
-                                Text('dB: ${recording.decibelLevel.toInt()}'),
+                                Text(
+                                  'dB: ${recording.decibelLevel.toInt()}',
+                                  style: Theme.of(context).textTheme.labelSmall,
+                                  ),
                           ),
                         ),
                       ),

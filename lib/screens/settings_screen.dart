@@ -193,7 +193,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
           leading: IconButton(
             icon: Icon(
               Icons.arrow_back,
-              color: Theme.of(context).primaryColor,
+              color: Theme.of(context).appBarTheme.iconTheme?.color,
             ),
             onPressed: () {
               if (previousScreen == '/start_screen') {
@@ -216,14 +216,9 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
           ),
           title: Text(
             'Einstellungen',
-            style: GoogleFonts.aBeeZee(
-              color: Theme.of(context).colorScheme.secondary,
-              fontSize: 30.0,
-              fontWeight: FontWeight.bold,
-            ),
+            style: Theme.of(context).appBarTheme.titleTextStyle,
           ),
           centerTitle: true,
-          backgroundColor: Theme.of(context).colorScheme.primary,
         ),
         body: ListView(
           children: [

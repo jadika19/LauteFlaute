@@ -136,6 +136,7 @@ class _RecordScreenState extends State<RecordScreen> {
     circleSize = min(circleSize, maxWidth);
 
     return Scaffold(
+      backgroundColor: Theme.of(context).primaryColor,
       appBar: AppBar(
         leading: null,
         automaticallyImplyLeading: false,
@@ -159,15 +160,11 @@ class _RecordScreenState extends State<RecordScreen> {
         ],
         title: Text(
           'Messung beenden',
-          style: GoogleFonts.aBeeZee(
-            color: _colorTheme.highlightColor,
-            fontSize: fontSize,
-            fontWeight: FontWeight.bold,
-          ),
+          style: Theme.of(context).appBarTheme.titleTextStyle,
         ),
         centerTitle: true,
         toolbarHeight: appBarHeight,
-        backgroundColor: _colorTheme.primaryColor,
+        backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
       ),
       body: Row(
         children: [
