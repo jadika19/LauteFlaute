@@ -766,15 +766,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.clear();
     await _databaseService.resetDatabase();
-    setState(() {
-      _darkMode = false;
-      _sound = false;
-      _lightsDelaySliderValue = 1;
-      _yellowPercentageSliderValue = 50;
-      _delayUntilWarningSoundInSeconds = 2;
-      _selectedSoundBite = 'gong';
-      _soundVolume = 1.0;
-    });
+    initState();
   }
 
   Future<void> _loadDarkMode() async {
