@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:laute_flaute/features/classes/data/class_repository.dart';
 import 'package:laute_flaute/features/classes/domain/class.dart';
@@ -8,6 +10,7 @@ import 'package:laute_flaute/screens/start_screen.dart';
 import 'package:laute_flaute/services/route_observer_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:noise_meter/noise_meter.dart';
 
 class ClassProfileScreen extends StatefulWidget {
   const ClassProfileScreen({this.classData, super.key});
@@ -27,6 +30,9 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
   double _currentSliderValue = 0.0;
   bool _soundIsEnabled = false;
   double _yellowPercentage = 0.8;
+  StreamSubscription<NoiseReading>? _noiseSubscription;
+  NoiseMeter? noiseMeter;
+  double? _currentDecibel;
 
   @override
   void didChangeDependencies() {
@@ -37,6 +43,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
 
   @override
   void dispose() {
+    _noiseSubscription?.cancel();
     RouteObserverProvider.routeObserver.unsubscribe(this);
     super.dispose();
   }
@@ -62,7 +69,21 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
       await Permission.microphone.request();
 
   Future<void> start() async {
+    noiseMeter ??= NoiseMeter();
     if (!(await checkPermission())) await requestPermission();
+    _noiseSubscription =
+        noiseMeter?.noise.listen(updateCurrentDecibel, onError: onError);
+  }
+
+  void updateCurrentDecibel(NoiseReading? noiseReading) {
+    if (noiseReading == null) return;
+    setState(() {
+      _currentDecibel = noiseReading.meanDecibel;
+    });
+  }
+
+  void onError(Object error) {
+    _noiseSubscription?.cancel();
   }
 
   @override
@@ -182,6 +203,18 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: <Widget>[
                       const SizedBox(height: 40.0),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                        child: Text(
+                          'Aktueller Dezibelwert: ${_currentDecibel?.toStringAsFixed(2)} dB',
+                          style: const TextStyle(
+                            fontSize: 18.0,
+                            fontWeight: FontWeight.bold,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                      const SizedBox(height: 20.0),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 20.0),
                         child: SliderTheme(
