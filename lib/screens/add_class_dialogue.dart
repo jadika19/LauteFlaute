@@ -48,10 +48,13 @@ class _AddClassDialogState extends State<AddClassDialog> {
     );
 
     _icon = Icon(iconData);
-    _iconKey = iconList
-        .firstWhere((element) => element.values.first == iconData)
-        .keys
-        .first;
+    if(iconData == null){
+      _iconKey = 'schule';
+    }
+    else{
+      _iconKey = iconList.firstWhere((element) => element.values.first == iconData).keys.first;
+    }
+    
     setState(() {});
   }
 
