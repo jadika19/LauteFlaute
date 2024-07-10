@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:laute_flaute/features/classes/data/class_repository.dart';
 import 'package:laute_flaute/features/classes/domain/class.dart';
 import 'package:laute_flaute/utils/icon_map.dart';
-import 'package:laute_flaute/utils/utils.dart';
 import 'package:uuid/uuid.dart';
 import 'package:flutter_iconpicker/flutter_iconpicker.dart';
 
@@ -18,7 +16,6 @@ class _AddClassDialogState extends State<AddClassDialog> {
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
   final _iconController = TextEditingController();
-  final _colorTheme = CustomThemeColors();
 
   final ClassRepository _classRepository = ClassRepository();
   bool _isValid = false;
@@ -34,16 +31,14 @@ class _AddClassDialogState extends State<AddClassDialog> {
         for (var iconMap in iconList) iconMap.keys.first: iconMap.values.first
       },
       showTooltips: true,
-      iconColor: _colorTheme.primaryColor,
+      iconColor: Theme.of(context).colorScheme.primary,
       searchHintText: 'Icon suchen',
-      title: Text('Icon auswählen',
-          style: GoogleFonts.aBeeZee(
-              color: _colorTheme.primaryColor, fontSize: 24)),
+      title:
+          Text('Icon auswählen', style: Theme.of(context).textTheme.bodyLarge),
       noResultsText: 'Keine Icons gefunden für: ',
       closeChild: Text(
         'Zurück',
-        style:
-            GoogleFonts.aBeeZee(color: _colorTheme.primaryColor, fontSize: 16),
+        style: Theme.of(context).textTheme.labelMedium,
       ),
     );
     _icon = Icon(iconData);
@@ -73,8 +68,8 @@ class _AddClassDialogState extends State<AddClassDialog> {
 
       var uuid = const Uuid();
       final newID = uuid.v4();
-      await _classRepository.insertClass(
-          Class(id: newID, name: name, icon: _iconKey!, decibelLevel: 60));
+      await _classRepository.insertClass(Class(
+          id: newID, name: name, icon: _iconKey ?? 'schule', decibelLevel: 60));
 
       Navigator.pop(context, true);
     }
@@ -89,7 +84,7 @@ class _AddClassDialogState extends State<AddClassDialog> {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      backgroundColor: Colors.white,
+      backgroundColor: Theme.of(context).primaryColor,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(15),
       ),
@@ -101,11 +96,7 @@ class _AddClassDialogState extends State<AddClassDialog> {
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             Text(
               'Neue Klasse hinzufügen',
-              style: GoogleFonts.aBeeZee(
-                color: _colorTheme.primaryColor,
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-              ),
+              style: Theme.of(context).textTheme.bodyLarge,
             ),
             const SizedBox(height: 16),
             Row(
@@ -113,8 +104,8 @@ class _AddClassDialogState extends State<AddClassDialog> {
                 ElevatedButton(
                     onPressed: _pickIcon,
                     style: ElevatedButton.styleFrom(
-                      iconColor: _colorTheme.primaryColor,
-                      backgroundColor: _colorTheme.backgroundMutedColor,
+                      iconColor: Theme.of(context).colorScheme.primary,
+                      backgroundColor: Theme.of(context).colorScheme.tertiary,
                       shape: const RoundedRectangleBorder(
                         borderRadius: BorderRadius.all(Radius.circular(8)),
                       ),
@@ -127,13 +118,13 @@ class _AddClassDialogState extends State<AddClassDialog> {
                 const SizedBox(width: 8),
                 Flexible(
                   child: TextFormField(
+                    style: Theme.of(context).textTheme.bodyMedium,
                     controller: _nameController,
                     decoration: InputDecoration(
                       labelText: 'Klassenname',
-                      hintStyle: GoogleFonts.aBeeZee(
-                        color: _colorTheme.primaryColor,
-                      ),
+                      labelStyle: Theme.of(context).textTheme.labelSmall,
                       alignLabelWithHint: true,
+                      errorStyle: Theme.of(context).textTheme.labelLarge,
                     ),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
@@ -155,8 +146,8 @@ class _AddClassDialogState extends State<AddClassDialog> {
                 ElevatedButton(
                   style: FilledButton.styleFrom(
                     backgroundColor: _isValid
-                        ? _colorTheme.primaryColor
-                        : _colorTheme.backgroundMutedColor,
+                        ? Theme.of(context).colorScheme.primary
+                        : Theme.of(context).colorScheme.tertiary,
                     shape: const RoundedRectangleBorder(
                       borderRadius: BorderRadius.all(Radius.circular(8)),
                     ),
@@ -165,7 +156,9 @@ class _AddClassDialogState extends State<AddClassDialog> {
                   onPressed: _isValid ? _addClass : null,
                   child: Icon(
                     Icons.check,
-                    color: _isValid ? _colorTheme.highlightColor : Colors.black,
+                    color: _isValid
+                        ? Theme.of(context).colorScheme.secondary
+                        : Colors.black,
                   ),
                 ),
               ],

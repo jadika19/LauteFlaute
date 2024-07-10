@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:laute_flaute/features/classes/data/class_repository.dart';
 import 'package:laute_flaute/features/classes/domain/class.dart';
 import 'package:laute_flaute/screens/add_class_dialogue.dart';
@@ -7,7 +6,6 @@ import 'package:laute_flaute/screens/class_profile_screen.dart';
 import 'package:laute_flaute/screens/settings_screen.dart';
 import 'package:laute_flaute/services/route_observer_provider.dart';
 import 'package:laute_flaute/utils/icon_map.dart';
-import 'package:laute_flaute/utils/utils.dart';
 import 'package:laute_flaute/widgets/confirm_dialogue.dart';
 import 'package:laute_flaute/widgets/custom_grid_item.dart';
 
@@ -21,7 +19,6 @@ class StartScreen extends StatefulWidget {
 class _StartScreenState extends State<StartScreen> with RouteAware {
   static const routeName = "/start_screen";
   final ClassRepository _classRepository = ClassRepository();
-  final _colorTheme = CustomThemeColors();
 
   @override
   void didChangeDependencies() {
@@ -74,22 +71,19 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Theme.of(context).primaryColor,
       appBar: AppBar(
         leading: null,
         automaticallyImplyLeading: false,
         title: Text(
           'Laute Flaute',
-          style: GoogleFonts.aBeeZee(
-            color: _colorTheme.highlightColor,
-            fontSize: 30.0,
-            fontWeight: FontWeight.bold,
-          ),
+          style: Theme.of(context).appBarTheme.titleTextStyle,
         ),
         actions: [
           IconButton(
             icon: Icon(
               Icons.settings,
-              color: _colorTheme.highlightColor,
+              color: Theme.of(context).appBarTheme.iconTheme?.color,
             ),
             onPressed: () {
               _navigateToSettingsScreen();
@@ -97,7 +91,7 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
           ),
         ],
         centerTitle: true,
-        backgroundColor: _colorTheme.primaryColor,
+        backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
       ),
       body: Center(
         child: FutureBuilder<List<Class>>(
@@ -123,19 +117,26 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
                   itemBuilder: (context, index) {
                     if (index == 0) {
                       return CustomGridItem(
-                        gridItemBackgroundColor: _colorTheme.primaryColor,
-                        gridItemIconColor: _colorTheme.highlightColor,
+                        gridItemBackgroundColor:
+                            Theme.of(context).colorScheme.primary,
+                        gridItemIconColor:
+                            Theme.of(context).colorScheme.secondary,
                         iconData: Icons.mic,
                         gridItemText: 'Probe',
                         onTap: _navigateToTrialScreen,
+                        textStyle: Theme.of(context).textTheme.bodySmall,
                       );
                     } else if (index == classes.length + 1) {
                       return CustomGridItem(
-                          gridItemBackgroundColor: _colorTheme.primaryColor,
-                          gridItemIconColor: _colorTheme.highlightColor,
-                          iconData: Icons.add,
-                          gridItemText: 'Neue Klasse',
-                          onTap: _showAddClassDialog);
+                        gridItemBackgroundColor:
+                            Theme.of(context).colorScheme.primary,
+                        gridItemIconColor:
+                            Theme.of(context).colorScheme.secondary,
+                        iconData: Icons.add,
+                        gridItemText: 'Neue Klasse',
+                        onTap: _showAddClassDialog,
+                        textStyle: Theme.of(context).textTheme.bodySmall,
+                      );
                     } else {
                       final classToDisplay = classes[index - 1];
                       return GestureDetector(
@@ -159,13 +160,15 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
                                     ),
                                     width: double.infinity,
                                     decoration: BoxDecoration(
-                                      color: _colorTheme.backgroundMutedColor,
+                                      color:
+                                          Theme.of(context).colorScheme.surface,
                                       borderRadius: BorderRadius.circular(16),
                                     ),
                                     child: Icon(
                                       getIconDataFromKey(classToDisplay.icon),
                                       size: 60,
-                                      color: _colorTheme.primaryColor,
+                                      color:
+                                          Theme.of(context).colorScheme.primary,
                                     ),
                                   ),
                                 ],
@@ -178,10 +181,7 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
                                 classToDisplay.name.length > 11
                                     ? '${classToDisplay.name.substring(0, 8)}...'
                                     : classToDisplay.name,
-                                style: GoogleFonts.aBeeZee(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                ),
+                                style: Theme.of(context).textTheme.bodySmall,
                                 textAlign: TextAlign.center,
                                 overflow: TextOverflow.ellipsis,
                               ),

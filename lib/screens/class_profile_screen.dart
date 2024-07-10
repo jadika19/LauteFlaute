@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:laute_flaute/features/classes/data/class_repository.dart';
 import 'package:laute_flaute/features/classes/domain/class.dart';
 import 'package:laute_flaute/screens/history_screen.dart';
@@ -7,7 +6,6 @@ import 'package:laute_flaute/screens/record_screen.dart';
 import 'package:laute_flaute/screens/settings_screen.dart';
 import 'package:laute_flaute/screens/start_screen.dart';
 import 'package:laute_flaute/services/route_observer_provider.dart';
-import 'package:laute_flaute/utils/utils.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -24,7 +22,6 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
     with RouteAware {
   _ClassProfileScreenState(this._class);
   static const routeName = "/class_profile_screen";
-  final _colorTheme = CustomThemeColors();
   final _classRepository = ClassRepository();
   Class? _class;
   double _currentSliderValue = 0.0;
@@ -87,9 +84,13 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
         }
       },
       child: Scaffold(
+          backgroundColor: Theme.of(context).primaryColor,
           appBar: AppBar(
             leading: IconButton(
-              icon: Icon(Icons.arrow_back, color: _colorTheme.highlightColor),
+              icon: Icon(
+                Icons.arrow_back,
+                color: Theme.of(context).appBarTheme.iconTheme?.color,
+              ),
               onPressed: () async {
                 await _onBackPressed();
                 Navigator.pushReplacement(
@@ -102,17 +103,13 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
             ),
             title: Text(
               _class!.name,
-              style: GoogleFonts.aBeeZee(
-                color: _colorTheme.highlightColor,
-                fontSize: 30.0,
-                fontWeight: FontWeight.bold,
-              ),
+              style: Theme.of(context).appBarTheme.titleTextStyle,
             ),
             actions: [
               IconButton(
                 icon: Icon(
                   Icons.settings,
-                  color: _colorTheme.highlightColor,
+                  color: Theme.of(context).appBarTheme.iconTheme?.color,
                 ),
                 onPressed: () {
                   _navigateToSettingsScreen();
@@ -120,7 +117,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
               ),
             ],
             centerTitle: true,
-            backgroundColor: _colorTheme.primaryColor,
+            backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
           ),
           body: Column(
             children: [
@@ -138,20 +135,17 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
                                 _navigateToHistoryScreen(context, _class);
                               },
                               elevation: 2.0,
-                              fillColor: _colorTheme.backgroundMutedColor,
+                              fillColor: Theme.of(context).colorScheme.tertiary,
                               padding: const EdgeInsets.all(15.0),
                               shape: const CircleBorder(),
-                              child: Icon(Icons.history,
-                                  size: 50.0, color: _colorTheme.primaryColor)),
+                              child: Icon(
+                                Icons.history,
+                                size: 50.0,
+                                color: Theme.of(context).colorScheme.primary,
+                              )),
                         ),
-                        Text(
-                          'Historie',
-                          style: GoogleFonts.aBeeZee(
-                            color: _colorTheme.primaryColor,
-                            fontSize: 15.0,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
+                        Text('Historie',
+                            style: Theme.of(context).textTheme.bodySmall),
                       ],
                     ),
                   const Spacer(),
@@ -165,7 +159,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
                             _soundIsEnabled
                                 ? Icons.volume_up
                                 : Icons.volume_off,
-                            color: _colorTheme.primaryColor,
+                            color: Theme.of(context).colorScheme.primary,
                             size: 50.0,
                           ),
                           onPressed: () async {
@@ -193,7 +187,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
                         child: SliderTheme(
                           data: SliderTheme.of(context).copyWith(
                             trackShape: CustomColoredSliderTrackShape(
-                                _yellowPercentage),
+                                _yellowPercentage, context),
                             trackHeight: 17.0,
                             thumbColor: Colors.grey[400],
                             thumbShape: const RoundSliderThumbShape(
@@ -215,11 +209,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
                       ),
                       Text(
                         '${_currentSliderValue.round()} db',
-                        style: GoogleFonts.aBeeZee(
-                          color: _colorTheme.primaryColor,
-                          fontSize: 30.0,
-                          fontWeight: FontWeight.bold,
-                        ),
+                        style: Theme.of(context).textTheme.bodyLarge,
                       ),
                     ],
                   ),
@@ -232,23 +222,19 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
                       _navigateToRecordScreen(context, _class);
                     },
                     elevation: 2.0,
-                    fillColor: _colorTheme.primaryColor,
+                    fillColor: Theme.of(context).colorScheme.primary,
                     padding: const EdgeInsets.all(15.0),
                     shape: const CircleBorder(),
                     child: Icon(
                       Icons.mic,
                       size: 50.0,
-                      color: _colorTheme.highlightColor,
+                      color: Theme.of(context).colorScheme.secondary,
                     ),
                   ),
                   const SizedBox(height: 10.0),
                   Text(
                     'Messung starten',
-                    style: GoogleFonts.aBeeZee(
-                      color: _colorTheme.primaryColor,
-                      fontSize: 20.0,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: Theme.of(context).textTheme.bodyMedium,
                   ),
                   const SizedBox(height: 40.0),
                 ],
@@ -325,9 +311,9 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
 }
 
 class CustomColoredSliderTrackShape extends SliderTrackShape {
-  CustomColoredSliderTrackShape(this._yellowPercentage);
+  CustomColoredSliderTrackShape(this._yellowPercentage, this.context);
   final double _yellowPercentage;
-  final _colorTheme = CustomThemeColors();
+  final BuildContext context;
 
   @override
   void paint(
@@ -343,7 +329,7 @@ class CustomColoredSliderTrackShape extends SliderTrackShape {
     required TextDirection textDirection,
   }) {
     final Paint borderPaint = Paint()
-      ..color = _colorTheme.primaryColor
+      ..color = Theme.of(this.context).colorScheme.primary
       ..style = PaintingStyle.stroke
       ..strokeWidth = 8;
     final double trackWidth = parentBox.size.width;

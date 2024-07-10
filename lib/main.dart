@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:laute_flaute/services/route_observer_provider.dart';
 import 'package:flutter/services.dart';
+import 'package:laute_flaute/utils/utils.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'screens/start_screen.dart';
 
@@ -37,8 +38,8 @@ class _MainAppState extends State<MainApp> {
     return MaterialApp(
       title: 'Laute Flaute',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(),
-      darkTheme: ThemeData.dark(),
+      theme: lightTheme(),
+      darkTheme: darkTheme(),
       themeMode: _themeMode,
       home: const StartScreen(),
       navigatorObservers: [RouteObserverProvider.routeObserver],

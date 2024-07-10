@@ -1,75 +1,66 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:laute_flaute/features/classes/domain/class.dart';
 import 'package:laute_flaute/screens/class_profile_screen.dart';
-import 'package:laute_flaute/utils/utils.dart';
 import 'package:pie_chart/pie_chart.dart';
 import '../features/recordings/domain/recording.dart';
 
 class ResultScreen extends StatelessWidget {
-  ResultScreen(this._class, this._recording, this.previousScreen, {super.key});
+  const ResultScreen(this._class, this._recording, this.previousScreen,
+      {super.key});
 
   final Class _class;
   final Recording _recording;
   final String previousScreen;
-  final _colorTheme = CustomThemeColors();
 
   @override
   Widget build(BuildContext context) {
     return PopScope(
-      canPop: false,
-      onPopInvoked: (bool didPop) async {
-        if (didPop) {
-          return;
-        }
-        _navigateToContextScreen(context, _class, previousScreen);
-      },
-      child: Scaffold(
-        appBar: AppBar(
-          leading: null,
-          automaticallyImplyLeading: false,
-          title: Text(
-            'Ergebnis',
-            style: GoogleFonts.aBeeZee(
-              color: _colorTheme.highlightColor,
-              fontSize: 30.0,
-              fontWeight: FontWeight.bold,
+        canPop: false,
+        onPopInvoked: (bool didPop) async {
+          if (didPop) {
+            return;
+          }
+          _navigateToContextScreen(context, _class, previousScreen);
+        },
+        child: Scaffold(
+          backgroundColor: Theme.of(context).primaryColor,
+          appBar: AppBar(
+            leading: null,
+            automaticallyImplyLeading: false,
+            title: Text(
+              'Ergebnis',
+              style: Theme.of(context).appBarTheme.titleTextStyle,
             ),
-          ),
-          centerTitle: true,
-          actions: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(0.0, 0.0, 0.0, 4.0),
-              child: RawMaterialButton(
-                onPressed: () {
-                  _navigateToContextScreen(context, _class, previousScreen);
-                },
-                elevation: 2.0,
-                fillColor: Colors.red,
-                padding: const EdgeInsets.all(4.0),
-                shape: const CircleBorder(),
-                child: const Icon(
-                  Icons.close,
-                  color: Colors.white,
-                  size: 45.0,
+            centerTitle: true,
+            actions: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(0.0, 0.0, 0.0, 4.0),
+                child: RawMaterialButton(
+                  onPressed: () {
+                    _navigateToContextScreen(context, _class, previousScreen);
+                  },
+                  elevation: 2.0,
+                  fillColor: Colors.red,
+                  padding: const EdgeInsets.all(4.0),
+                  shape: const CircleBorder(),
+                  child: const Icon(
+                    Icons.close,
+                    color: Colors.white,
+                    size: 45.0,
+                  ),
                 ),
               ),
-            ),
-          ],
-          backgroundColor: _colorTheme.primaryColor,
-        ),
-        body: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-          Text(
-            'Total: ${_totalRecordingTime()}',
-            style: GoogleFonts.aBeeZee(
-              fontSize: 25.0,
-              fontWeight: FontWeight.bold,
-            ),
+            ],
+            backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
           ),
-          PieChartResult(_recording),
-        ]),
-      ),
-    );
+          body: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+            Text(
+              'Total: ${_totalRecordingTime()}',
+              style: Theme.of(context).textTheme.bodyLarge,
+            ),
+            PieChartResult(_recording),
+          ]),
+        ));
   }
 
   void _navigateToContextScreen(
@@ -81,7 +72,9 @@ class ResultScreen extends StatelessWidget {
       Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (context) => ClassProfileScreen(classData: _class,),
+          builder: (context) => ClassProfileScreen(
+            classData: _class,
+          ),
         ),
       );
     }
@@ -138,6 +131,8 @@ class PieChartResult extends StatelessWidget {
       Colors.green,
     ];
 
+    final textStyle = Theme.of(context).textTheme.bodyMedium;
+
     return PieChart(
       dataMap: dataMap,
       animationDuration: const Duration(milliseconds: 800),
@@ -147,12 +142,11 @@ class PieChartResult extends StatelessWidget {
       initialAngleInDegree: 270,
       chartType: ChartType.disc,
       ringStrokeWidth: 32,
-      legendOptions: const LegendOptions(
-        legendPosition: LegendPosition.top,
-        showLegends: true,
-        legendShape: BoxShape.rectangle,
-        legendTextStyle: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
-      ),
+      legendOptions: LegendOptions(
+          legendPosition: LegendPosition.top,
+          showLegends: true,
+          legendShape: BoxShape.rectangle,
+          legendTextStyle: textStyle as TextStyle),
       chartValuesOptions: const ChartValuesOptions(
           showChartValueBackground: true,
           showChartValues: true,
