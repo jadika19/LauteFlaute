@@ -134,7 +134,7 @@ class _RecordScreenState extends State<RecordScreen> {
     double screenWidth = MediaQuery.of(context).size.width;
     double appBarHeight = screenHeight * 0.08;
     double buttonSize = screenWidth * 0.15;
-    double circleSize = screenHeight * 0.275;
+    double circleSize = screenHeight * 0.265;
     double maxWidth = screenWidth * 0.55;
     circleSize = min(circleSize, maxWidth);
 
@@ -243,7 +243,7 @@ class _RecordScreenState extends State<RecordScreen> {
             children: [
               Column(
                 children: [
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 5),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
@@ -268,7 +268,7 @@ class _RecordScreenState extends State<RecordScreen> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 5),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
@@ -293,7 +293,7 @@ class _RecordScreenState extends State<RecordScreen> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 5),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
@@ -310,6 +310,19 @@ class _RecordScreenState extends State<RecordScreen> {
                       const SizedBox(width: 10),
                       Text(
                         formatDuration(recordedTimeOnGreen.elapsed),
+                        style: GoogleFonts.aBeeZee(
+                          color: _colorTheme.primaryColor,
+                          fontSize: 30.0,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        'Gesamtzeit: ${formatDuration(recordedTimeOnGreen.elapsed + recordedTimeOnYellow.elapsed + recordedTimeOnRed.elapsed)}',
                         style: GoogleFonts.aBeeZee(
                           color: _colorTheme.primaryColor,
                           fontSize: 30.0,
