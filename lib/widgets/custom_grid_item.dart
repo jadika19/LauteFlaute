@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class CustomGridItem extends StatelessWidget {
   const CustomGridItem({
@@ -9,7 +8,7 @@ class CustomGridItem extends StatelessWidget {
     required IconData iconData,
     required String gridItemText,
     void Function()? onTap,
-     this.textStyle,
+    this.textStyle,
   })  : _gridItemBackgroundColor = gridItemBackgroundColor,
         _gridItemIconColor = gridItemIconColor,
         _iconData = iconData,

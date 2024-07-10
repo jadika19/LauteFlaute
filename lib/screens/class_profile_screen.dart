@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:laute_flaute/features/classes/data/class_repository.dart';
 import 'package:laute_flaute/features/classes/domain/class.dart';
 import 'package:laute_flaute/screens/history_screen.dart';
@@ -7,7 +6,6 @@ import 'package:laute_flaute/screens/record_screen.dart';
 import 'package:laute_flaute/screens/settings_screen.dart';
 import 'package:laute_flaute/screens/start_screen.dart';
 import 'package:laute_flaute/services/route_observer_provider.dart';
-import 'package:laute_flaute/utils/utils.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -24,7 +22,6 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
     with RouteAware {
   _ClassProfileScreenState(this._class);
   static const routeName = "/class_profile_screen";
-  final _colorTheme = CustomThemeColors();
   final _classRepository = ClassRepository();
   Class? _class;
   double _currentSliderValue = 0.0;
@@ -87,13 +84,13 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
         }
       },
       child: Scaffold(
-        backgroundColor: Theme.of(context).primaryColor,
+          backgroundColor: Theme.of(context).primaryColor,
           appBar: AppBar(
             leading: IconButton(
               icon: Icon(
                 Icons.arrow_back,
-                 color: Theme.of(context).appBarTheme.iconTheme?.color,
-                 ),
+                color: Theme.of(context).appBarTheme.iconTheme?.color,
+              ),
               onPressed: () async {
                 await _onBackPressed();
                 Navigator.pushReplacement(
@@ -141,13 +138,14 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
                               fillColor: Theme.of(context).colorScheme.tertiary,
                               padding: const EdgeInsets.all(15.0),
                               shape: const CircleBorder(),
-                              child: Icon(Icons.history,
-                                  size: 50.0, color: Theme.of(context).colorScheme.primary,)),
+                              child: Icon(
+                                Icons.history,
+                                size: 50.0,
+                                color: Theme.of(context).colorScheme.primary,
+                              )),
                         ),
-                        Text(
-                          'Historie',
-                          style: Theme.of(context).textTheme.bodySmall
-                        ),
+                        Text('Historie',
+                            style: Theme.of(context).textTheme.bodySmall),
                       ],
                     ),
                   const Spacer(),

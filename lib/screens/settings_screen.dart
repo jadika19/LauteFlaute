@@ -28,7 +28,6 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
   final AudioPlayer audioPlayer = AudioPlayer();
   final String previousScreen;
   final Class? _class;
-  final _colorTheme = CustomThemeColors();
   bool _darkMode = false;
   bool _sound = false;
   double _lightsDelaySliderValue = 1;
@@ -243,7 +242,8 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                     Switch(
                       value: _darkMode,
                       activeColor: Theme.of(context).colorScheme.secondary,
-                      inactiveTrackColor: Theme.of(context).colorScheme.tertiary,
+                      inactiveTrackColor:
+                          Theme.of(context).colorScheme.tertiary,
                       thumbIcon: thumbIcon,
                       onChanged: (value) async {
                         final SharedPreferences prefs =
@@ -278,7 +278,8 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                     Switch(
                       value: _sound,
                       activeColor: Theme.of(context).colorScheme.secondary,
-                      inactiveTrackColor:Theme.of(context).colorScheme.tertiary,
+                      inactiveTrackColor:
+                          Theme.of(context).colorScheme.tertiary,
                       thumbIcon: thumbIcon,
                       onChanged: (value) async {
                         final SharedPreferences prefs =
@@ -357,7 +358,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                           Text(
                             '1',
                             style: GoogleFonts.aBeeZee(
-                                color:Theme.of(context).colorScheme.primary,
+                                color: Theme.of(context).colorScheme.primary,
                                 fontSize: 20.0,
                                 fontWeight: FontWeight.bold),
                           ),
@@ -458,7 +459,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                           Text(
                             '1',
                             style: GoogleFonts.aBeeZee(
-                                color:Theme.of(context).colorScheme.primary,
+                                color: Theme.of(context).colorScheme.primary,
                                 fontSize: 20.0,
                                 fontWeight: FontWeight.bold),
                           ),

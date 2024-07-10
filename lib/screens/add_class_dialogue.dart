@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:laute_flaute/features/classes/data/class_repository.dart';
 import 'package:laute_flaute/features/classes/domain/class.dart';
 import 'package:laute_flaute/utils/icon_map.dart';
-import 'package:laute_flaute/utils/utils.dart';
 import 'package:uuid/uuid.dart';
 import 'package:flutter_iconpicker/flutter_iconpicker.dart';
 
@@ -18,7 +16,6 @@ class _AddClassDialogState extends State<AddClassDialog> {
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
   final _iconController = TextEditingController();
-  //final _colorTheme = CustomThemeColors();
 
   final ClassRepository _classRepository = ClassRepository();
   bool _isValid = false;
@@ -36,20 +33,25 @@ class _AddClassDialogState extends State<AddClassDialog> {
       showTooltips: true,
       iconColor: Theme.of(context).colorScheme.primary,
       searchHintText: 'Icon suchen',
-      title: Text('Icon auswählen',
-          style: Theme.of(context).textTheme.bodyLarge),
+      title:
+          Text('Icon auswählen', style: Theme.of(context).textTheme.bodyLarge),
       noResultsText: 'Keine Icons gefunden für: ',
       closeChild: Text(
         'Zurück',
         style: Theme.of(context).textTheme.labelMedium,
       ),
     );
-
     _icon = Icon(iconData);
-    _iconKey = iconList
-        .firstWhere((element) => element.values.first == iconData)
-        .keys
-        .first;
+    if (iconData == null) {
+      _icon = const Icon(Icons.school);
+      _iconKey = 'schule';
+    } else {
+      _iconKey = iconList
+          .firstWhere((element) => element.values.first == iconData)
+          .keys
+          .first;
+    }
+
     setState(() {});
   }
 
@@ -66,8 +68,8 @@ class _AddClassDialogState extends State<AddClassDialog> {
 
       var uuid = const Uuid();
       final newID = uuid.v4();
-      await _classRepository.insertClass(Class(
-          id: newID, name: name, icon: _iconKey ?? 'school', decibelLevel: 60));
+      await _classRepository.insertClass(
+          Class(id: newID, name: name, icon: _iconKey!, decibelLevel: 60));
 
       Navigator.pop(context, true);
     }
@@ -152,7 +154,9 @@ class _AddClassDialogState extends State<AddClassDialog> {
                   onPressed: _isValid ? _addClass : null,
                   child: Icon(
                     Icons.check,
-                    color: _isValid ? Theme.of(context).colorScheme.secondary : Colors.black,
+                    color: _isValid
+                        ? Theme.of(context).colorScheme.secondary
+                        : Colors.black,
                   ),
                 ),
               ],

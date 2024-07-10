@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:laute_flaute/features/classes/data/class_repository.dart';
 import 'package:laute_flaute/features/classes/domain/class.dart';
 import 'package:laute_flaute/screens/add_class_dialogue.dart';
@@ -7,7 +6,6 @@ import 'package:laute_flaute/screens/class_profile_screen.dart';
 import 'package:laute_flaute/screens/settings_screen.dart';
 import 'package:laute_flaute/services/route_observer_provider.dart';
 import 'package:laute_flaute/utils/icon_map.dart';
-import 'package:laute_flaute/utils/utils.dart';
 import 'package:laute_flaute/widgets/confirm_dialogue.dart';
 import 'package:laute_flaute/widgets/custom_grid_item.dart';
 
@@ -21,7 +19,6 @@ class StartScreen extends StatefulWidget {
 class _StartScreenState extends State<StartScreen> with RouteAware {
   static const routeName = "/start_screen";
   final ClassRepository _classRepository = ClassRepository();
-  final _colorTheme = CustomThemeColors();
 
   @override
   void didChangeDependencies() {
@@ -120,8 +117,10 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
                   itemBuilder: (context, index) {
                     if (index == 0) {
                       return CustomGridItem(
-                        gridItemBackgroundColor: Theme.of(context).colorScheme.primary,
-                        gridItemIconColor: Theme.of(context).colorScheme.secondary,
+                        gridItemBackgroundColor:
+                            Theme.of(context).colorScheme.primary,
+                        gridItemIconColor:
+                            Theme.of(context).colorScheme.secondary,
                         iconData: Icons.mic,
                         gridItemText: 'Probe',
                         onTap: _navigateToTrialScreen,
@@ -129,13 +128,15 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
                       );
                     } else if (index == classes.length + 1) {
                       return CustomGridItem(
-                          gridItemBackgroundColor: Theme.of(context).colorScheme.primary,
-                          gridItemIconColor: Theme.of(context).colorScheme.secondary,
-                          iconData: Icons.add,
-                          gridItemText: 'Neue Klasse',
-                          onTap: _showAddClassDialog,
-                          textStyle: Theme.of(context).textTheme.bodySmall,
-                          );
+                        gridItemBackgroundColor:
+                            Theme.of(context).colorScheme.primary,
+                        gridItemIconColor:
+                            Theme.of(context).colorScheme.secondary,
+                        iconData: Icons.add,
+                        gridItemText: 'Neue Klasse',
+                        onTap: _showAddClassDialog,
+                        textStyle: Theme.of(context).textTheme.bodySmall,
+                      );
                     } else {
                       final classToDisplay = classes[index - 1];
                       return GestureDetector(
@@ -159,13 +160,15 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
                                     ),
                                     width: double.infinity,
                                     decoration: BoxDecoration(
-                                      color: Theme.of(context).colorScheme.surface,
+                                      color:
+                                          Theme.of(context).colorScheme.surface,
                                       borderRadius: BorderRadius.circular(16),
                                     ),
                                     child: Icon(
                                       getIconDataFromKey(classToDisplay.icon),
                                       size: 60,
-                                      color: Theme.of(context).colorScheme.primary,
+                                      color:
+                                          Theme.of(context).colorScheme.primary,
                                     ),
                                   ),
                                 ],
