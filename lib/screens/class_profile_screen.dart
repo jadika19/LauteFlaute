@@ -296,7 +296,10 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
     if (classToRecord != null &&
             classToRecord.decibelLevel == _currentSliderValue ||
         classToRecord!.name == 'Probemessung') {
-      return classToRecord;
+      return Class(decibelLevel: _currentSliderValue,
+        id: classToRecord.id,
+        name: classToRecord.name,
+        icon: classToRecord.icon);
     }
 
     final updatedClass = Class(
