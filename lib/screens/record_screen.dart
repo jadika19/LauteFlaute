@@ -14,7 +14,6 @@ import 'package:laute_flaute/features/recordings/data/recording_repository.dart'
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 import 'package:audioplayers/audioplayers.dart';
-import 'package:laute_flaute/widgets/confirm_dialogue.dart';
 
 class RecordScreen extends StatefulWidget {
   const RecordScreen(this._class, {super.key});
@@ -131,7 +130,6 @@ class _RecordScreenState extends State<RecordScreen> {
     double screenHeight = MediaQuery.of(context).size.height;
     double screenWidth = MediaQuery.of(context).size.width;
     double appBarHeight = screenHeight * 0.08;
-    double fontSize = screenHeight * 0.04;
     double buttonSize = screenWidth * 0.15;
     double circleSize = screenHeight * 0.275;
     double maxWidth = screenWidth * 0.55;
@@ -203,6 +201,7 @@ class _RecordScreenState extends State<RecordScreen> {
         );
       },
       child: Scaffold(
+        backgroundColor: Theme.of(context).primaryColor,
         appBar: AppBar(
           leading: null,
           automaticallyImplyLeading: false,
@@ -226,15 +225,11 @@ class _RecordScreenState extends State<RecordScreen> {
           ],
           title: Text(
             'Messung beenden',
-            style: GoogleFonts.aBeeZee(
-              color: _colorTheme.highlightColor,
-              fontSize: fontSize,
-              fontWeight: FontWeight.bold,
-            ),
+            style: Theme.of(context).appBarTheme.titleTextStyle,
           ),
           centerTitle: true,
           toolbarHeight: appBarHeight,
-          backgroundColor: _colorTheme.primaryColor,
+          backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
         ),
         body: SizedBox(
           width: MediaQuery.of(context)
