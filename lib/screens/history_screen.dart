@@ -102,9 +102,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                     children: [
                                       Text(
                                         'Aufzeichnung gelöscht',
-                                        style: GoogleFonts.aBeeZee(
-                                          color: _colorTheme.primaryColor,
-                                        ),
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodySmall,
                                       ),
                                     ],
                                   ),
@@ -123,11 +123,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                             children: <TextSpan>[
                                               TextSpan(
                                                   text: 'Rückgängig machen',
-                                                  style: GoogleFonts.aBeeZee(
-                                                    color: _colorTheme
-                                                        .primaryColor,
-                                                    fontWeight: FontWeight.bold,
-                                                  ),
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .bodyMedium,
                                                   recognizer:
                                                       TapGestureRecognizer()
                                                         ..onTap = () {
@@ -168,8 +166,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
                           decoration: BoxDecoration(
                             color: Theme.of(context).colorScheme.tertiary,
                             border: Border.all(
-                                color: Theme.of(context).colorScheme.primary,
-                                ),
+                              color: Theme.of(context).colorScheme.primary,
+                            ),
                             borderRadius: BorderRadius.circular(8.0),
                             boxShadow: [
                               BoxShadow(
@@ -182,14 +180,12 @@ class _HistoryScreenState extends State<HistoryScreen> {
                           ),
                           child: ListTile(
                             title: Text(
-                              'Aufzeichnung vom ${formatDateTime(recording.recordStartTime)}',
-                              style: Theme.of(context).textTheme.bodySmall
+                                'Aufzeichnung vom ${formatDateTime(recording.recordStartTime)}',
+                                style: Theme.of(context).textTheme.bodySmall),
+                            subtitle: Text(
+                              'dB: ${recording.decibelLevel.toInt()}',
+                              style: Theme.of(context).textTheme.labelSmall,
                             ),
-                            subtitle:
-                                Text(
-                                  'dB: ${recording.decibelLevel.toInt()}',
-                                  style: Theme.of(context).textTheme.labelSmall,
-                                  ),
                           ),
                         ),
                       ),
