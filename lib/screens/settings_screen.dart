@@ -774,7 +774,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
       _darkMode = false;
       _sound = false;
       _lightsDelaySliderValue = 1;
-      _yellowPercentageSliderValue = 50;
+      _yellowPercentageSliderValue = 80;
       _delayUntilWarningSoundInSeconds = 2;
       _selectedSoundBite = 'gong';
       _soundVolume = 1.0;
