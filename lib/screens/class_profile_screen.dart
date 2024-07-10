@@ -206,7 +206,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 20.0),
                         child: Text(
-                          'Aktueller Dezibelwert: ${_currentDecibel?.toStringAsFixed(2)} dB',
+                          'Aktueller Dezibelwert: ${_currentDecibel?.toStringAsFixed(0)} dB',
                           style: const TextStyle(
                             fontSize: 18.0,
                             fontWeight: FontWeight.bold,
