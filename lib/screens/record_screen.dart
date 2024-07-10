@@ -258,8 +258,8 @@ class _RecordScreenState extends State<RecordScreen> {
                     Text(
                       formatDuration(recordedTimeOnRed.elapsed),
                       style: GoogleFonts.aBeeZee(
-                        color: Colors.red,
-                        fontSize: 30.0,
+                        color: _colorTheme.primaryColor,
+                        fontSize: 25.0,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -283,8 +283,8 @@ class _RecordScreenState extends State<RecordScreen> {
                     Text(
                       formatDuration(recordedTimeOnYellow.elapsed),
                       style: GoogleFonts.aBeeZee(
-                        color: Colors.yellow,
-                        fontSize: 30.0,
+                        color: _colorTheme.primaryColor,
+                        fontSize: 25.0,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -308,8 +308,8 @@ class _RecordScreenState extends State<RecordScreen> {
                     Text(
                       formatDuration(recordedTimeOnGreen.elapsed),
                       style: GoogleFonts.aBeeZee(
-                        color: Colors.green,
-                        fontSize: 30.0,
+                        color: _colorTheme.primaryColor,
+                        fontSize: 25.0,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
