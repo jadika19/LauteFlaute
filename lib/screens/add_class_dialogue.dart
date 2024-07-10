@@ -46,12 +46,17 @@ class _AddClassDialogState extends State<AddClassDialog> {
             GoogleFonts.aBeeZee(color: _colorTheme.primaryColor, fontSize: 16),
       ),
     );
-
     _icon = Icon(iconData);
-    _iconKey = iconList
-        .firstWhere((element) => element.values.first == iconData)
-        .keys
-        .first;
+    if (iconData == null) {
+      _icon = const Icon(Icons.school);
+      _iconKey = 'schule';
+    } else {
+      _iconKey = iconList
+          .firstWhere((element) => element.values.first == iconData)
+          .keys
+          .first;
+    }
+
     setState(() {});
   }
 
@@ -68,8 +73,8 @@ class _AddClassDialogState extends State<AddClassDialog> {
 
       var uuid = const Uuid();
       final newID = uuid.v4();
-      await _classRepository.insertClass(Class(
-          id: newID, name: name, icon: _iconKey ?? 'school', decibelLevel: 60));
+      await _classRepository.insertClass(
+          Class(id: newID, name: name, icon: _iconKey!, decibelLevel: 60));
 
       Navigator.pop(context, true);
     }
