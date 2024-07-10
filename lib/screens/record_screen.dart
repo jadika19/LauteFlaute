@@ -14,6 +14,7 @@ import 'package:laute_flaute/features/recordings/data/recording_repository.dart'
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 import 'package:audioplayers/audioplayers.dart';
+import 'package:keep_screen_on/keep_screen_on.dart';
 
 class RecordScreen extends StatefulWidget {
   const RecordScreen(this._class, {super.key});
@@ -52,6 +53,7 @@ class _RecordScreenState extends State<RecordScreen> {
   void initState() {
     threshold = _class.decibelLevel;
     greenToYellowThreshold = threshold * yellowPercentage;
+    KeepScreenOn.turnOn();
     loadDelayUntilStateChangeValue();
     loadYellowPercentage();
     loadWarningSoundEnabled();
@@ -120,6 +122,7 @@ class _RecordScreenState extends State<RecordScreen> {
   }
 
   void stop() {
+    KeepScreenOn.turnOff();
     _noiseSubscription?.cancel();
     audioPlayer.stop();
     audioPlayer.dispose();
@@ -131,112 +134,115 @@ class _RecordScreenState extends State<RecordScreen> {
     double screenWidth = MediaQuery.of(context).size.width;
     double appBarHeight = screenHeight * 0.08;
     double buttonSize = screenWidth * 0.15;
-    double circleSize = screenHeight * 0.275;
+    double circleSize = screenHeight * 0.265;
     double maxWidth = screenWidth * 0.55;
     circleSize = min(circleSize, maxWidth);
 
     return PopScope(
-        canPop: false,
-        onPopInvoked: (bool didPop) async {
-          if (didPop) {
-            return;
-          }
-          showDialog(
-            context: context,
-            builder: (context) => AlertDialog(
-              title: Text(
-                'Messung beenden?',
-                style: GoogleFonts.aBeeZee(
-                  color: _colorTheme.primaryColor,
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                ),
+      canPop: false,
+      onPopInvoked: (bool didPop) async {
+        if (didPop) {
+          return;
+        }
+        showDialog(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: Text(
+              'Messung beenden?',
+              style: GoogleFonts.aBeeZee(
+                color: _colorTheme.primaryColor,
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
               ),
-              content: Text(
-                'Die Messung wird beendet und nicht gespeichert! Wollen Sie fortfahren?',
-                style: GoogleFonts.aBeeZee(),
-              ),
-              actions: [
-                ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: _colorTheme.primaryColor,
-                    shape: const RoundedRectangleBorder(
-                      borderRadius: BorderRadius.all(Radius.circular(8)),
-                    ),
-                    padding: const EdgeInsets.all(16),
-                  ),
-                  onPressed: () => Navigator.pop(context, false),
-                  child: Text(
-                    'Nein',
-                    style:
-                        GoogleFonts.aBeeZee(color: _colorTheme.highlightColor),
-                  ),
-                ),
-                ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: _colorTheme.backgroundMutedColor,
-                    shape: const RoundedRectangleBorder(
-                      borderRadius: BorderRadius.all(Radius.circular(8)),
-                    ),
-                    padding: const EdgeInsets.all(16),
-                  ),
-                  onPressed: () {
-                    stop();
-                    Navigator.popUntil(
-                        context, ModalRoute.withName("/start_screen"));
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) =>
-                            ClassProfileScreen(classData: _class),
-                      ),
-                    );
-                  },
-                  child: Text(
-                    'Ja',
-                    style: GoogleFonts.aBeeZee(color: _colorTheme.primaryColor),
-                  ),
-                ),
-              ],
             ),
-          );
-        },
-        child: Scaffold(
-          backgroundColor: Theme.of(context).primaryColor,
-          appBar: AppBar(
-            leading: null,
-            automaticallyImplyLeading: false,
+            content: Text(
+              'Die Messung wird beendet und nicht gespeichert! Wollen Sie fortfahren?',
+              style: GoogleFonts.aBeeZee(),
+            ),
             actions: [
-              RawMaterialButton(
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: _colorTheme.primaryColor,
+                  shape: const RoundedRectangleBorder(
+                    borderRadius: BorderRadius.all(Radius.circular(8)),
+                  ),
+                  padding: const EdgeInsets.all(16),
+                ),
+                onPressed: () => Navigator.pop(context, false),
+                child: Text(
+                  'Nein',
+                  style: GoogleFonts.aBeeZee(color: _colorTheme.highlightColor),
+                ),
+              ),
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: _colorTheme.backgroundMutedColor,
+                  shape: const RoundedRectangleBorder(
+                    borderRadius: BorderRadius.all(Radius.circular(8)),
+                  ),
+                  padding: const EdgeInsets.all(16),
+                ),
                 onPressed: () {
-                  saveRecording(_class);
+                  stop();
+                  Navigator.popUntil(
+                      context, ModalRoute.withName("/start_screen"));
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) =>
+                          ClassProfileScreen(classData: _class),
+                    ),
+                  );
                 },
-                constraints: BoxConstraints.tightFor(
-                    width: buttonSize, height: buttonSize),
-                elevation: 2.0,
-                fillColor: Colors.red,
-                padding: const EdgeInsets.all(5.0),
-                shape: const CircleBorder(),
-                child: const Icon(
-                  Icons.stop,
-                  color: Colors.white,
-                  size: 45.0,
+                child: Text(
+                  'Ja',
+                  style: GoogleFonts.aBeeZee(color: _colorTheme.primaryColor),
                 ),
               ),
             ],
-            title: Text(
-              'Messung beenden',
-              style: Theme.of(context).appBarTheme.titleTextStyle,
-            ),
-            centerTitle: true,
-            toolbarHeight: appBarHeight,
-            backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
           ),
-          body: Row(
+        );
+      },
+      child: Scaffold(
+        backgroundColor: Theme.of(context).primaryColor,
+        appBar: AppBar(
+          leading: null,
+          automaticallyImplyLeading: false,
+          actions: [
+            RawMaterialButton(
+              onPressed: () {
+                saveRecording(_class);
+              },
+              constraints: BoxConstraints.tightFor(
+                  width: buttonSize, height: buttonSize),
+              elevation: 2.0,
+              fillColor: Colors.red,
+              padding: const EdgeInsets.all(10.0),
+              shape: const CircleBorder(),
+              child: const Icon(
+                Icons.stop,
+                color: Colors.white,
+                size: 45.0,
+              ),
+            ),
+          ],
+          title: Text(
+            'Messung beenden',
+            style: Theme.of(context).appBarTheme.titleTextStyle,
+          ),
+          centerTitle: true,
+          toolbarHeight: appBarHeight,
+          backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
+        ),
+        body: SizedBox(
+          width: MediaQuery.of(context).size.width,
+          child: Stack(
+            alignment: Alignment.center,
             children: [
               Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 5),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
@@ -253,15 +259,11 @@ class _RecordScreenState extends State<RecordScreen> {
                       const SizedBox(width: 10),
                       Text(
                         formatDuration(recordedTimeOnRed.elapsed),
-                        style: GoogleFonts.aBeeZee(
-                          color: Colors.red,
-                          fontSize: 30.0,
-                          fontWeight: FontWeight.bold,
-                        ),
+                        style: Theme.of(context).textTheme.headlineMedium,
                       ),
                     ],
                   ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 5),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
@@ -278,15 +280,11 @@ class _RecordScreenState extends State<RecordScreen> {
                       const SizedBox(width: 10),
                       Text(
                         formatDuration(recordedTimeOnYellow.elapsed),
-                        style: GoogleFonts.aBeeZee(
-                          color: Colors.yellow,
-                          fontSize: 30.0,
-                          fontWeight: FontWeight.bold,
-                        ),
+                        style: Theme.of(context).textTheme.headlineMedium,
                       ),
                     ],
                   ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 5),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
@@ -303,50 +301,62 @@ class _RecordScreenState extends State<RecordScreen> {
                       const SizedBox(width: 10),
                       Text(
                         formatDuration(recordedTimeOnGreen.elapsed),
-                        style: GoogleFonts.aBeeZee(
-                          color: Colors.green,
-                          fontSize: 30.0,
-                          fontWeight: FontWeight.bold,
-                        ),
+                        style: Theme.of(context).textTheme.headlineMedium,
+                      ),
+                    ],
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        'Gesamtzeit: ${formatDuration(recordedTimeOnGreen.elapsed + recordedTimeOnYellow.elapsed + recordedTimeOnRed.elapsed)}',
+                        style: Theme.of(context).textTheme.headlineMedium,
                       ),
                     ],
                   ),
                 ],
               ),
-              Column(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(5.0),
-                    alignment: Alignment.centerRight,
-                    child: IconButton(
-                      icon: Icon(
-                        _warningSoundEnabled
-                            ? Icons.volume_up
-                            : Icons.volume_off,
-                        color: Theme.of(context).colorScheme.primary,
-                        size: 50.0,
-                      ),
-                      onPressed: () async {
-                        _warningSoundEnabled = !_warningSoundEnabled;
-                        final SharedPreferences prefs =
-                            await SharedPreferences.getInstance();
-                        prefs.setBool('warnton', _warningSoundEnabled);
-                        setState(() {});
-                      },
+              Positioned(
+                top: 0,
+                right: 0,
+                child: Container(
+                  padding: const EdgeInsets.all(5.0),
+                  alignment: Alignment.centerRight,
+                  child: IconButton(
+                    icon: Icon(
+                      _warningSoundEnabled ? Icons.volume_up : Icons.volume_off,
+                      color: _colorTheme.primaryColor,
+                      size: 50.0,
                     ),
+                    onPressed: () async {
+                      _warningSoundEnabled = !_warningSoundEnabled;
+                      final SharedPreferences prefs =
+                          await SharedPreferences.getInstance();
+                      prefs.setBool('warnton', _warningSoundEnabled);
+                      setState(() {});
+                    },
                   ),
-                ],
-              )
+                ),
+              ),
             ],
           ),
-        ));
+        ),
+      ),
+    );
   }
 
   Color getCircleColor(bool isRunning, Color color) {
     if (isRunning) {
       return color;
     } else {
-      return Colors.grey;
+      Color greyedColor = Colors.grey[300]!;
+      if (color == Colors.red) {
+        return Color.lerp(Colors.red[100], greyedColor, 0.5)!;
+      } else if (color == Colors.yellow) {
+        return Color.lerp(Colors.yellow[100], greyedColor, 0.5)!;
+      } else {
+        return Color.lerp(Colors.green[100], greyedColor, 0.5)!;
+      }
     }
   }
 
