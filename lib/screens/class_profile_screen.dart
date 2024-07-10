@@ -50,7 +50,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
 
   void ifClassIsNullCreateProbemessungClass() {
     _class ??= const Class(
-        id: '0000', name: 'Probemessung', icon: 'school', decibelLevel: 70);
+        id: '0000', name: 'Probemessung', icon: 'school', decibelLevel: 60);
   }
 
   @override
@@ -294,9 +294,15 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
 
   Class updateDezibelLevelForClass(Class? classToRecord) {
     if (classToRecord != null &&
-            classToRecord.decibelLevel == _currentSliderValue ||
-        classToRecord!.name == 'Probemessung') {
+        classToRecord.decibelLevel == _currentSliderValue) {
       return classToRecord;
+    }
+    if (classToRecord!.name == 'Probemessung') {
+      return Class(
+          decibelLevel: _currentSliderValue,
+          id: classToRecord.id,
+          name: classToRecord.name,
+          icon: classToRecord.icon);
     }
 
     final updatedClass = Class(
