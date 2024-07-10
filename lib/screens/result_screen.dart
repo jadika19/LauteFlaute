@@ -16,50 +16,59 @@ class ResultScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        leading: null,
-        automaticallyImplyLeading: false,
-        title: Text(
-          'Ergebnis',
-          style: GoogleFonts.aBeeZee(
-            color: _colorTheme.highlightColor,
-            fontSize: 30.0,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        centerTitle: true,
-        actions: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(0.0, 0.0, 0.0, 4.0),
-            child: RawMaterialButton(
-              onPressed: () {
-                _navigateToContextScreen(context, _class, previousScreen);
-              },
-              elevation: 2.0,
-              fillColor: Colors.red,
-              padding: const EdgeInsets.all(4.0),
-              shape: const CircleBorder(),
-              child: const Icon(
-                Icons.close,
-                color: Colors.white,
-                size: 45.0,
-              ),
+    return PopScope(
+      canPop: false,
+      onPopInvoked: (bool didPop) async {
+        if (didPop) {
+          return;
+        }
+        _navigateToContextScreen(context, _class, previousScreen);
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          leading: null,
+          automaticallyImplyLeading: false,
+          title: Text(
+            'Ergebnis',
+            style: GoogleFonts.aBeeZee(
+              color: _colorTheme.highlightColor,
+              fontSize: 30.0,
+              fontWeight: FontWeight.bold,
             ),
           ),
-        ],
-        backgroundColor: _colorTheme.primaryColor,
-      ),
-      body: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-        Text(
-          'Total: ${_totalRecordingTime()}',
-          style: GoogleFonts.aBeeZee(
-            fontSize: 25.0,
-            fontWeight: FontWeight.bold,
-          ),
+          centerTitle: true,
+          actions: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(0.0, 0.0, 0.0, 4.0),
+              child: RawMaterialButton(
+                onPressed: () {
+                  _navigateToContextScreen(context, _class, previousScreen);
+                },
+                elevation: 2.0,
+                fillColor: Colors.red,
+                padding: const EdgeInsets.all(4.0),
+                shape: const CircleBorder(),
+                child: const Icon(
+                  Icons.close,
+                  color: Colors.white,
+                  size: 45.0,
+                ),
+              ),
+            ),
+          ],
+          backgroundColor: _colorTheme.primaryColor,
         ),
-        PieChartResult(_recording),
-      ]),
+        body: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+          Text(
+            'Total: ${_totalRecordingTime()}',
+            style: GoogleFonts.aBeeZee(
+              fontSize: 25.0,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          PieChartResult(_recording),
+        ]),
+      ),
     );
   }
 
@@ -68,7 +77,8 @@ class ResultScreen extends StatelessWidget {
     if (previousScreen == "/history_screen") {
       Navigator.pop(context);
     } else if (previousScreen == "/record_screen") {
-      Navigator.pushReplacement(
+      Navigator.popUntil(context, ModalRoute.withName("/start_screen"));
+      Navigator.push(
         context,
         MaterialPageRoute(
           builder: (context) => ClassProfileScreen(classData: _class,),
