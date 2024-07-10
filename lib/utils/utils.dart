@@ -37,34 +37,39 @@ ThemeData lightTheme() {
             WidgetStateProperty.all(const Color.fromRGBO(189, 189, 189, 1)),
       ),
       textTheme: TextTheme(
-          headlineLarge: GoogleFonts.aBeeZee(
-            color: Colors.amberAccent,
-            fontSize: 30.0,
-            fontWeight: FontWeight.bold,
-          ),
-          bodyLarge: GoogleFonts.aBeeZee(
-            color: const Color.fromARGB(255, 17, 48, 101),
-            fontSize: 24.0,
-            fontWeight: FontWeight.bold,
-          ),
-          bodyMedium: GoogleFonts.aBeeZee(
-            color: const Color.fromARGB(255, 17, 48, 101),
-            fontSize: 20.0,
-            fontWeight: FontWeight.bold,
-          ),
-          bodySmall: GoogleFonts.aBeeZee(
-            color: const Color.fromARGB(255, 17, 48, 101),
-            fontSize: 16.0,
-            fontWeight: FontWeight.bold,
-          ),
-          labelSmall: GoogleFonts.aBeeZee(
-            color: const Color.fromARGB(255, 17, 48, 101),
-            fontSize: 15.0,
-          ),
-          labelMedium: GoogleFonts.aBeeZee(
-            color: const Color.fromARGB(255, 17, 48, 101),
-            fontSize: 16.0,
-          )));
+        headlineLarge: GoogleFonts.aBeeZee(
+          color: Colors.amberAccent,
+          fontSize: 30.0,
+          fontWeight: FontWeight.bold,
+        ),
+        bodyLarge: GoogleFonts.aBeeZee(
+          color: const Color.fromARGB(255, 17, 48, 101),
+          fontSize: 24.0,
+          fontWeight: FontWeight.bold,
+        ),
+        bodyMedium: GoogleFonts.aBeeZee(
+          color: const Color.fromARGB(255, 17, 48, 101),
+          fontSize: 20.0,
+          fontWeight: FontWeight.bold,
+        ),
+        bodySmall: GoogleFonts.aBeeZee(
+          color: const Color.fromARGB(255, 17, 48, 101),
+          fontSize: 16.0,
+          fontWeight: FontWeight.bold,
+        ),
+        labelSmall: GoogleFonts.aBeeZee(
+          color: const Color.fromARGB(255, 17, 48, 101),
+          fontSize: 15.0,
+        ),
+        labelMedium: GoogleFonts.aBeeZee(
+          color: const Color.fromARGB(255, 17, 48, 101),
+          fontSize: 16.0,
+        ),
+        labelLarge: GoogleFonts.aBeeZee(
+          color: const Color.fromRGBO(237, 11, 11, 1),
+          fontSize: 12.0,
+        ),
+      ));
 }
 
 ThemeData darkTheme() {
@@ -91,28 +96,33 @@ ThemeData darkTheme() {
       thumbColor: WidgetStateProperty.all(const Color.fromRGBO(195, 30, 30, 1)),
     ),
     textTheme: TextTheme(
-        bodyLarge: GoogleFonts.aBeeZee(
-          color: const Color.fromARGB(255, 148, 8, 3),
-          fontSize: 25.0,
-          fontWeight: FontWeight.bold,
-        ),
-        bodyMedium: GoogleFonts.aBeeZee(
-          color: const Color.fromARGB(255, 23, 170, 50),
-          fontSize: 20.0,
-          fontWeight: FontWeight.bold,
-        ),
-        bodySmall: GoogleFonts.aBeeZee(
-          color: const Color.fromARGB(255, 112, 9, 88),
-          fontSize: 16.0,
-          fontWeight: FontWeight.bold,
-        ),
-        labelSmall: GoogleFonts.aBeeZee(
-          color: const Color.fromRGBO(150, 147, 147, 1),
-          fontSize: 15.0,
-        ),
-        labelMedium: GoogleFonts.aBeeZee(
-          color: const Color.fromARGB(255, 17, 48, 101),
-          fontSize: 16.0,
-        )),
+      bodyLarge: GoogleFonts.aBeeZee(
+        color: const Color.fromARGB(255, 148, 8, 3),
+        fontSize: 25.0,
+        fontWeight: FontWeight.bold,
+      ),
+      bodyMedium: GoogleFonts.aBeeZee(
+        color: const Color.fromARGB(255, 23, 170, 50),
+        fontSize: 20.0,
+        fontWeight: FontWeight.bold,
+      ),
+      bodySmall: GoogleFonts.aBeeZee(
+        color: const Color.fromARGB(255, 112, 9, 88),
+        fontSize: 16.0,
+        fontWeight: FontWeight.bold,
+      ),
+      labelSmall: GoogleFonts.aBeeZee(
+        color: const Color.fromRGBO(150, 147, 147, 1),
+        fontSize: 15.0,
+      ),
+      labelMedium: GoogleFonts.aBeeZee(
+        color: const Color.fromARGB(255, 17, 48, 101),
+        fontSize: 16.0,
+      ),
+      labelLarge: GoogleFonts.aBeeZee(
+        color: const Color.fromRGBO(237, 11, 11, 1),
+        fontSize: 12.0,
+      ),
+    ),
   );
 }

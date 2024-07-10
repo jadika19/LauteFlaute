@@ -124,6 +124,7 @@ class _AddClassDialogState extends State<AddClassDialog> {
                       labelText: 'Klassenname',
                       labelStyle: Theme.of(context).textTheme.labelSmall,
                       alignLabelWithHint: true,
+                      errorStyle: Theme.of(context).textTheme.labelLarge,
                     ),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
