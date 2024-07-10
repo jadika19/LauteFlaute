@@ -217,7 +217,7 @@ class _RecordScreenState extends State<RecordScreen> {
                   width: buttonSize, height: buttonSize),
               elevation: 2.0,
               fillColor: Colors.red,
-              padding: const EdgeInsets.all(5.0),
+              padding: const EdgeInsets.all(10.0),
               shape: const CircleBorder(),
               child: const Icon(
                 Icons.stop,
@@ -235,13 +235,12 @@ class _RecordScreenState extends State<RecordScreen> {
           backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
         ),
         body: SizedBox(
-          width: MediaQuery.of(context)
-              .size
-              .width, // Setzt die Breite auf die Bildschirmbreite
+          width: MediaQuery.of(context).size.width,
           child: Stack(
             alignment: Alignment.center,
             children: [
               Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   const SizedBox(height: 5),
                   Row(
@@ -260,11 +259,7 @@ class _RecordScreenState extends State<RecordScreen> {
                       const SizedBox(width: 10),
                       Text(
                         formatDuration(recordedTimeOnRed.elapsed),
-                        style: GoogleFonts.aBeeZee(
-                          color: _colorTheme.primaryColor,
-                          fontSize: 30.0,
-                          fontWeight: FontWeight.bold,
-                        ),
+                        style: Theme.of(context).textTheme.headlineMedium,
                       ),
                     ],
                   ),
@@ -285,11 +280,7 @@ class _RecordScreenState extends State<RecordScreen> {
                       const SizedBox(width: 10),
                       Text(
                         formatDuration(recordedTimeOnYellow.elapsed),
-                        style: GoogleFonts.aBeeZee(
-                          color: _colorTheme.primaryColor,
-                          fontSize: 30.0,
-                          fontWeight: FontWeight.bold,
-                        ),
+                        style: Theme.of(context).textTheme.headlineMedium,
                       ),
                     ],
                   ),
@@ -310,11 +301,7 @@ class _RecordScreenState extends State<RecordScreen> {
                       const SizedBox(width: 10),
                       Text(
                         formatDuration(recordedTimeOnGreen.elapsed),
-                        style: GoogleFonts.aBeeZee(
-                          color: _colorTheme.primaryColor,
-                          fontSize: 30.0,
-                          fontWeight: FontWeight.bold,
-                        ),
+                        style: Theme.of(context).textTheme.headlineMedium,
                       ),
                     ],
                   ),
@@ -323,11 +310,7 @@ class _RecordScreenState extends State<RecordScreen> {
                     children: [
                       Text(
                         'Gesamtzeit: ${formatDuration(recordedTimeOnGreen.elapsed + recordedTimeOnYellow.elapsed + recordedTimeOnRed.elapsed)}',
-                        style: GoogleFonts.aBeeZee(
-                          color: _colorTheme.primaryColor,
-                          fontSize: 30.0,
-                          fontWeight: FontWeight.bold,
-                        ),
+                        style: Theme.of(context).textTheme.headlineMedium,
                       ),
                     ],
                   ),

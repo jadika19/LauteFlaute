@@ -42,6 +42,11 @@ ThemeData lightTheme() {
           fontSize: 30.0,
           fontWeight: FontWeight.bold,
         ),
+        headlineMedium: GoogleFonts.aBeeZee(
+          color: const Color.fromARGB(255, 17, 48, 101),
+          fontSize: 30.0,
+          fontWeight: FontWeight.bold,
+        ),
         bodyLarge: GoogleFonts.aBeeZee(
           color: const Color.fromARGB(255, 17, 48, 101),
           fontSize: 24.0,
@@ -96,6 +101,16 @@ ThemeData darkTheme() {
       thumbColor: WidgetStateProperty.all(const Color.fromRGBO(195, 30, 30, 1)),
     ),
     textTheme: TextTheme(
+      headlineLarge: GoogleFonts.aBeeZee(
+        color: const Color.fromARGB(255, 19, 215, 230),
+        fontSize: 30.0,
+        fontWeight: FontWeight.bold,
+      ),
+      headlineMedium: GoogleFonts.aBeeZee(
+        color: const Color.fromARGB(255, 19, 215, 230),
+        fontSize: 30.0,
+        fontWeight: FontWeight.bold,
+      ),
       bodyLarge: GoogleFonts.aBeeZee(
         color: const Color.fromARGB(255, 148, 8, 3),
         fontSize: 25.0,
