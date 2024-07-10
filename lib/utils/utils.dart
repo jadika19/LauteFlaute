@@ -42,7 +42,7 @@ ThemeData lightTheme() {
       ),
       bodyLarge: GoogleFonts.aBeeZee(
         color: const Color.fromARGB(255, 17, 48, 101),
-        fontSize: 25.0,
+        fontSize: 24.0,
         fontWeight: FontWeight.bold,
       ),
       bodyMedium: GoogleFonts.aBeeZee(
@@ -59,7 +59,10 @@ ThemeData lightTheme() {
         color: const Color.fromRGBO(150, 147, 147, 1),
         fontSize: 15.0,
       ),
-    )  
+      labelMedium: GoogleFonts.aBeeZee(
+        color: const Color.fromARGB(255, 17, 48, 101),
+        fontSize: 16.0,
+    ))
   );
 }
 
@@ -106,8 +109,11 @@ ThemeData darkTheme() {
       labelSmall: GoogleFonts.aBeeZee(
         color: const Color.fromRGBO(150, 147, 147, 1),
         fontSize: 15.0,
-      ),     
+      ),
+      labelMedium: GoogleFonts.aBeeZee(
+        color: const Color.fromARGB(255, 17, 48, 101),
+        fontSize: 16.0,
+      )
     ),
-    
   );
 }
