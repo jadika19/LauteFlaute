@@ -58,7 +58,7 @@ ThemeData lightTheme() {
             fontWeight: FontWeight.bold,
           ),
           labelSmall: GoogleFonts.aBeeZee(
-            color: const Color.fromRGBO(150, 147, 147, 1),
+            color: const Color.fromARGB(255, 17, 48, 101),
             fontSize: 15.0,
           ),
           labelMedium: GoogleFonts.aBeeZee(
@@ -87,6 +87,9 @@ ThemeData darkTheme() {
         )),
     buttonTheme: const ButtonThemeData(
         buttonColor: Colors.grey, textTheme: ButtonTextTheme.primary),
+    switchTheme: SwitchThemeData(
+      thumbColor: WidgetStateProperty.all(const Color.fromRGBO(195, 30, 30, 1)),
+    ),
     textTheme: TextTheme(
         bodyLarge: GoogleFonts.aBeeZee(
           color: const Color.fromARGB(255, 148, 8, 3),

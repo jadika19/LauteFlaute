@@ -118,10 +118,11 @@ class _AddClassDialogState extends State<AddClassDialog> {
                 const SizedBox(width: 8),
                 Flexible(
                   child: TextFormField(
+                    style: Theme.of(context).textTheme.bodyMedium,
                     controller: _nameController,
                     decoration: InputDecoration(
-                      hintText: 'Klassenname',
-                      hintStyle: Theme.of(context).textTheme.labelSmall,
+                      labelText: 'Klassenname',
+                      labelStyle: Theme.of(context).textTheme.labelSmall,
                       alignLabelWithHint: true,
                     ),
                     validator: (value) {
