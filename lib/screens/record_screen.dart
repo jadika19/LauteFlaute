@@ -14,6 +14,7 @@ import 'package:laute_flaute/features/recordings/data/recording_repository.dart'
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 import 'package:audioplayers/audioplayers.dart';
+import 'package:keep_screen_on/keep_screen_on.dart';
 
 class RecordScreen extends StatefulWidget {
   const RecordScreen(this._class, {super.key});
@@ -52,6 +53,7 @@ class _RecordScreenState extends State<RecordScreen> {
   void initState() {
     threshold = _class.decibelLevel;
     greenToYellowThreshold = threshold * yellowPercentage;
+    KeepScreenOn.turnOn();
     loadDelayUntilStateChangeValue();
     loadYellowPercentage();
     loadWarningSoundEnabled();
@@ -120,6 +122,7 @@ class _RecordScreenState extends State<RecordScreen> {
   }
 
   void stop() {
+    KeepScreenOn.turnOff();
     _noiseSubscription?.cancel();
     audioPlayer.stop();
     audioPlayer.dispose();
