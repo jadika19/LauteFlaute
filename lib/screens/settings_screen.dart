@@ -301,12 +301,16 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(
-                            'Verzögerung der Ampel',
-                            style: GoogleFonts.aBeeZee(
-                              color: Theme.of(context).colorScheme.primary,
-                              fontSize: 25.0,
-                              fontWeight: FontWeight.bold,
+                          Flexible(
+                            child: Text(
+                              'Verzögerung der Ampel',
+                              style: GoogleFonts.aBeeZee(
+                                color: Theme.of(context).colorScheme.primary,
+                                fontSize: 25.0,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              overflow: TextOverflow
+                                  .ellipsis, // Fügt "..." hinzu, wenn der Text gekürzt wird
                             ),
                           ),
                           const SizedBox(width: 5),
@@ -328,9 +332,21 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                                 fontWeight: FontWeight.bold),
                             message:
                                 'Ändert die Zeit, die vergehen muss, bis die Ampel die Farbe wechselt',
-                            child: Icon(
-                              Icons.question_mark,
-                              color: Theme.of(context).colorScheme.primary,
+                            child: Container(
+                              decoration: BoxDecoration(
+                                border: Border.all(
+                                  color: Theme.of(context).colorScheme.primary,
+                                  width: 2,
+                                ),
+                                shape: BoxShape.circle,
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.all(2),
+                                child: Icon(
+                                  Icons.question_mark,
+                                  color: Theme.of(context).colorScheme.primary,
+                                ),
+                              ),
                             ),
                           )
                         ],
@@ -429,9 +445,21 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                                 fontWeight: FontWeight.bold),
                             message:
                                 'Ändert die Zeit, die in Rot vergehen muss, bis der Warnton ertönt',
-                            child: Icon(
-                              Icons.question_mark,
-                              color: Theme.of(context).colorScheme.primary,
+                            child: Container(
+                              decoration: BoxDecoration(
+                                border: Border.all(
+                                  color: Theme.of(context).colorScheme.primary,
+                                  width: 2,
+                                ),
+                                shape: BoxShape.circle,
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.all(2),
+                                child: Icon(
+                                  Icons.question_mark,
+                                  color: Theme.of(context).colorScheme.primary,
+                                ),
+                              ),
                             ),
                           )
                         ],
@@ -530,9 +558,21 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                                 fontWeight: FontWeight.bold),
                             message:
                                 'Der Slider bestimmt den prozentualen Anteil des grünen Bereichs am grün-gelben Bereich',
-                            child: Icon(
-                              Icons.question_mark,
-                              color: Theme.of(context).colorScheme.primary,
+                            child: Container(
+                              decoration: BoxDecoration(
+                                border: Border.all(
+                                  color: Theme.of(context).colorScheme.primary,
+                                  width: 2,
+                                ),
+                                shape: BoxShape.circle,
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.all(2),
+                                child: Icon(
+                                  Icons.question_mark,
+                                  color: Theme.of(context).colorScheme.primary,
+                                ),
+                              ),
                             ),
                           )
                         ],
@@ -705,9 +745,21 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                                 fontSize: 20.0,
                                 fontWeight: FontWeight.bold),
                             message: 'Ändert die Lautstärke des Warntons',
-                            child: Icon(
-                              Icons.question_mark,
-                              color: Theme.of(context).colorScheme.primary,
+                            child: Container(
+                              decoration: BoxDecoration(
+                                border: Border.all(
+                                  color: Theme.of(context).colorScheme.primary,
+                                  width: 2,
+                                ),
+                                shape: BoxShape.circle,
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.all(2),
+                                child: Icon(
+                                  Icons.question_mark,
+                                  color: Theme.of(context).colorScheme.primary,
+                                ),
+                              ),
                             ),
                           )
                         ],
