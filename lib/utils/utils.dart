@@ -12,7 +12,7 @@ const customTheme = CustomThemeColors;
 ThemeData lightTheme() {
   return ThemeData(
     brightness: Brightness.light,
-    indicatorColor:const Color.fromARGB(255, 17, 48, 101),
+    indicatorColor:Colors.amberAccent,
     primaryColor: const Color.fromRGBO(255, 255, 255, 1),
     colorScheme: const ColorScheme.light(
       surface: Color.fromRGBO(238, 238, 238, 1),
