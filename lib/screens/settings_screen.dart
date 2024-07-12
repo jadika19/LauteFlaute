@@ -1,13 +1,11 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:laute_flaute/features/classes/domain/class.dart';
 import 'package:laute_flaute/main.dart';
 import 'package:laute_flaute/screens/class_profile_screen.dart';
 import 'package:laute_flaute/screens/start_screen.dart';
 import 'package:laute_flaute/services/database_service.dart';
 import 'package:laute_flaute/services/route_observer_provider.dart';
-import 'package:laute_flaute/utils/utils.dart';
 import 'package:laute_flaute/widgets/confirm_dialogue.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
