@@ -309,8 +309,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                                 fontSize: 25.0,
                                 fontWeight: FontWeight.bold,
                               ),
-                              overflow: TextOverflow
-                                  .ellipsis, // Fügt "..." hinzu, wenn der Text gekürzt wird
+                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
                           const SizedBox(width: 5),
@@ -418,12 +417,15 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(
-                            'Verzögerung des Tons',
-                            style: GoogleFonts.aBeeZee(
-                              color: Theme.of(context).colorScheme.primary,
-                              fontSize: 25.0,
-                              fontWeight: FontWeight.bold,
+                          Flexible(
+                            child: Text(
+                              'Verzögerung des Tons',
+                              style: GoogleFonts.aBeeZee(
+                                color: Theme.of(context).colorScheme.primary,
+                                fontSize: 25.0,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
                           const SizedBox(width: 5),
@@ -531,12 +533,15 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(
-                            'Anteil der Grünphase',
-                            style: GoogleFonts.aBeeZee(
-                              color: Theme.of(context).colorScheme.primary,
-                              fontSize: 25.0,
-                              fontWeight: FontWeight.bold,
+                          Flexible(
+                            child: Text(
+                              'Anteil der Grünphase',
+                              style: GoogleFonts.aBeeZee(
+                                color: Theme.of(context).colorScheme.primary,
+                                fontSize: 25.0,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
                           const SizedBox(width: 5),
@@ -668,12 +673,15 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
-                          Text(
-                            'Warnton auswählen',
-                            style: GoogleFonts.aBeeZee(
-                              color: Theme.of(context).colorScheme.primary,
-                              fontSize: 25.0,
-                              fontWeight: FontWeight.bold,
+                          Flexible(
+                            child: Text(
+                              'Warnton auswählen',
+                              style: GoogleFonts.aBeeZee(
+                                color: Theme.of(context).colorScheme.primary,
+                                fontSize: 25.0,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
                         ],
@@ -719,12 +727,15 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(
-                            'Lautstärke',
-                            style: GoogleFonts.aBeeZee(
-                              color: Theme.of(context).colorScheme.primary,
-                              fontSize: 25.0,
-                              fontWeight: FontWeight.bold,
+                          Flexible(
+                            child: Text(
+                              'Lautstärke',
+                              style: GoogleFonts.aBeeZee(
+                                color: Theme.of(context).colorScheme.primary,
+                                fontSize: 25.0,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
                           const SizedBox(width: 5),
