@@ -36,96 +36,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
   String _selectedSoundBite = 'gong';
   double _soundVolume = 1.0;
 
-  final List<DropdownMenuItem<String>> _soundBiteOptions = [
-    DropdownMenuItem(
-      value: 'gong',
-      child: Text(
-        'Gong',
-        style: GoogleFonts.aBeeZee(
-          color: CustomThemeColors().primaryColor,
-          fontSize: 20.0,
-          fontWeight: FontWeight.bold,
-        ),
-      ),
-    ),
-    DropdownMenuItem(
-      value: 'shhh',
-      child: Text(
-        'Shhh',
-        style: GoogleFonts.aBeeZee(
-          color: CustomThemeColors().primaryColor,
-          fontSize: 20.0,
-          fontWeight: FontWeight.bold,
-        ),
-      ),
-    ),
-    DropdownMenuItem(
-      value: 'help',
-      child: Text(
-        'Hilfe',
-        style: GoogleFonts.aBeeZee(
-          color: CustomThemeColors().primaryColor,
-          fontSize: 20.0,
-          fontWeight: FontWeight.bold,
-        ),
-      ),
-    ),
-    DropdownMenuItem(
-      value: 'spring',
-      child: Text(
-        'Feder',
-        style: GoogleFonts.aBeeZee(
-          color: CustomThemeColors().primaryColor,
-          fontSize: 20.0,
-          fontWeight: FontWeight.bold,
-        ),
-      ),
-    ),
-    DropdownMenuItem(
-      value: 'wehee',
-      child: Text(
-        'Wehee',
-        style: GoogleFonts.aBeeZee(
-          color: CustomThemeColors().primaryColor,
-          fontSize: 20.0,
-          fontWeight: FontWeight.bold,
-        ),
-      ),
-    ),
-    DropdownMenuItem(
-      value: 'beep',
-      child: Text(
-        'Beep',
-        style: GoogleFonts.aBeeZee(
-          color: CustomThemeColors().primaryColor,
-          fontSize: 20.0,
-          fontWeight: FontWeight.bold,
-        ),
-      ),
-    ),
-    DropdownMenuItem(
-      value: 'carHorn',
-      child: Text(
-        'Hupe',
-        style: GoogleFonts.aBeeZee(
-          color: CustomThemeColors().primaryColor,
-          fontSize: 20.0,
-          fontWeight: FontWeight.bold,
-        ),
-      ),
-    ),
-    DropdownMenuItem(
-      value: 'evilLaugh',
-      child: Text(
-        'Lachen',
-        style: GoogleFonts.aBeeZee(
-          color: CustomThemeColors().primaryColor,
-          fontSize: 20.0,
-          fontWeight: FontWeight.bold,
-        ),
-      ),
-    ),
-  ];
+  
 
   @override
   void initState() {
@@ -163,8 +74,70 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
     },
   );
 
+  List<DropdownMenuItem<String>> _buildSoundBiteOptions(BuildContext context) {
+    return [
+      DropdownMenuItem(
+        value: 'gong',
+        child: Text(
+          'Gong',
+          style: Theme.of(context).textTheme.headlineSmall,
+        ),
+      ),
+      DropdownMenuItem(
+        value: 'shhh',
+        child: Text(
+          'Shhh',
+          style: Theme.of(context).textTheme.headlineSmall,
+        ),
+      ),
+      DropdownMenuItem(
+        value: 'help',
+        child: Text(
+          'Hilfe',
+          style: Theme.of(context).textTheme.headlineSmall,
+        ),
+      ),
+      DropdownMenuItem(
+        value: 'spring',
+        child: Text(
+          'Feder',
+          style: Theme.of(context).textTheme.headlineSmall,
+        ),
+      ),
+      DropdownMenuItem(
+        value: 'wehee',
+        child: Text(
+          'Wehee',
+          style: Theme.of(context).textTheme.headlineSmall,
+        ),
+      ),
+      DropdownMenuItem(
+        value: 'beep',
+        child: Text(
+          'Beep',
+          style: Theme.of(context).textTheme.headlineSmall,
+        ),
+      ),
+      DropdownMenuItem(
+        value: 'carHorn',
+        child: Text(
+          'Hupe',
+          style: Theme.of(context).textTheme.headlineSmall,
+        ),
+      ),
+      DropdownMenuItem(
+        value: 'evilLaugh',
+        child: Text(
+          'Lachen',
+          style: Theme.of(context).textTheme.headlineSmall,
+        ),
+      ),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
+    final soundBiteOptions = _buildSoundBiteOptions(context);
     return PopScope(
       canPop: false,
       onPopInvoked: (bool didPop) async {
@@ -626,7 +599,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                               'Sound auswählen',
                               style: Theme.of(context).textTheme.bodyLarge,
                             ),
-                            items: _soundBiteOptions,
+                            items: soundBiteOptions,
                             onChanged: (value) async {
                               if (value != null) {
                                 final SharedPreferences prefs =
@@ -732,11 +705,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                   ).buildDialogue(),
                   child: Text(
                     'App zurücksetzen',
-                    style: GoogleFonts.aBeeZee(
-                      color: Theme.of(context).colorScheme.primary,
-                      fontSize: 20.0,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: Theme.of(context).textTheme.bodyMedium,
                   ),
                 ),
                 const SizedBox(height: 30),
