@@ -148,20 +148,16 @@ class _RecordScreenState extends State<RecordScreen> {
           builder: (context) => AlertDialog(
             title: Text(
               'Messung beenden?',
-              style: GoogleFonts.aBeeZee(
-                color: _colorTheme.primaryColor,
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-              ),
+              style: Theme.of(context).textTheme.headlineMedium,
             ),
             content: Text(
               'Die Messung wird beendet und nicht gespeichert! Wollen Sie fortfahren?',
-              style: GoogleFonts.aBeeZee(),
+              style: Theme.of(context).textTheme.displayMedium
             ),
             actions: [
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: _colorTheme.primaryColor,
+                  backgroundColor: Theme.of(context).colorScheme.primary,
                   shape: const RoundedRectangleBorder(
                     borderRadius: BorderRadius.all(Radius.circular(8)),
                   ),
@@ -170,12 +166,12 @@ class _RecordScreenState extends State<RecordScreen> {
                 onPressed: () => Navigator.pop(context, false),
                 child: Text(
                   'Nein',
-                  style: GoogleFonts.aBeeZee(color: _colorTheme.highlightColor),
+                  style: Theme.of(context).textTheme.displaySmall
                 ),
               ),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: _colorTheme.backgroundMutedColor,
+                  backgroundColor: Theme.of(context).colorScheme.tertiary,
                   shape: const RoundedRectangleBorder(
                     borderRadius: BorderRadius.all(Radius.circular(8)),
                   ),
@@ -195,7 +191,7 @@ class _RecordScreenState extends State<RecordScreen> {
                 },
                 child: Text(
                   'Ja',
-                  style: GoogleFonts.aBeeZee(color: _colorTheme.primaryColor),
+                  style: Theme.of(context).textTheme.displayMedium
                 ),
               ),
             ],

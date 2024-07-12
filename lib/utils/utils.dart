@@ -48,6 +48,11 @@ ThemeData lightTheme() {
         fontSize: 30.0,
         fontWeight: FontWeight.bold,
       ),
+      headlineSmall: GoogleFonts.aBeeZee(
+        color: const Color.fromARGB(255, 17, 48, 101),
+        fontSize: 20.0,
+        fontWeight: FontWeight.bold,
+      ),
       bodyLarge: GoogleFonts.aBeeZee(
         color: const Color.fromARGB(255, 17, 48, 101),
         fontSize: 24.0,
@@ -128,6 +133,11 @@ ThemeData darkTheme() {
       headlineMedium: GoogleFonts.aBeeZee(
         color: const Color.fromARGB(255, 97, 217, 226),
         fontSize: 24.0,
+        fontWeight: FontWeight.bold,
+      ),
+      headlineSmall: GoogleFonts.aBeeZee(
+        color: const Color.fromARGB(255, 97, 217, 226),
+        fontSize: 20.0,
         fontWeight: FontWeight.bold,
       ),
       bodyLarge: GoogleFonts.aBeeZee(

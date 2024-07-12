@@ -232,11 +232,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                     const SizedBox(width: 30),
                     Text(
                       "Dark Mode",
-                      style: GoogleFonts.aBeeZee(
-                        color: Theme.of(context).colorScheme.primary,
-                        fontSize: 25.0,
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: Theme.of(context).textTheme.bodyLarge
                     ),
                     const Spacer(),
                     Switch(
@@ -268,11 +264,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                     const SizedBox(width: 30),
                     Text(
                       "Warnton",
-                      style: GoogleFonts.aBeeZee(
-                        color: Theme.of(context).colorScheme.primary,
-                        fontSize: 25.0,
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: Theme.of(context).textTheme.bodyLarge
                     ),
                     const Spacer(),
                     Switch(
@@ -304,11 +296,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                           Flexible(
                             child: Text(
                               'Verzögerung der Ampel',
-                              style: GoogleFonts.aBeeZee(
-                                color: Theme.of(context).colorScheme.primary,
-                                fontSize: 25.0,
-                                fontWeight: FontWeight.bold,
-                              ),
+                              style: Theme.of(context).textTheme.bodyLarge,
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
@@ -325,10 +313,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                             ),
                             preferBelow: true,
                             showDuration: const Duration(milliseconds: 4000),
-                            textStyle: GoogleFonts.aBeeZee(
-                                color: Theme.of(context).colorScheme.primary,
-                                fontSize: 20.0,
-                                fontWeight: FontWeight.bold),
+                            textStyle: Theme.of(context).textTheme.headlineSmall,
                             message:
                                 'Ändert die Zeit, die vergehen muss, bis die Ampel die Farbe wechselt',
                             child: Container(
@@ -350,59 +335,49 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                           )
                         ],
                       ),
-                      Slider(
-                        value: _lightsDelaySliderValue,
-                        min: 1,
-                        max: 4,
-                        divisions: 3,
-                        activeColor: Theme.of(context).colorScheme.primary,
-                        label: _lightsDelaySliderValue.round().toString(),
-                        onChanged: (value) async {
-                          final SharedPreferences prefs =
-                              await SharedPreferences.getInstance();
-                          prefs.setDouble(
-                              'changeLightsAfterValue', value * 1000);
-                          setState(() {
-                            _lightsDelaySliderValue = value;
-                          });
-                        },
+                      SliderTheme(
+                        data: SliderTheme.of(context).copyWith(
+                          valueIndicatorTextStyle: Theme.of(context).textTheme.displaySmall,
+                        ),
+                        child: Slider(
+                          value: _lightsDelaySliderValue,
+                          min: 1,
+                          max: 4,
+                          divisions: 3,
+                          activeColor: Theme.of(context).colorScheme.primary,
+                          label: _lightsDelaySliderValue.round().toString(),
+                          onChanged: (value) async {
+                            final SharedPreferences prefs =
+                                await SharedPreferences.getInstance();
+                            prefs.setDouble(
+                                'changeLightsAfterValue', value * 1000);
+                            setState(() {
+                              _lightsDelaySliderValue = value;
+                            });
+                          },
+                        ),
                       ),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
                         children: [
                           Text(
                             '1',
-                            style: GoogleFonts.aBeeZee(
-                                color: Theme.of(context).colorScheme.primary,
-                                fontSize: 20.0,
-                                fontWeight: FontWeight.bold),
+                            style: Theme.of(context).textTheme.headlineSmall,
                           ),
                           const SizedBox(width: 1),
                           Text(
                             '2',
-                            style: GoogleFonts.aBeeZee(
-                              color: Theme.of(context).colorScheme.primary,
-                              fontSize: 20.0,
-                              fontWeight: FontWeight.bold,
-                            ),
+                            style: Theme.of(context).textTheme.headlineSmall,
                           ),
                           const SizedBox(width: 1),
                           Text(
                             '3',
-                            style: GoogleFonts.aBeeZee(
-                              color: Theme.of(context).colorScheme.primary,
-                              fontSize: 20.0,
-                              fontWeight: FontWeight.bold,
-                            ),
+                            style: Theme.of(context).textTheme.headlineSmall,
                           ),
                           const SizedBox(width: 1),
                           Text(
                             '4',
-                            style: GoogleFonts.aBeeZee(
-                              color: Theme.of(context).colorScheme.primary,
-                              fontSize: 20.0,
-                              fontWeight: FontWeight.bold,
-                            ),
+                            style:Theme.of(context).textTheme.headlineSmall,
                           ),
                         ],
                       ),
@@ -420,11 +395,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                           Flexible(
                             child: Text(
                               'Verzögerung des Tons',
-                              style: GoogleFonts.aBeeZee(
-                                color: Theme.of(context).colorScheme.primary,
-                                fontSize: 25.0,
-                                fontWeight: FontWeight.bold,
-                              ),
+                              style: Theme.of(context).textTheme.bodyLarge,
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
@@ -441,10 +412,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                             ),
                             preferBelow: true,
                             showDuration: const Duration(milliseconds: 4000),
-                            textStyle: GoogleFonts.aBeeZee(
-                                color: Theme.of(context).colorScheme.primary,
-                                fontSize: 20.0,
-                                fontWeight: FontWeight.bold),
+                            textStyle: Theme.of(context).textTheme.headlineSmall,
                             message:
                                 'Ändert die Zeit, die in Rot vergehen muss, bis der Warnton ertönt',
                             child: Container(
@@ -466,59 +434,50 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                           )
                         ],
                       ),
-                      Slider(
-                        value: _delayUntilWarningSoundInSeconds,
-                        min: 1,
-                        max: 4,
-                        divisions: 3,
-                        activeColor: Theme.of(context).colorScheme.primary,
-                        label:
-                            _delayUntilWarningSoundInSeconds.round().toString(),
-                        onChanged: (value) async {
-                          final SharedPreferences prefs =
-                              await SharedPreferences.getInstance();
-                          prefs.setDouble('warntonDelay', value);
-                          setState(() {
-                            _delayUntilWarningSoundInSeconds = value;
-                          });
-                        },
+                      SliderTheme(
+                        data: SliderTheme.of(context).copyWith(
+                          valueIndicatorColor: Colors.red, 
+                          valueIndicatorTextStyle: Theme.of(context).textTheme.displaySmall,
+                        ),
+                        child: Slider(
+                          value: _delayUntilWarningSoundInSeconds,
+                          min: 1,
+                          max: 4,
+                          divisions: 3,
+                          activeColor: Theme.of(context).colorScheme.primary,
+                          label:
+                              _delayUntilWarningSoundInSeconds.round().toString(),
+                          onChanged: (value) async {
+                            final SharedPreferences prefs =
+                                await SharedPreferences.getInstance();
+                            prefs.setDouble('warntonDelay', value);
+                            setState(() {
+                              _delayUntilWarningSoundInSeconds = value;
+                            });
+                          },
+                        ),
                       ),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
                         children: [
                           Text(
                             '1',
-                            style: GoogleFonts.aBeeZee(
-                                color: Theme.of(context).colorScheme.primary,
-                                fontSize: 20.0,
-                                fontWeight: FontWeight.bold),
+                            style: Theme.of(context).textTheme.headlineSmall,
                           ),
                           const SizedBox(width: 1),
                           Text(
                             '2',
-                            style: GoogleFonts.aBeeZee(
-                              color: Theme.of(context).colorScheme.primary,
-                              fontSize: 20.0,
-                              fontWeight: FontWeight.bold,
-                            ),
+                            style: Theme.of(context).textTheme.headlineSmall,
                           ),
                           const SizedBox(width: 1),
                           Text(
                             '3',
-                            style: GoogleFonts.aBeeZee(
-                              color: Theme.of(context).colorScheme.primary,
-                              fontSize: 20.0,
-                              fontWeight: FontWeight.bold,
-                            ),
+                            style: Theme.of(context).textTheme.headlineSmall,
                           ),
                           const SizedBox(width: 1),
                           Text(
                             '4',
-                            style: GoogleFonts.aBeeZee(
-                              color: Theme.of(context).colorScheme.primary,
-                              fontSize: 20.0,
-                              fontWeight: FontWeight.bold,
-                            ),
+                            style: Theme.of(context).textTheme.headlineSmall,
                           ),
                         ],
                       ),
@@ -536,11 +495,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                           Flexible(
                             child: Text(
                               'Anteil der Grünphase',
-                              style: GoogleFonts.aBeeZee(
-                                color: Theme.of(context).colorScheme.primary,
-                                fontSize: 25.0,
-                                fontWeight: FontWeight.bold,
-                              ),
+                              style: Theme.of(context).textTheme.bodyLarge,
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
@@ -557,10 +512,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                             ),
                             preferBelow: true,
                             showDuration: const Duration(milliseconds: 4000),
-                            textStyle: GoogleFonts.aBeeZee(
-                                color: Theme.of(context).colorScheme.primary,
-                                fontSize: 20.0,
-                                fontWeight: FontWeight.bold),
+                            textStyle: Theme.of(context).textTheme.headlineSmall,
                             message:
                                 'Der Slider bestimmt den prozentualen Anteil des grünen Bereichs am grün-gelben Bereich',
                             child: Container(
@@ -582,83 +534,65 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                           )
                         ],
                       ),
-                      Slider(
-                        value: _yellowPercentageSliderValue,
-                        min: 50,
-                        max: 100,
-                        divisions: 5,
-                        activeColor: Theme.of(context).colorScheme.primary,
-                        label: _yellowPercentageSliderValue.round().toString(),
-                        onChanged: (value) async {
-                          final SharedPreferences prefs =
-                              await SharedPreferences.getInstance();
-                          prefs.setDouble('yellowPercentage', value / 100);
-                          setState(() {
-                            _yellowPercentageSliderValue = value;
-                          });
-                        },
+                      SliderTheme(
+                        data: SliderTheme.of(context).copyWith(
+                          valueIndicatorTextStyle: Theme.of(context).textTheme.displaySmall
+                        ),
+                        child: Slider(
+                          value: _yellowPercentageSliderValue,
+                          min: 50,
+                          max: 100,
+                          divisions: 5,
+                          activeColor: Theme.of(context).colorScheme.primary,
+                          label: _yellowPercentageSliderValue.round().toString(),
+                          onChanged: (value) async {
+                            final SharedPreferences prefs = await SharedPreferences.getInstance();
+                            prefs.setDouble('yellowPercentage', value / 100);
+                            setState(() {
+                              _yellowPercentageSliderValue = value;
+                            });
+                          },
+                        ),
                       ),
+
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
                         children: [
                           Text(
                             '50',
-                            style: GoogleFonts.aBeeZee(
-                                color: Theme.of(context).colorScheme.primary,
-                                fontSize: 20.0,
-                                fontWeight: FontWeight.bold),
+                            style: Theme.of(context).textTheme.headlineSmall,
                           ),
                           Padding(
                             padding: const EdgeInsets.only(left: 5.0),
                             child: Text(
                               '60',
-                              style: GoogleFonts.aBeeZee(
-                                color: Theme.of(context).colorScheme.primary,
-                                fontSize: 20.0,
-                                fontWeight: FontWeight.bold,
-                              ),
+                              style: Theme.of(context).textTheme.headlineSmall,
                             ),
                           ),
                           Padding(
                             padding: const EdgeInsets.only(left: 5.0),
                             child: Text(
                               '70',
-                              style: GoogleFonts.aBeeZee(
-                                color: Theme.of(context).colorScheme.primary,
-                                fontSize: 20.0,
-                                fontWeight: FontWeight.bold,
-                              ),
+                              style: Theme.of(context).textTheme.headlineSmall,
                             ),
                           ),
                           Padding(
                             padding: const EdgeInsets.only(left: 5.0),
                             child: Text(
                               '80',
-                              style: GoogleFonts.aBeeZee(
-                                color: Theme.of(context).colorScheme.primary,
-                                fontSize: 20.0,
-                                fontWeight: FontWeight.bold,
-                              ),
+                              style: Theme.of(context).textTheme.headlineSmall,
                             ),
                           ),
                           Padding(
                             padding: const EdgeInsets.only(left: 5.0),
                             child: Text(
                               '90',
-                              style: GoogleFonts.aBeeZee(
-                                color: Theme.of(context).colorScheme.primary,
-                                fontSize: 20.0,
-                                fontWeight: FontWeight.bold,
-                              ),
+                              style: Theme.of(context).textTheme.headlineSmall,
                             ),
                           ),
                           Text(
                             '100',
-                            style: GoogleFonts.aBeeZee(
-                              color: Theme.of(context).colorScheme.primary,
-                              fontSize: 20.0,
-                              fontWeight: FontWeight.bold,
-                            ),
+                            style: Theme.of(context).textTheme.headlineSmall,
                           ),
                         ],
                       ),
@@ -676,11 +610,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                           Flexible(
                             child: Text(
                               'Warnton auswählen',
-                              style: GoogleFonts.aBeeZee(
-                                color: Theme.of(context).colorScheme.primary,
-                                fontSize: 25.0,
-                                fontWeight: FontWeight.bold,
-                              ),
+                              style: Theme.of(context).textTheme.bodyLarge,
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
@@ -694,11 +624,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                             value: _selectedSoundBite,
                             hint: Text(
                               'Sound auswählen',
-                              style: GoogleFonts.aBeeZee(
-                                color: Theme.of(context).colorScheme.primary,
-                                fontSize: 25.0,
-                                fontWeight: FontWeight.bold,
-                              ),
+                              style: Theme.of(context).textTheme.bodyLarge,
                             ),
                             items: _soundBiteOptions,
                             onChanged: (value) async {
@@ -730,11 +656,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                           Flexible(
                             child: Text(
                               'Lautstärke',
-                              style: GoogleFonts.aBeeZee(
-                                color: Theme.of(context).colorScheme.primary,
-                                fontSize: 25.0,
-                                fontWeight: FontWeight.bold,
-                              ),
+                              style: Theme.of(context).textTheme.bodyLarge,
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
@@ -751,10 +673,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                             ),
                             preferBelow: true,
                             showDuration: const Duration(milliseconds: 4000),
-                            textStyle: GoogleFonts.aBeeZee(
-                                color: Theme.of(context).colorScheme.primary,
-                                fontSize: 20.0,
-                                fontWeight: FontWeight.bold),
+                            textStyle: Theme.of(context).textTheme.headlineSmall,
                             message: 'Ändert die Lautstärke des Warntons',
                             child: Container(
                               decoration: BoxDecoration(
