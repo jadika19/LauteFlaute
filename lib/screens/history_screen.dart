@@ -147,7 +147,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                   ),
                                 ],
                               ),
-                              backgroundColor: _colorTheme.backgroundMutedColor,
+                              backgroundColor: Theme.of(context).colorScheme.tertiary,
                             ),
                           );
                         },
@@ -164,7 +164,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                           margin: const EdgeInsets.symmetric(
                               vertical: 4.0, horizontal: 8.0),
                           decoration: BoxDecoration(
-                            color: Theme.of(context).colorScheme.tertiary,
+                            color: Theme.of(context).primaryColor,
                             border: Border.all(
                               color: Theme.of(context).colorScheme.primary,
                             ),

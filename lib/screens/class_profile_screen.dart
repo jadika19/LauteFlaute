@@ -1,5 +1,4 @@
 import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:laute_flaute/features/classes/data/class_repository.dart';
 import 'package:laute_flaute/features/classes/domain/class.dart';
@@ -180,7 +179,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
                             _soundIsEnabled
                                 ? Icons.volume_up
                                 : Icons.volume_off,
-                            color: Theme.of(context).colorScheme.primary,
+                            color: Theme.of(context).iconTheme.color,
                             size: 50.0,
                           ),
                           onPressed: () async {

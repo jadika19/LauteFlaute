@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:math';
-
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:laute_flaute/features/classes/domain/class.dart';
@@ -259,7 +258,7 @@ class _RecordScreenState extends State<RecordScreen> {
                       const SizedBox(width: 10),
                       Text(
                         formatDuration(recordedTimeOnRed.elapsed),
-                        style: Theme.of(context).textTheme.headlineMedium,
+                        style: Theme.of(context).textTheme.bodyLarge,
                       ),
                     ],
                   ),
@@ -280,7 +279,7 @@ class _RecordScreenState extends State<RecordScreen> {
                       const SizedBox(width: 10),
                       Text(
                         formatDuration(recordedTimeOnYellow.elapsed),
-                        style: Theme.of(context).textTheme.headlineMedium,
+                        style: Theme.of(context).textTheme.bodyLarge,
                       ),
                     ],
                   ),
@@ -301,7 +300,7 @@ class _RecordScreenState extends State<RecordScreen> {
                       const SizedBox(width: 10),
                       Text(
                         formatDuration(recordedTimeOnGreen.elapsed),
-                        style: Theme.of(context).textTheme.headlineMedium,
+                        style: Theme.of(context).textTheme.bodyLarge,
                       ),
                     ],
                   ),
@@ -310,7 +309,7 @@ class _RecordScreenState extends State<RecordScreen> {
                     children: [
                       Text(
                         'Gesamtzeit: ${formatDuration(recordedTimeOnGreen.elapsed + recordedTimeOnYellow.elapsed + recordedTimeOnRed.elapsed)}',
-                        style: Theme.of(context).textTheme.headlineMedium,
+                        style: Theme.of(context).textTheme.bodyLarge,
                       ),
                     ],
                   ),
@@ -325,7 +324,7 @@ class _RecordScreenState extends State<RecordScreen> {
                   child: IconButton(
                     icon: Icon(
                       _warningSoundEnabled ? Icons.volume_up : Icons.volume_off,
-                      color: _colorTheme.primaryColor,
+                      color: Theme.of(context).iconTheme.color,
                       size: 50.0,
                     ),
                     onPressed: () async {

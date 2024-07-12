@@ -105,7 +105,7 @@ class _AddClassDialogState extends State<AddClassDialog> {
                     onPressed: _pickIcon,
                     style: ElevatedButton.styleFrom(
                       iconColor: Theme.of(context).colorScheme.primary,
-                      backgroundColor: Theme.of(context).colorScheme.tertiary,
+                      backgroundColor: Theme.of(context).colorScheme.surface,
                       shape: const RoundedRectangleBorder(
                         borderRadius: BorderRadius.all(Radius.circular(8)),
                       ),
@@ -147,7 +147,7 @@ class _AddClassDialogState extends State<AddClassDialog> {
                   style: FilledButton.styleFrom(
                     backgroundColor: _isValid
                         ? Theme.of(context).colorScheme.primary
-                        : Theme.of(context).colorScheme.tertiary,
+                        : Theme.of(context).indicatorColor,
                     shape: const RoundedRectangleBorder(
                       borderRadius: BorderRadius.all(Radius.circular(8)),
                     ),
@@ -157,8 +157,8 @@ class _AddClassDialogState extends State<AddClassDialog> {
                   child: Icon(
                     Icons.check,
                     color: _isValid
-                        ? Theme.of(context).colorScheme.secondary
-                        : Colors.black,
+                        ? Theme.of(context).indicatorColor
+                        : Colors.black
                   ),
                 ),
               ],

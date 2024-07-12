@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:laute_flaute/utils/utils.dart';
 
 class CustomConfirmDialogue {
   CustomConfirmDialogue(this.title, this.content, this.confirmText,
@@ -12,28 +10,22 @@ class CustomConfirmDialogue {
   final String cancelText;
   final Function() onConfirm;
 
-  final _colorTheme = CustomThemeColors();
-
   void buildDialogue() {
     showDialog(
         context: context,
         builder: (context) => AlertDialog(
               title: Text(
                 title,
-                style: GoogleFonts.aBeeZee(
-                  color: _colorTheme.primaryColor,
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: Theme.of(context).textTheme.headlineMedium,
               ),
               content: Text(
                 content,
-                style: GoogleFonts.aBeeZee(),
+                style: Theme.of(context).textTheme.bodySmall,
               ),
               actions: [
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: _colorTheme.primaryColor,
+                    backgroundColor: Theme.of(context).colorScheme.primary,
                     shape: const RoundedRectangleBorder(
                       borderRadius: BorderRadius.all(Radius.circular(8)),
                     ),
@@ -42,13 +34,12 @@ class CustomConfirmDialogue {
                   onPressed: () => Navigator.pop(context, false),
                   child: Text(
                     cancelText,
-                    style:
-                        GoogleFonts.aBeeZee(color: _colorTheme.highlightColor),
+                    style: Theme.of(context).textTheme.displaySmall,
                   ),
                 ),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: _colorTheme.backgroundMutedColor,
+                    backgroundColor: Theme.of(context).colorScheme.tertiary,
                     shape: const RoundedRectangleBorder(
                       borderRadius: BorderRadius.all(Radius.circular(8)),
                     ),
@@ -60,7 +51,7 @@ class CustomConfirmDialogue {
                   },
                   child: Text(
                     confirmText,
-                    style: GoogleFonts.aBeeZee(color: _colorTheme.primaryColor),
+                    style: Theme.of(context).textTheme.displayMedium,
                   ),
                 ),
               ],
