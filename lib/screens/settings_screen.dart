@@ -504,7 +504,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            'Anteil der Gelbphase',
+                            'Anteil der Grünphase',
                             style: GoogleFonts.aBeeZee(
                               color: Theme.of(context).colorScheme.primary,
                               fontSize: 25.0,
@@ -529,7 +529,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                                 fontSize: 20.0,
                                 fontWeight: FontWeight.bold),
                             message:
-                                'Prozentualer Anteil der Gelbphase an der Grünphase',
+                                'Der Slider bestimmt den prozentualen Anteil des grünen Bereichs am grün-gelben Bereich',
                             child: Icon(
                               Icons.question_mark,
                               color: Theme.of(context).colorScheme.primary,
@@ -566,7 +566,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                           Padding(
                             padding: const EdgeInsets.only(left: 5.0),
                             child: Text(
-                              '40',
+                              '60',
                               style: GoogleFonts.aBeeZee(
                                 color: Theme.of(context).colorScheme.primary,
                                 fontSize: 20.0,
@@ -577,7 +577,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                           Padding(
                             padding: const EdgeInsets.only(left: 5.0),
                             child: Text(
-                              '30',
+                              '70',
                               style: GoogleFonts.aBeeZee(
                                 color: Theme.of(context).colorScheme.primary,
                                 fontSize: 20.0,
@@ -588,7 +588,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                           Padding(
                             padding: const EdgeInsets.only(left: 5.0),
                             child: Text(
-                              '20',
+                              '80',
                               style: GoogleFonts.aBeeZee(
                                 color: Theme.of(context).colorScheme.primary,
                                 fontSize: 20.0,
@@ -599,7 +599,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                           Padding(
                             padding: const EdgeInsets.only(left: 5.0),
                             child: Text(
-                              '10',
+                              '90',
                               style: GoogleFonts.aBeeZee(
                                 color: Theme.of(context).colorScheme.primary,
                                 fontSize: 20.0,
@@ -608,7 +608,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                             ),
                           ),
                           Text(
-                            ' 0 ',
+                            '100',
                             style: GoogleFonts.aBeeZee(
                               color: Theme.of(context).colorScheme.primary,
                               fontSize: 20.0,

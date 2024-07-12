@@ -208,30 +208,30 @@ class _RecordScreenState extends State<RecordScreen> {
         appBar: AppBar(
           leading: null,
           automaticallyImplyLeading: false,
-          actions: [
-            RawMaterialButton(
-              onPressed: () {
-                saveRecording(_class);
-              },
-              constraints: BoxConstraints.tightFor(
-                  width: buttonSize, height: buttonSize),
-              elevation: 2.0,
-              fillColor: Colors.red,
-              padding: const EdgeInsets.all(10.0),
-              shape: const CircleBorder(),
-              child: const Icon(
-                Icons.stop,
-                color: Colors.white,
-                size: 45.0,
-              ),
-            ),
-          ],
           title: Text(
-            'Messung beenden',
+            'Messung',
             style: Theme.of(context).appBarTheme.titleTextStyle,
           ),
           centerTitle: true,
-          toolbarHeight: appBarHeight,
+          actions: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(0.0, 0.0, 0.0, 4.0),
+              child: RawMaterialButton(
+                onPressed: () {
+                  saveRecording(_class);
+                },
+                elevation: 2.0,
+                fillColor: Colors.red,
+                padding: const EdgeInsets.all(4.0),
+                shape: const CircleBorder(),
+                child: const Icon(
+                  Icons.stop,
+                  color: Colors.white,
+                  size: 45.0,
+                ),
+              ),
+            ),
+          ],
           backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
         ),
         body: SizedBox(
