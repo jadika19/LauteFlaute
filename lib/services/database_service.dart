@@ -1,3 +1,4 @@
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
 
@@ -38,6 +39,7 @@ class DatabaseService {
   }
 
   Future<Database> _initDatabase() async {
+    _initAppPreferences();
     final databasePath = await getDatabasesPath();
     final path = join(databasePath, 'laute_flaute_v3.db');
 
@@ -63,5 +65,18 @@ class DatabaseService {
     await db.execute(createClassTableSQL);
 
     await db.execute(createRecordingTableSQL);
+  }
+
+  Future<void> _initAppPreferences() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    if (prefs.containsKey('appInitialized')) return;
+    prefs.setBool('darkMode', false);
+    prefs.setBool('warnton', false);
+    prefs.setDouble('yellowPercentage', 0.8);
+    prefs.setString('selectedSoundBite', 'gong');
+    prefs.setDouble('changeLightsAfterValue', 1000);
+    prefs.setDouble('warntonDelay', 2);
+    prefs.setDouble('soundVolume', 1);
+    prefs.setBool('appInitialized', true);
   }
 }
