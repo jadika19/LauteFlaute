@@ -11,10 +11,12 @@ const customTheme = CustomThemeColors;
 
 ThemeData lightTheme() {
   return ThemeData(
+      shadowColor: const Color.fromARGB(255, 17, 48, 101),
       brightness: Brightness.light,
       indicatorColor: Colors.amberAccent,
       primaryColor: const Color.fromRGBO(255, 255, 255, 1),
       cardColor: const Color.fromARGB(255, 17, 48, 101),
+      highlightColor: Colors.amberAccent,
       colorScheme: const ColorScheme.light(
         surface: Color.fromRGBO(238, 238, 238, 1),
         primary: Color.fromARGB(255, 17, 48, 101),
@@ -31,7 +33,7 @@ ThemeData lightTheme() {
             fontWeight: FontWeight.bold,
           )),
       buttonTheme: const ButtonThemeData(
-        buttonColor: Colors.white,
+        buttonColor: Color.fromARGB(255, 17, 48, 101),
         textTheme: ButtonTextTheme.primary,
       ),
       switchTheme: SwitchThemeData(
@@ -97,12 +99,19 @@ ThemeData lightTheme() {
       ));
 }
 
+//Color.fromARGB(221, 218, 104, 104),
+//Color.fromARGB(255, 55, 144, 149),
+//Color.fromARGB(255, 203, 175, 72),
+//Color.fromARGB(221, 227, 72, 72),
+
 ThemeData darkTheme() {
   return ThemeData(
+    shadowColor: const Color.fromRGBO(139, 136, 136, 1),
     brightness: Brightness.dark,
     indicatorColor: Colors.amberAccent,
     primaryColor: const Color.fromARGB(255, 22, 22, 22),
     cardColor: const Color.fromARGB(255, 97, 217, 226),
+    highlightColor: const Color.fromARGB(255, 22, 22, 22),
     colorScheme: const ColorScheme.dark(
       surface: Color.fromARGB(255, 212, 217, 213),
       primary: Color.fromRGBO(66, 66, 66, 1),
@@ -178,7 +187,7 @@ ThemeData darkTheme() {
       ),
     ),
     iconTheme: const IconThemeData(
-      color: Color.fromRGBO(139, 136, 136, 1),
+      color: Color.fromARGB(255, 22, 22, 22),
     ),
   );
 }

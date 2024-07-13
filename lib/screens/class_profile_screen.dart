@@ -161,7 +161,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
                               child: Icon(
                                 Icons.history,
                                 size: 50.0,
-                                color: Theme.of(context).cardColor,
+                                color: Theme.of(context).cardColor
                               )),
                         ),
                         Text('Historie',
@@ -179,7 +179,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
                             _soundIsEnabled
                                 ? Icons.volume_up
                                 : Icons.volume_off,
-                            color: Theme.of(context).iconTheme.color,
+                            color: Theme.of(context).shadowColor,
                             size: 50.0,
                           ),
                           onPressed: () async {
@@ -260,7 +260,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
                     child: Icon(
                       Icons.mic,
                       size: 50.0,
-                      color: Theme.of(context).colorScheme.secondary,
+                      color: Theme.of(context).highlightColor,
                     ),
                   ),
                   const SizedBox(height: 10.0),

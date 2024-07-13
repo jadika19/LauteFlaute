@@ -104,7 +104,7 @@ class _AddClassDialogState extends State<AddClassDialog> {
                 ElevatedButton(
                     onPressed: _pickIcon,
                     style: ElevatedButton.styleFrom(
-                      iconColor: Theme.of(context).colorScheme.primary,
+                      iconColor: Theme.of(context).iconTheme.color,
                       backgroundColor: Theme.of(context).colorScheme.surface,
                       shape: const RoundedRectangleBorder(
                         borderRadius: BorderRadius.all(Radius.circular(8)),
