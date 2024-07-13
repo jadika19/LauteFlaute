@@ -31,7 +31,7 @@ class _AddClassDialogState extends State<AddClassDialog> {
         for (var iconMap in iconList) iconMap.keys.first: iconMap.values.first
       },
       showTooltips: true,
-      iconColor: Theme.of(context).colorScheme.primary,
+      iconColor: Theme.of(context).cardColor,
       searchHintText: 'Icon suchen',
       title:
           Text('Icon auswählen', style: Theme.of(context).textTheme.bodyLarge),
@@ -154,12 +154,10 @@ class _AddClassDialogState extends State<AddClassDialog> {
                     padding: const EdgeInsets.all(16),
                   ),
                   onPressed: _isValid ? _addClass : null,
-                  child: Icon(
-                    Icons.check,
-                    color: _isValid
-                        ? Theme.of(context).indicatorColor
-                        : Colors.black
-                  ),
+                  child: Icon(Icons.check,
+                      color: _isValid
+                          ? Theme.of(context).indicatorColor
+                          : Colors.black),
                 ),
               ],
             ),

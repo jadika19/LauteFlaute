@@ -128,8 +128,6 @@ class _RecordScreenState extends State<RecordScreen> {
   Widget build(BuildContext context) {
     double screenHeight = MediaQuery.of(context).size.height;
     double screenWidth = MediaQuery.of(context).size.width;
-    double appBarHeight = screenHeight * 0.08;
-    double buttonSize = screenWidth * 0.15;
     double circleSize = screenHeight * 0.265;
     double maxWidth = screenWidth * 0.55;
     circleSize = min(circleSize, maxWidth);
@@ -148,9 +146,8 @@ class _RecordScreenState extends State<RecordScreen> {
               style: Theme.of(context).textTheme.headlineMedium,
             ),
             content: Text(
-              'Die Messung wird beendet und nicht gespeichert! Wollen Sie fortfahren?',
-              style: Theme.of(context).textTheme.displayMedium
-            ),
+                'Die Messung wird beendet und nicht gespeichert! Wollen Sie fortfahren?',
+                style: Theme.of(context).textTheme.displayMedium),
             actions: [
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
@@ -161,10 +158,8 @@ class _RecordScreenState extends State<RecordScreen> {
                   padding: const EdgeInsets.all(16),
                 ),
                 onPressed: () => Navigator.pop(context, false),
-                child: Text(
-                  'Nein',
-                  style: Theme.of(context).textTheme.displaySmall
-                ),
+                child: Text('Nein',
+                    style: Theme.of(context).textTheme.displaySmall),
               ),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
@@ -186,10 +181,8 @@ class _RecordScreenState extends State<RecordScreen> {
                     ),
                   );
                 },
-                child: Text(
-                  'Ja',
-                  style: Theme.of(context).textTheme.displayMedium
-                ),
+                child: Text('Ja',
+                    style: Theme.of(context).textTheme.displayMedium),
               ),
             ],
           ),
