@@ -1,12 +1,9 @@
 import 'dart:async';
 import 'dart:math';
-
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:laute_flaute/features/classes/domain/class.dart';
 import 'package:laute_flaute/screens/class_profile_screen.dart';
 import 'package:laute_flaute/screens/result_screen.dart';
-import 'package:laute_flaute/utils/utils.dart';
 import 'package:noise_meter/noise_meter.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:laute_flaute/features/recordings/domain/recording.dart';
@@ -26,7 +23,6 @@ class RecordScreen extends StatefulWidget {
 
 class _RecordScreenState extends State<RecordScreen> {
   _RecordScreenState(this._class);
-  final _colorTheme = CustomThemeColors();
   final Class _class;
   final RecordingRepository _recordingRepository = RecordingRepository();
 
@@ -132,8 +128,6 @@ class _RecordScreenState extends State<RecordScreen> {
   Widget build(BuildContext context) {
     double screenHeight = MediaQuery.of(context).size.height;
     double screenWidth = MediaQuery.of(context).size.width;
-    double appBarHeight = screenHeight * 0.08;
-    double buttonSize = screenWidth * 0.15;
     double circleSize = screenHeight * 0.265;
     double maxWidth = screenWidth * 0.55;
     circleSize = min(circleSize, maxWidth);
@@ -149,34 +143,27 @@ class _RecordScreenState extends State<RecordScreen> {
           builder: (context) => AlertDialog(
             title: Text(
               'Messung beenden?',
-              style: GoogleFonts.aBeeZee(
-                color: _colorTheme.primaryColor,
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-              ),
+              style: Theme.of(context).textTheme.headlineMedium,
             ),
             content: Text(
-              'Die Messung wird beendet und nicht gespeichert! Wollen Sie fortfahren?',
-              style: GoogleFonts.aBeeZee(),
-            ),
+                'Die Messung wird beendet und nicht gespeichert! Wollen Sie fortfahren?',
+                style: Theme.of(context).textTheme.displayMedium),
             actions: [
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: _colorTheme.primaryColor,
+                  backgroundColor: Theme.of(context).colorScheme.primary,
                   shape: const RoundedRectangleBorder(
                     borderRadius: BorderRadius.all(Radius.circular(8)),
                   ),
                   padding: const EdgeInsets.all(16),
                 ),
                 onPressed: () => Navigator.pop(context, false),
-                child: Text(
-                  'Nein',
-                  style: GoogleFonts.aBeeZee(color: _colorTheme.highlightColor),
-                ),
+                child: Text('Nein',
+                    style: Theme.of(context).textTheme.displaySmall),
               ),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: _colorTheme.backgroundMutedColor,
+                  backgroundColor: Theme.of(context).colorScheme.tertiary,
                   shape: const RoundedRectangleBorder(
                     borderRadius: BorderRadius.all(Radius.circular(8)),
                   ),
@@ -194,10 +181,8 @@ class _RecordScreenState extends State<RecordScreen> {
                     ),
                   );
                 },
-                child: Text(
-                  'Ja',
-                  style: GoogleFonts.aBeeZee(color: _colorTheme.primaryColor),
-                ),
+                child: Text('Ja',
+                    style: Theme.of(context).textTheme.displayMedium),
               ),
             ],
           ),
@@ -259,7 +244,7 @@ class _RecordScreenState extends State<RecordScreen> {
                       const SizedBox(width: 10),
                       Text(
                         formatDuration(recordedTimeOnRed.elapsed),
-                        style: Theme.of(context).textTheme.headlineMedium,
+                        style: Theme.of(context).textTheme.bodyLarge,
                       ),
                     ],
                   ),
@@ -280,7 +265,7 @@ class _RecordScreenState extends State<RecordScreen> {
                       const SizedBox(width: 10),
                       Text(
                         formatDuration(recordedTimeOnYellow.elapsed),
-                        style: Theme.of(context).textTheme.headlineMedium,
+                        style: Theme.of(context).textTheme.bodyLarge,
                       ),
                     ],
                   ),
@@ -301,7 +286,7 @@ class _RecordScreenState extends State<RecordScreen> {
                       const SizedBox(width: 10),
                       Text(
                         formatDuration(recordedTimeOnGreen.elapsed),
-                        style: Theme.of(context).textTheme.headlineMedium,
+                        style: Theme.of(context).textTheme.bodyLarge,
                       ),
                     ],
                   ),
@@ -310,7 +295,7 @@ class _RecordScreenState extends State<RecordScreen> {
                     children: [
                       Text(
                         'Gesamtzeit: ${formatDuration(recordedTimeOnGreen.elapsed + recordedTimeOnYellow.elapsed + recordedTimeOnRed.elapsed)}',
-                        style: Theme.of(context).textTheme.headlineMedium,
+                        style: Theme.of(context).textTheme.bodyLarge,
                       ),
                     ],
                   ),
@@ -325,7 +310,7 @@ class _RecordScreenState extends State<RecordScreen> {
                   child: IconButton(
                     icon: Icon(
                       _warningSoundEnabled ? Icons.volume_up : Icons.volume_off,
-                      color: _colorTheme.primaryColor,
+                      color: Theme.of(context).shadowColor,
                       size: 50.0,
                     ),
                     onPressed: () async {

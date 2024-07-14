@@ -1,5 +1,4 @@
 import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:laute_flaute/features/classes/data/class_repository.dart';
 import 'package:laute_flaute/features/classes/domain/class.dart';
@@ -162,7 +161,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
                               child: Icon(
                                 Icons.history,
                                 size: 50.0,
-                                color: Theme.of(context).colorScheme.primary,
+                                color: Theme.of(context).cardColor
                               )),
                         ),
                         Text('Historie',
@@ -180,7 +179,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
                             _soundIsEnabled
                                 ? Icons.volume_up
                                 : Icons.volume_off,
-                            color: Theme.of(context).colorScheme.primary,
+                            color: Theme.of(context).shadowColor,
                             size: 50.0,
                           ),
                           onPressed: () async {
@@ -255,13 +254,13 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
                       _navigateToRecordScreen(context, _class);
                     },
                     elevation: 2.0,
-                    fillColor: Theme.of(context).colorScheme.primary,
+                    fillColor: Theme.of(context).cardColor,
                     padding: const EdgeInsets.all(15.0),
                     shape: const CircleBorder(),
                     child: Icon(
                       Icons.mic,
                       size: 50.0,
-                      color: Theme.of(context).colorScheme.secondary,
+                      color: Theme.of(context).highlightColor,
                     ),
                   ),
                   const SizedBox(height: 10.0),

@@ -117,10 +117,9 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
                   itemBuilder: (context, index) {
                     if (index == 0) {
                       return CustomGridItem(
-                        gridItemBackgroundColor:
-                            Theme.of(context).colorScheme.primary,
+                        gridItemBackgroundColor: Theme.of(context).cardColor,
                         gridItemIconColor:
-                            Theme.of(context).colorScheme.secondary,
+                            Theme.of(context).highlightColor,
                         iconData: Icons.mic,
                         gridItemText: 'Probe',
                         onTap: _navigateToTrialScreen,
@@ -128,10 +127,9 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
                       );
                     } else if (index == classes.length + 1) {
                       return CustomGridItem(
-                        gridItemBackgroundColor:
-                            Theme.of(context).colorScheme.primary,
+                        gridItemBackgroundColor: Theme.of(context).cardColor,
                         gridItemIconColor:
-                            Theme.of(context).colorScheme.secondary,
+                            Theme.of(context).highlightColor,
                         iconData: Icons.add,
                         gridItemText: 'Neue Klasse',
                         onTap: _showAddClassDialog,
@@ -168,7 +166,7 @@ class _StartScreenState extends State<StartScreen> with RouteAware {
                                       getIconDataFromKey(classToDisplay.icon),
                                       size: 60,
                                       color:
-                                          Theme.of(context).colorScheme.primary,
+                                          Theme.of(context).iconTheme.color,
                                     ),
                                   ),
                                 ],

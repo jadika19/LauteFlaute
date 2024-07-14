@@ -31,7 +31,7 @@ class _AddClassDialogState extends State<AddClassDialog> {
         for (var iconMap in iconList) iconMap.keys.first: iconMap.values.first
       },
       showTooltips: true,
-      iconColor: Theme.of(context).colorScheme.primary,
+      iconColor: Theme.of(context).cardColor,
       searchHintText: 'Icon suchen',
       title:
           Text('Icon auswählen', style: Theme.of(context).textTheme.bodyLarge),
@@ -104,8 +104,8 @@ class _AddClassDialogState extends State<AddClassDialog> {
                 ElevatedButton(
                     onPressed: _pickIcon,
                     style: ElevatedButton.styleFrom(
-                      iconColor: Theme.of(context).colorScheme.primary,
-                      backgroundColor: Theme.of(context).colorScheme.tertiary,
+                      iconColor: Theme.of(context).iconTheme.color,
+                      backgroundColor: Theme.of(context).colorScheme.surface,
                       shape: const RoundedRectangleBorder(
                         borderRadius: BorderRadius.all(Radius.circular(8)),
                       ),
@@ -147,19 +147,17 @@ class _AddClassDialogState extends State<AddClassDialog> {
                   style: FilledButton.styleFrom(
                     backgroundColor: _isValid
                         ? Theme.of(context).colorScheme.primary
-                        : Theme.of(context).colorScheme.tertiary,
+                        : Theme.of(context).indicatorColor,
                     shape: const RoundedRectangleBorder(
                       borderRadius: BorderRadius.all(Radius.circular(8)),
                     ),
                     padding: const EdgeInsets.all(16),
                   ),
                   onPressed: _isValid ? _addClass : null,
-                  child: Icon(
-                    Icons.check,
-                    color: _isValid
-                        ? Theme.of(context).colorScheme.secondary
-                        : Colors.black,
-                  ),
+                  child: Icon(Icons.check,
+                      color: _isValid
+                          ? Theme.of(context).indicatorColor
+                          : Colors.black),
                 ),
               ],
             ),
