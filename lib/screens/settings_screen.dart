@@ -34,8 +34,6 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
   String _selectedSoundBite = 'gong';
   double _soundVolume = 1.0;
 
-  
-
   @override
   void initState() {
     super.initState();
@@ -201,15 +199,17 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                 Row(
                   children: [
                     const SizedBox(width: 30),
-                    Text(
-                      "Dark Mode",
-                      style: Theme.of(context).textTheme.bodyLarge
-                    ),
+                    Text("Dark Mode",
+                        style: Theme.of(context).textTheme.bodyLarge),
                     const Spacer(),
                     Switch(
                       value: _darkMode,
-                      activeColor: Theme.of(context).switchTheme.thumbColor?.resolve({WidgetState.selected}),
-                      inactiveTrackColor: Theme.of(context).switchTheme.trackColor?.resolve({}),
+                      activeColor: Theme.of(context)
+                          .switchTheme
+                          .thumbColor
+                          ?.resolve({WidgetState.selected}),
+                      inactiveTrackColor:
+                          Theme.of(context).switchTheme.trackColor?.resolve({}),
                       thumbIcon: thumbIcon,
                       onChanged: (value) async {
                         final SharedPreferences prefs =
@@ -232,15 +232,17 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                 Row(
                   children: [
                     const SizedBox(width: 30),
-                    Text(
-                      "Warnton",
-                      style: Theme.of(context).textTheme.bodyLarge
-                    ),
+                    Text("Warnton",
+                        style: Theme.of(context).textTheme.bodyLarge),
                     const Spacer(),
                     Switch(
                       value: _sound,
-                      activeColor: Theme.of(context).switchTheme.thumbColor?.resolve({WidgetState.selected}),
-                      inactiveTrackColor: Theme.of(context).switchTheme.trackColor?.resolve({}),
+                      activeColor: Theme.of(context)
+                          .switchTheme
+                          .thumbColor
+                          ?.resolve({WidgetState.selected}),
+                      inactiveTrackColor:
+                          Theme.of(context).switchTheme.trackColor?.resolve({}),
                       thumbIcon: thumbIcon,
                       onChanged: (value) async {
                         final SharedPreferences prefs =
@@ -282,7 +284,8 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                             ),
                             preferBelow: true,
                             showDuration: const Duration(milliseconds: 4000),
-                            textStyle: Theme.of(context).textTheme.headlineSmall,
+                            textStyle:
+                                Theme.of(context).textTheme.headlineSmall,
                             message:
                                 'Ändert die Zeit, die vergehen muss, bis die Ampel die Farbe wechselt',
                             child: Container(
@@ -306,7 +309,8 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                       ),
                       SliderTheme(
                         data: SliderTheme.of(context).copyWith(
-                          valueIndicatorTextStyle: Theme.of(context).textTheme.displaySmall,
+                          valueIndicatorTextStyle:
+                              Theme.of(context).textTheme.displaySmall,
                         ),
                         child: Slider(
                           value: _lightsDelaySliderValue,
@@ -346,7 +350,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                           const SizedBox(width: 1),
                           Text(
                             '4',
-                            style:Theme.of(context).textTheme.headlineSmall,
+                            style: Theme.of(context).textTheme.headlineSmall,
                           ),
                         ],
                       ),
@@ -381,7 +385,8 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                             ),
                             preferBelow: true,
                             showDuration: const Duration(milliseconds: 4000),
-                            textStyle: Theme.of(context).textTheme.headlineSmall,
+                            textStyle:
+                                Theme.of(context).textTheme.headlineSmall,
                             message:
                                 'Ändert die Zeit, die in Rot vergehen muss, bis der Warnton ertönt',
                             child: Container(
@@ -405,8 +410,9 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                       ),
                       SliderTheme(
                         data: SliderTheme.of(context).copyWith(
-                          valueIndicatorColor: Colors.red, 
-                          valueIndicatorTextStyle: Theme.of(context).textTheme.displaySmall,
+                          valueIndicatorColor: Colors.red,
+                          valueIndicatorTextStyle:
+                              Theme.of(context).textTheme.displaySmall,
                         ),
                         child: Slider(
                           value: _delayUntilWarningSoundInSeconds,
@@ -414,8 +420,9 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                           max: 4,
                           divisions: 3,
                           activeColor: Theme.of(context).colorScheme.primary,
-                          label:
-                              _delayUntilWarningSoundInSeconds.round().toString(),
+                          label: _delayUntilWarningSoundInSeconds
+                              .round()
+                              .toString(),
                           onChanged: (value) async {
                             final SharedPreferences prefs =
                                 await SharedPreferences.getInstance();
@@ -481,7 +488,8 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                             ),
                             preferBelow: true,
                             showDuration: const Duration(milliseconds: 4000),
-                            textStyle: Theme.of(context).textTheme.headlineSmall,
+                            textStyle:
+                                Theme.of(context).textTheme.headlineSmall,
                             message:
                                 'Der Slider bestimmt den prozentualen Anteil des grünen Bereichs am grün-gelben Bereich',
                             child: Container(
@@ -505,17 +513,19 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                       ),
                       SliderTheme(
                         data: SliderTheme.of(context).copyWith(
-                          valueIndicatorTextStyle: Theme.of(context).textTheme.displaySmall
-                        ),
+                            valueIndicatorTextStyle:
+                                Theme.of(context).textTheme.displaySmall),
                         child: Slider(
                           value: _yellowPercentageSliderValue,
                           min: 50,
                           max: 100,
                           divisions: 5,
                           activeColor: Theme.of(context).colorScheme.primary,
-                          label: _yellowPercentageSliderValue.round().toString(),
+                          label:
+                              _yellowPercentageSliderValue.round().toString(),
                           onChanged: (value) async {
-                            final SharedPreferences prefs = await SharedPreferences.getInstance();
+                            final SharedPreferences prefs =
+                                await SharedPreferences.getInstance();
                             prefs.setDouble('yellowPercentage', value / 100);
                             setState(() {
                               _yellowPercentageSliderValue = value;
@@ -523,7 +533,6 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                           },
                         ),
                       ),
-
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
                         children: [
@@ -642,7 +651,8 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                             ),
                             preferBelow: true,
                             showDuration: const Duration(milliseconds: 4000),
-                            textStyle: Theme.of(context).textTheme.headlineSmall,
+                            textStyle:
+                                Theme.of(context).textTheme.headlineSmall,
                             message: 'Ändert die Lautstärke des Warntons',
                             child: Container(
                               decoration: BoxDecoration(
@@ -787,7 +797,3 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
     });
   }
 }
-
-//sound konfigurieren
-//slider für die sound lautstärke
-//slider für Zeit in Rot bis Sound 1-5 Sekunden Standard: 2 Sekunden

@@ -109,11 +109,6 @@ ThemeData lightTheme() {
       ));
 }
 
-//Color.fromARGB(221, 218, 104, 104),
-//Color.fromARGB(255, 55, 144, 149),
-//Color.fromARGB(255, 203, 175, 72),
-//Color.fromARGB(221, 227, 72, 72),
-
 ThemeData darkTheme() {
   return ThemeData(
     shadowColor: const Color.fromRGBO(139, 136, 136, 1),
