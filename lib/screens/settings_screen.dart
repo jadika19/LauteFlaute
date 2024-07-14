@@ -208,9 +208,8 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                     const Spacer(),
                     Switch(
                       value: _darkMode,
-                      activeColor: Theme.of(context).colorScheme.secondary,
-                      inactiveTrackColor:
-                          Theme.of(context).colorScheme.tertiary,
+                      activeColor: Theme.of(context).switchTheme.thumbColor?.resolve({WidgetState.selected}),
+                      inactiveTrackColor: Theme.of(context).switchTheme.trackColor?.resolve({}),
                       thumbIcon: thumbIcon,
                       onChanged: (value) async {
                         final SharedPreferences prefs =
@@ -240,9 +239,8 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                     const Spacer(),
                     Switch(
                       value: _sound,
-                      activeColor: Theme.of(context).colorScheme.secondary,
-                      inactiveTrackColor:
-                          Theme.of(context).colorScheme.tertiary,
+                      activeColor: Theme.of(context).switchTheme.thumbColor?.resolve({WidgetState.selected}),
+                      inactiveTrackColor: Theme.of(context).switchTheme.trackColor?.resolve({}),
                       thumbIcon: thumbIcon,
                       onChanged: (value) async {
                         final SharedPreferences prefs =
