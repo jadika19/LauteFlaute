@@ -125,7 +125,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                                   text: 'Rückgängig machen',
                                                   style: Theme.of(context)
                                                       .textTheme
-                                                      .bodyMedium,
+                                                      .bodySmall,
                                                   recognizer:
                                                       TapGestureRecognizer()
                                                         ..onTap = () {
@@ -147,7 +147,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                   ),
                                 ],
                               ),
-                              backgroundColor: Theme.of(context).colorScheme.tertiary,
+                              backgroundColor:
+                                  Theme.of(context).colorScheme.tertiary,
                             ),
                           );
                         },
@@ -183,7 +184,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                 'Aufzeichnung vom ${formatDateTime(recording.recordStartTime)}',
                                 style: Theme.of(context).textTheme.bodySmall),
                             subtitle: Text(
-                              'dB: ${recording.decibelLevel.toInt()}',
+                              'dB: ${recording.decibelLevel.toStringAsFixed(0)}',
                               style: Theme.of(context).textTheme.labelSmall,
                             ),
                           ),
