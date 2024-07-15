@@ -291,7 +291,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                             child: Container(
                               decoration: BoxDecoration(
                                 border: Border.all(
-                                  color: Theme.of(context).colorScheme.primary,
+                                  color: Theme.of(context).cardColor,
                                   width: 2,
                                 ),
                                 shape: BoxShape.circle,
@@ -300,7 +300,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                                 padding: const EdgeInsets.all(2),
                                 child: Icon(
                                   Icons.question_mark,
-                                  color: Theme.of(context).colorScheme.primary,
+                                  color: Theme.of(context).cardColor,
                                 ),
                               ),
                             ),
@@ -334,22 +334,22 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
                         children: [
                           Text(
-                            '1',
+                            '1s',
                             style: Theme.of(context).textTheme.headlineSmall,
                           ),
                           const SizedBox(width: 1),
                           Text(
-                            '2',
+                            '2s',
                             style: Theme.of(context).textTheme.headlineSmall,
                           ),
                           const SizedBox(width: 1),
                           Text(
-                            '3',
+                            '3s',
                             style: Theme.of(context).textTheme.headlineSmall,
                           ),
                           const SizedBox(width: 1),
                           Text(
-                            '4',
+                            '4s',
                             style: Theme.of(context).textTheme.headlineSmall,
                           ),
                         ],
@@ -392,7 +392,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                             child: Container(
                               decoration: BoxDecoration(
                                 border: Border.all(
-                                  color: Theme.of(context).colorScheme.primary,
+                                  color: Theme.of(context).cardColor,
                                   width: 2,
                                 ),
                                 shape: BoxShape.circle,
@@ -401,7 +401,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                                 padding: const EdgeInsets.all(2),
                                 child: Icon(
                                   Icons.question_mark,
-                                  color: Theme.of(context).colorScheme.primary,
+                                  color: Theme.of(context).cardColor,
                                 ),
                               ),
                             ),
@@ -437,22 +437,22 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
                         children: [
                           Text(
-                            '1',
+                            '1s',
                             style: Theme.of(context).textTheme.headlineSmall,
                           ),
                           const SizedBox(width: 1),
                           Text(
-                            '2',
+                            '2s',
                             style: Theme.of(context).textTheme.headlineSmall,
                           ),
                           const SizedBox(width: 1),
                           Text(
-                            '3',
+                            '3s',
                             style: Theme.of(context).textTheme.headlineSmall,
                           ),
                           const SizedBox(width: 1),
                           Text(
-                            '4',
+                            '4s',
                             style: Theme.of(context).textTheme.headlineSmall,
                           ),
                         ],
@@ -470,7 +470,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                         children: [
                           Flexible(
                             child: Text(
-                              'Anteil der Grünphase',
+                              'Übergang zu Gelb bei',
                               style: Theme.of(context).textTheme.bodyLarge,
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -491,11 +491,11 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                             textStyle:
                                 Theme.of(context).textTheme.headlineSmall,
                             message:
-                                'Der Slider bestimmt den prozentualen Anteil des grünen Bereichs am grün-gelben Bereich',
+                                'Der Slider bestimmt bei wie viel Prozent des grünen Bereichs die Ampel gelb wird',
                             child: Container(
                               decoration: BoxDecoration(
                                 border: Border.all(
-                                  color: Theme.of(context).colorScheme.primary,
+                                  color: Theme.of(context).cardColor,
                                   width: 2,
                                 ),
                                 shape: BoxShape.circle,
@@ -504,7 +504,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                                 padding: const EdgeInsets.all(2),
                                 child: Icon(
                                   Icons.question_mark,
-                                  color: Theme.of(context).colorScheme.primary,
+                                  color: Theme.of(context).cardColor,
                                 ),
                               ),
                             ),
@@ -537,39 +537,39 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
                         children: [
                           Text(
-                            '50',
+                            '50%',
                             style: Theme.of(context).textTheme.headlineSmall,
                           ),
                           Padding(
                             padding: const EdgeInsets.only(left: 5.0),
                             child: Text(
-                              '60',
+                              '60%',
                               style: Theme.of(context).textTheme.headlineSmall,
                             ),
                           ),
                           Padding(
                             padding: const EdgeInsets.only(left: 5.0),
                             child: Text(
-                              '70',
+                              '70%',
                               style: Theme.of(context).textTheme.headlineSmall,
                             ),
                           ),
                           Padding(
                             padding: const EdgeInsets.only(left: 5.0),
                             child: Text(
-                              '80',
+                              '80%',
                               style: Theme.of(context).textTheme.headlineSmall,
                             ),
                           ),
                           Padding(
                             padding: const EdgeInsets.only(left: 5.0),
                             child: Text(
-                              '90',
+                              '90%',
                               style: Theme.of(context).textTheme.headlineSmall,
                             ),
                           ),
                           Text(
-                            '100',
+                            '100%',
                             style: Theme.of(context).textTheme.headlineSmall,
                           ),
                         ],
@@ -657,7 +657,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                             child: Container(
                               decoration: BoxDecoration(
                                 border: Border.all(
-                                  color: Theme.of(context).colorScheme.primary,
+                                  color: Theme.of(context).cardColor,
                                   width: 2,
                                 ),
                                 shape: BoxShape.circle,
@@ -666,7 +666,7 @@ class _SettingsScreenState extends State<SettingsScreen> with RouteAware {
                                 padding: const EdgeInsets.all(2),
                                 child: Icon(
                                   Icons.question_mark,
-                                  color: Theme.of(context).colorScheme.primary,
+                                  color: Theme.of(context).cardColor,
                                 ),
                               ),
                             ),
