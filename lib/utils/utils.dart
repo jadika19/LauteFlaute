@@ -37,19 +37,19 @@ ThemeData lightTheme() {
         textTheme: ButtonTextTheme.primary,
       ),
       switchTheme: SwitchThemeData(
-          thumbColor: WidgetStateProperty.resolveWith((states) {
-            if (states.contains(WidgetState.selected)) {
-              return Colors.amberAccent;
-            }
-            return const Color.fromRGBO(189, 189, 189, 1);
-          }),
-          trackColor: WidgetStateProperty.resolveWith((states) {
-            if (states.contains(WidgetState.selected)) {
-              return const Color.fromARGB(255, 235, 235, 235);
-            }
-            return const Color.fromARGB(255, 243, 243, 243);
-          }),
-        ),
+        thumbColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return Colors.amberAccent;
+          }
+          return const Color.fromRGBO(189, 189, 189, 1);
+        }),
+        trackColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return const Color.fromARGB(255, 235, 235, 235);
+          }
+          return const Color.fromARGB(255, 243, 243, 243);
+        }),
+      ),
       textTheme: TextTheme(
         headlineLarge: GoogleFonts.aBeeZee(
           color: Colors.amberAccent,
@@ -135,19 +135,19 @@ ThemeData darkTheme() {
     buttonTheme: const ButtonThemeData(
         buttonColor: Colors.grey, textTheme: ButtonTextTheme.primary),
     switchTheme: SwitchThemeData(
-          thumbColor: WidgetStateProperty.resolveWith((states) {
-            if (states.contains(WidgetState.selected)) {
-              return Colors.amberAccent;
-            }
-            return const Color.fromRGBO(237, 11, 11, 1);
-          }),
-          trackColor: WidgetStateProperty.resolveWith((states) {
-            if (states.contains(WidgetState.selected)) {
-              return const Color.fromRGBO(66, 66, 66, 1);
-            }
-            return const Color.fromRGBO(139, 136, 136, 1);
-          }),
-        ),
+      thumbColor: WidgetStateProperty.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) {
+          return const Color.fromARGB(255, 97, 217, 226);
+        }
+        return const Color.fromRGBO(237, 11, 11, 1);
+      }),
+      trackColor: WidgetStateProperty.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) {
+          return const Color.fromRGBO(66, 66, 66, 1);
+        }
+        return const Color.fromRGBO(139, 136, 136, 1);
+      }),
+    ),
     textTheme: TextTheme(
       headlineLarge: GoogleFonts.aBeeZee(
         color: Colors.amberAccent,

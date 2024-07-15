@@ -57,6 +57,7 @@ class ResultScreen extends StatelessWidget {
             Text(
               'Total: ${_totalRecordingTime()}',
               style: Theme.of(context).textTheme.bodyLarge,
+              textAlign: TextAlign.center,
             ),
             PieChartResult(_recording),
           ]),

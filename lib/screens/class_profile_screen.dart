@@ -31,7 +31,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
   double _yellowPercentage = 0.8;
   StreamSubscription<NoiseReading>? _noiseSubscription;
   NoiseMeter? noiseMeter;
-  double? _currentDecibel;
+  double _currentDecibel = 0.0;
 
   @override
   void didChangeDependencies() {
@@ -158,11 +158,9 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
                               fillColor: Theme.of(context).colorScheme.tertiary,
                               padding: const EdgeInsets.all(15.0),
                               shape: const CircleBorder(),
-                              child: Icon(
-                                Icons.history,
-                                size: 50.0,
-                                color: Theme.of(context).cardColor
-                              )),
+                              child: Icon(Icons.history,
+                                  size: 50.0,
+                                  color: Theme.of(context).cardColor)),
                         ),
                         Text('Historie',
                             style: Theme.of(context).textTheme.bodySmall),
@@ -205,7 +203,7 @@ class _ClassProfileScreenState extends State<ClassProfileScreen>
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 20.0),
                         child: Text(
-                          'Aktueller Dezibelwert: ${_currentDecibel?.toStringAsFixed(0)} dB',
+                          'Aktueller Dezibelwert: ${_currentDecibel.toStringAsFixed(0)} dB',
                           style: const TextStyle(
                             fontSize: 18.0,
                             fontWeight: FontWeight.bold,
